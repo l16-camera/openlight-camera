@@ -7,6 +7,8 @@ import android.media.ImageReader;
 import android.os.Handler;
 import android.util.Size;
 import android.view.Surface;
+import java.io.IOException;
+import java.nio.ByteBuffer;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -16,6 +18,7 @@ import openlight.co.camera.utils.CamPrefsUtils;
 import openlight.co.camera.utils.ExecutorUtil;
 import openlight.co.camera.utils.FaceDetector;
 import openlight.co.camera.utils.ImageUtil;
+import openlight.co.camera.utils.LriModuleDiagnostics;
 import openlight.co.camera.utils.TimingLoggerUtil;
 import openlight.co.lib.content.CamPrefsFactory;
 import openlight.co.lib.content.Prefs;
@@ -323,6 +326,25 @@ public class ImageReaderManager {
                 Image image = reader.get().acquireNextImage();
                 final int format = image.getFormat();
                 LogUtil.d(TAG, "[IMAGE] Light Image format in acquireNextImage reader: " + format);
+                if (reader == mRawImageReader) {
+                    ByteBuffer buffer = image.getPlanes()[0].getBuffer();
+                    int start = buffer.position();
+                    boolean lri = buffer.remaining() >= 4 && buffer.get(start) == 'L'
+                            && buffer.get(start + 1) == 'E' && buffer.get(start + 2) == 'L'
+                            && buffer.get(start + 3) == 'R';
+                    android.util.Log.i("L16RawCapture", "buffer tag=" + entry.getKey()
+                            + " timestamp=" + image.getTimestamp() + " format=" + format
+                            + " size=" + image.getWidth() + "x" + image.getHeight()
+                            + " bytes=" + buffer.remaining() + " lriMagic=" + lri);
+                    if (lri) {
+                        try {
+                            android.util.Log.i("L16RawCapture", "modules tag=" + entry.getKey()
+                                    + LriModuleDiagnostics.describe(buffer));
+                        } catch (IOException | RuntimeException e) {
+                            android.util.Log.w("L16RawCapture", "Could not read LRI modules", e);
+                        }
+                    }
+                }
                 builder.setImage(image);
                 builder.setSaveImageListener(new OnImageSavedListener() {
                     @Override

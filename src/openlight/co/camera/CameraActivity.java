@@ -6,6 +6,7 @@ import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.OrientationEventListener;
 import android.view.View;
+import openlight.co.camera.managers.CameraManager;
 import openlight.co.camera.view.rotate.OrientationsController;
 import openlight.co.camera.view.setting.SettingsActivity;
 import openlight.co.lib.content.CamPrefsFactory;
@@ -117,6 +118,27 @@ public class CameraActivity extends BaseActivity {
         super.onResume();
         mOrientationListener.enable();
         Utils.get().updateLockedState();
+        scheduleDiagnosticSample();
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        scheduleDiagnosticSample();
+    }
+
+    private void scheduleDiagnosticSample() {
+        Intent intent = getIntent();
+        if (!"openlight.co.rawdiagnostics".equals(getPackageName())
+                || !intent.getBooleanExtra("raw_sample_once", false)) return;
+        intent.removeExtra("raw_sample_once");
+        getWindow().getDecorView().postDelayed(() -> {
+            CameraManager manager = CameraManager.get();
+            if (manager != null && hasWindowFocus() && !isFinishing()) {
+                manager.captureDiagnosticSample();
+            }
+        }, 2500);
     }
 
     @Override

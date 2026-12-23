@@ -83,6 +83,8 @@ public abstract class CameraManager {
     private Range<Integer> mFpsRange;
     protected CaptureRequest.Builder mPreviewRequestBuilder;
     private final CameraCaptureSession.CaptureCallback mPreviewRequestCallback;
+    private volatile long mDiagnosticSampleStartedMs;
+    private long mPrevPreviewCallbackMs;
     private final Provider<SmartAFTriggerMgr> mSmartAFTriggerMgrProvider;
     private final CameraDevice.StateCallback mStateCallback;
     protected List<Surface> mSurfaceList;
@@ -411,6 +413,18 @@ public abstract class CameraManager {
             @Override
             public void onCaptureCompleted(CameraCaptureSession session, CaptureRequest request,
                     TotalCaptureResult result) {
+                long now = android.os.SystemClock.elapsedRealtime();
+                long diagnosticStart = mDiagnosticSampleStartedMs;
+                if (diagnosticStart != 0 && now - diagnosticStart <= 6000
+                        && mPrevPreviewCallbackMs != 0) {
+                    long gap = now - mPrevPreviewCallbackMs;
+                    if (gap >= 100 || mPrevPreviewCallbackMs <= diagnosticStart) {
+                        android.util.Log.i("L16RawCapture", "preview afterSampleMs="
+                                + (now - diagnosticStart) + " callbackGapMs=" + gap
+                                + " frame=" + result.getFrameNumber());
+                    }
+                }
+                mPrevPreviewCallbackMs = now;
                 process(result);
             }
 
@@ -615,6 +629,20 @@ public abstract class CameraManager {
 
     public void captureStart() {
         sendMessage(createMessage(MSG_CAPTURE_START));
+    }
+
+    public void captureDiagnosticSample() {
+        synchronized (mCameraStateLock) {
+            if (mCameraState.getSessionState() != CameraState.SessionState.PREVIEW) {
+                android.util.Log.i("L16RawCapture", "sample skipped: preview not ready");
+                return;
+            }
+            mTimingLoggerUtil.captureTiming(TimingLoggerUtil.TimeToCaptureSplits.SOFT_BUTTON_PRESS);
+            mDiagnosticSampleStartedMs = android.os.SystemClock.elapsedRealtime();
+            android.util.Log.i("L16RawCapture", "sample requested zoom=" + mZoomManager.getZoomLevel()
+                    + " sensorFocal=" + mZoomManager.getFocalLength());
+            captureStart();
+        }
     }
 
     public void checkForQueuedState() {

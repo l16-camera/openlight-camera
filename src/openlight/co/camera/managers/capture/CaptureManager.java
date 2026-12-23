@@ -4,12 +4,14 @@ import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCaptureSession;
 import android.hardware.camera2.CaptureFailure;
 import android.hardware.camera2.CaptureRequest;
+import android.hardware.camera2.CaptureResult;
 import android.hardware.camera2.TotalCaptureResult;
 import android.media.ImageReader;
 import android.support.annotation.NonNull;
 import android.text.TextUtils;
 import android.util.Pair;
 import java.io.File;
+import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
 import ltpb.ViewPreferences;
 import openlight.co.camera.CameraApp;
@@ -129,6 +131,7 @@ public class CaptureManager {
                         ImageUtil.ImageSaver.ImageSaverBuilder rawImageBuilder =
                                 mImageReaderManager.getRawImageBuilder(tag);
                         if (rawImageBuilder != null) {
+                            logRawCaptureResult(tag, result);
                             mImageReaderManager.handleCompletionLocked(tag, rawImageBuilder,
                                     mImageReaderManager.getRawResultQueue());
                         }
@@ -374,6 +377,22 @@ public class CaptureManager {
 
     public void resetPendingUserCaptures() {
         mPendingUserCaptures = 0;
+    }
+
+    private static void logRawCaptureResult(int tag, TotalCaptureResult result) {
+        StringBuilder message = new StringBuilder("result tag=").append(tag)
+                .append(" frame=").append(result.getFrameNumber())
+                .append(" timestamp=").append(result.get(CaptureResult.SENSOR_TIMESTAMP))
+                .append(" focal=").append(result.get(CaptureResult.LENS_FOCAL_LENGTH));
+        for (CaptureResult.Key<?> key : result.getKeys()) {
+            String name = key.getName();
+            if (name.startsWith("co.light.light_raw.")) {
+                Object value = result.get(key);
+                message.append(' ').append(name).append('=')
+                        .append(value instanceof int[] ? Arrays.toString((int[]) value) : value);
+            }
+        }
+        android.util.Log.i("L16RawCapture", message.toString());
     }
 
     public void resetRequestCounterForCapture() {
