@@ -1,0 +1,3340 @@
+Camera module HAL API version: 0x100
+Camera module API version: 0x204
+Camera module name: QCamera Module
+Camera module author: Qualcomm Innovation Center Inc
+Number of camera devices: 1
+Active Camera Clients:
+[
+(Camera ID: 0, Cost: 100, PID: 13891, Priority: 2147483645, User Id: 0, Client Package Name: light.co.lightcamera, Conflicting Client Devices: {})
+]
+Allowed users:
+0
+Vendor tag definitions:
+    Dumping configured vendor tag descriptors: 38 entries
+      0x80000000 (light_raw.offset) with type 1 (int32) defined in section co.light
+      0x80000001 (light_raw.csid) with type 1 (int32) defined in section co.light
+      0x80000002 (light_raw.calib_offset) with type 1 (int32) defined in section co.light
+      0x80000003 (light_raw.frame_size_ab) with type 1 (int32) defined in section co.light
+      0x80000004 (light_raw.frame_size_bc) with type 1 (int32) defined in section co.light
+      0x80000005 (light_raw.frame_size_c) with type 1 (int32) defined in section co.light
+      0x80000006 (light_raw.focal_length) with type 2 (float) defined in section co.light
+      0x80000007 (light_raw.calib_size) with type 1 (int32) defined in section co.light
+      0x80000008 (iso_range_min) with type 1 (int32) defined in section co.light
+      0x80000009 (iso_range_max) with type 1 (int32) defined in section co.light
+      0x8000000a (shutter_range_min) with type 3 (int64) defined in section co.light
+      0x8000000b (shutter_range_max) with type 3 (int64) defined in section co.light
+      0x8000000c (zoom_factor) with type 2 (float) defined in section co.light
+      0x8000000d (focus_type) with type 1 (int32) defined in section co.light
+      0x8000000e (stacked_capture_state) with type 0 (byte) defined in section co.light
+      0x8000000f (stacked_capture_fw) with type 0 (byte) defined in section co.light
+      0x80000010 (tripod_fw) with type 0 (byte) defined in section co.light
+      0x80000011 (burst_fps) with type 1 (int32) defined in section co.light
+      0x80010000 (privatedata_reprocess) with type 1 (int32) defined in section org.codeaurora.qcamera3.privatedata
+      0x80020000 (cds_mode) with type 1 (int32) defined in section org.codeaurora.qcamera3.CDS
+      0x80020001 (cds_info) with type 0 (byte) defined in section org.codeaurora.qcamera3.CDS
+      0x80030000 (opaque_raw_strides) with type 1 (int32) defined in section org.codeaurora.qcamera3.opaque_raw
+      0x80030001 (opaque_raw_format) with type 0 (byte) defined in section org.codeaurora.qcamera3.opaque_raw
+      0x80040000 (count) with type 1 (int32) defined in section org.codeaurora.qcamera3.crop
+      0x80040001 (data) with type 1 (int32) defined in section org.codeaurora.qcamera3.crop
+      0x80040002 (roimap) with type 1 (int32) defined in section org.codeaurora.qcamera3.crop
+      0x80050000 (tuning_meta_data_blob) with type 1 (int32) defined in section org.codeaurora.qcamera3.tuning_meta_data
+      0x80060000 (enable) with type 0 (byte) defined in section org.codeaurora.qcamera3.temporal_denoise
+      0x80060001 (process_type) with type 1 (int32) defined in section org.codeaurora.qcamera3.temporal_denoise
+      0x80070000 (use_av_timer) with type 0 (byte) defined in section org.codeaurora.qcamera3.av_timer
+      0x80080000 (dynamic_black_level_pattern) with type 2 (float) defined in section org.codeaurora.qcamera3.sensor_meta_data
+      0x80080001 (is_mono_only) with type 0 (byte) defined in section org.codeaurora.qcamera3.sensor_meta_data
+      0x80090000 (sensor.dynamicBlackLevel) with type 2 (float) defined in section com.google.nexus.experimental2015
+      0x80090001 (sensor.info.opticallyShieldedRegions) with type 1 (int32) defined in section com.google.nexus.experimental2015
+      0x800a0000 (enable) with type 0 (byte) defined in section org.codeaurora.qcamera3.dualcam_link_meta_data
+      0x800a0001 (is_main) with type 0 (byte) defined in section org.codeaurora.qcamera3.dualcam_link_meta_data
+      0x800a0002 (related_camera_id) with type 1 (int32) defined in section org.codeaurora.qcamera3.dualcam_link_meta_data
+      0x800b0000 (dualcam_calib_meta_data_blob) with type 0 (byte) defined in section org.codeaurora.qcamera3.dualcam_calib_meta_data
+
+Prior client events (most recent at top):
+  12-24 20:00:43 : CONNECT device 0 client for package light.co.lightcamera (PID 13891)
+  12-24 20:00:37 : DISCONNECT device 0 client for package light.co.lightcamera (PID 13748)
+  12-24 20:00:37 : DIED client(s) with PID 6424, reason: (Binder died unexpectedly)
+  12-24 20:00:32 : CONNECT device 0 client for package light.co.lightcamera (PID 13748)
+  12-24 20:00:23 : DISCONNECT device 0 client for package light.co.lightcamera (PID 13354)
+  12-24 19:56:50 : CONNECT device 0 client for package light.co.lightcamera (PID 13354)
+  12-24 19:56:44 : DISCONNECT device 0 client for package light.co.lightcamera (PID 13186)
+  12-24 19:56:44 : DIED client(s) with PID 6424, reason: (Binder died unexpectedly)
+  12-24 19:56:39 : CONNECT device 0 client for package light.co.lightcamera (PID 13186)
+  12-24 19:56:32 : DISCONNECT device 0 client for package light.co.lightcamera (PID 5785)
+  12-24 19:53:48 : CONNECT device 0 client for package light.co.lightcamera (PID 5785)
+  12-23 21:08:56 : DISCONNECT device 0 client for package openlight.co.rawdiagnostics (PID 9865)
+  12-23 19:49:32 : CONNECT device 0 client for package openlight.co.rawdiagnostics (PID 9865)
+  12-23 19:49:31 : DISCONNECT device 0 client for package light.co.lightcamera (PID 5785)
+  12-23 19:49:31 : CONNECT device 0 client for package light.co.lightcamera (PID 5785)
+  12-23 19:49:30 : DISCONNECT device 0 client for package openlight.co.rawdiagnostics (PID 9706)
+  12-23 19:49:30 : DIED client(s) with PID 6424, reason: (Binder died unexpectedly)
+  12-23 19:49:30 : CONNECT device 0 client for package openlight.co.rawdiagnostics (PID 9706)
+  12-23 19:49:24 : DISCONNECT device 0 client for package openlight.co.rawdiagnostics (PID 9546)
+  12-23 19:49:24 : DIED client(s) with PID 6424, reason: (Binder died unexpectedly)
+  12-23 19:49:21 : CONNECT device 0 client for package openlight.co.rawdiagnostics (PID 9546)
+  12-23 19:49:15 : DISCONNECT device 0 client for package openlight.co.rawdiagnostics (PID 9406)
+  12-23 19:49:15 : DIED client(s) with PID 6424, reason: (Binder died unexpectedly)
+  12-23 19:49:12 : CONNECT device 0 client for package openlight.co.rawdiagnostics (PID 9406)
+  12-23 19:49:07 : DISCONNECT device 0 client for package openlight.co.rawdiagnostics (PID 9265)
+  12-23 19:49:06 : DIED client(s) with PID 6424, reason: (Binder died unexpectedly)
+  12-23 19:49:04 : CONNECT device 0 client for package openlight.co.rawdiagnostics (PID 9265)
+  12-23 19:48:58 : DISCONNECT device 0 client for package openlight.co.rawdiagnostics (PID 9126)
+  12-23 19:48:58 : DIED client(s) with PID 6424, reason: (Binder died unexpectedly)
+  12-23 19:48:55 : CONNECT device 0 client for package openlight.co.rawdiagnostics (PID 9126)
+  12-23 19:48:49 : DISCONNECT device 0 client for package openlight.co.rawdiagnostics (PID 8986)
+  12-23 19:48:49 : DIED client(s) with PID 6424, reason: (Binder died unexpectedly)
+  12-23 19:48:46 : CONNECT device 0 client for package openlight.co.rawdiagnostics (PID 8986)
+  12-23 19:48:40 : DISCONNECT device 0 client for package openlight.co.rawdiagnostics (PID 8843)
+  12-23 19:48:40 : DIED client(s) with PID 6424, reason: (Binder died unexpectedly)
+  12-23 19:48:37 : CONNECT device 0 client for package openlight.co.rawdiagnostics (PID 8843)
+  12-23 19:48:32 : DISCONNECT device 0 client for package openlight.co.rawdiagnostics (PID 8696)
+  12-23 19:48:31 : DIED client(s) with PID 6424, reason: (Binder died unexpectedly)
+  12-23 19:48:29 : CONNECT device 0 client for package openlight.co.rawdiagnostics (PID 8696)
+  12-23 19:48:23 : DISCONNECT device 0 client for package openlight.co.rawdiagnostics (PID 8552)
+  12-23 19:48:23 : DIED client(s) with PID 6424, reason: (Binder died unexpectedly)
+  12-23 19:48:20 : CONNECT device 0 client for package openlight.co.rawdiagnostics (PID 8552)
+  12-23 19:48:14 : DISCONNECT device 0 client for package openlight.co.rawdiagnostics (PID 8408)
+  12-23 19:48:14 : DIED client(s) with PID 6424, reason: (Binder died unexpectedly)
+  12-23 19:48:11 : CONNECT device 0 client for package openlight.co.rawdiagnostics (PID 8408)
+  12-23 19:48:05 : DISCONNECT device 0 client for package openlight.co.rawdiagnostics (PID 8263)
+  12-23 19:48:05 : DIED client(s) with PID 6424, reason: (Binder died unexpectedly)
+  12-23 19:48:02 : CONNECT device 0 client for package openlight.co.rawdiagnostics (PID 8263)
+  12-23 19:48:01 : DISCONNECT device 0 client for package openlight.co.rawdiagnostics (PID 7508)
+  12-23 19:48:00 : DIED client(s) with PID 6424, reason: (Binder died unexpectedly)
+  12-23 19:14:02 : CONNECT device 0 client for package openlight.co.rawdiagnostics (PID 7508)
+  12-23 19:13:56 : DISCONNECT device 0 client for package openlight.co.rawdiagnostics (PID 7508)
+  12-23 19:13:12 : CONNECT device 0 client for package openlight.co.rawdiagnostics (PID 7508)
+  12-23 19:13:11 : DISCONNECT device 0 client for package light.co.lightcamera (PID 5785)
+  12-23 19:13:11 : CONNECT device 0 client for package light.co.lightcamera (PID 5785)
+  12-23 19:13:10 : DISCONNECT device 0 client for package openlight.co.rawdiagnostics (PID 7190)
+  12-23 19:13:10 : DIED client(s) with PID 6424, reason: (Binder died unexpectedly)
+  12-23 19:08:53 : CONNECT device 0 client for package openlight.co.rawdiagnostics (PID 7190)
+  12-23 19:08:52 : DISCONNECT device 0 client for package light.co.lightcamera (PID 5785)
+  12-23 19:08:52 : CONNECT device 0 client for package light.co.lightcamera (PID 5785)
+  12-23 19:08:51 : DISCONNECT device 0 client for package openlight.co.rawdiagnostics (PID 6908)
+  12-23 19:08:51 : DIED client(s) with PID 6424, reason: (Binder died unexpectedly)
+  12-23 19:06:21 : CONNECT device 0 client for package openlight.co.rawdiagnostics (PID 6908)
+  12-23 19:06:20 : DISCONNECT device 0 client for package light.co.lightcamera (PID 5785)
+  12-23 19:01:56 : CONNECT device 0 client for package light.co.lightcamera (PID 5785)
+  12-23 19:01:56 : DISCONNECT device 0 client for package light.co.lightcamera (PID 5785)
+  12-23 19:01:56 : CONNECT device 0 client for package light.co.lightcamera (PID 5785)
+  12-23 19:01:17 : USER_SWITCH previous allowed users:  , current allowed users: 0
+
+Camera 0 information:
+  Facing: BACK
+  Orientation: 90
+  Resource Cost: 100
+  Conflicting Devices: NONE
+  Device version: 0x303
+  Device static metadata:
+    Dumping camera metadata array: 99 / 198 entries, 7312 / 14624 bytes of extra data.
+      Version: 1, Flags: 00000000
+      android.info.supportedHardwareLevel (150000): byte[1]
+        [FULL ]
+      co.light.light_raw.frame_size_ab (80000003): int32[3]
+        [84934688 84934688 0 ]
+      co.light.light_raw.frame_size_bc (80000004): int32[3]
+        [68157472 51380256 68157472 ]
+      co.light.light_raw.frame_size_c (80000005): int32[3]
+        [17825824 17825824 68157472 ]
+      co.light.light_raw.focal_length (80000006): float[3]
+        [2.79999995 7.00000000 15.00000000 ]
+      co.light.light_raw.calib_size (80000007): int32[1]
+        [334072 ]
+      android.lens.info.minimumFocusDistance (90005): float[1]
+        [0.00000000 ]
+      android.lens.info.hyperfocalDistance (90004): float[1]
+        [0.78571433 ]
+      android.lens.info.availableFocalLengths (90002): float[3]
+        [2.79999995 7.00000000 15.00000000 ]
+      android.lens.info.availableApertures (90000): float[3]
+        [2.20000005 2.20000005 2.20000005 ]
+      android.lens.info.availableFilterDensities (90001): float[1]
+        [0.00000000 ]
+      android.lens.info.availableOpticalStabilization (90003): byte[1]
+        [0 ]
+      android.lens.info.shadingMapSize (90006): int32[2]
+        [17 13 ]
+      android.sensor.info.physicalSize (f0005): float[2]
+        [5.82399988 4.36800003 ]
+      android.sensor.info.exposureTimeRange (f0003): int64[2]
+        [10449 29981853000 ]
+      android.sensor.info.maxFrameDuration (f0004): int64[1]
+        [29981853000 ]
+      android.sensor.baseGainFactor (e000b): rational[1]
+        [(0 / 128) ]
+      android.sensor.info.colorFilterArrangement (f0002): byte[1]
+        [GRBG ]
+      android.sensor.info.pixelArraySize (f0006): int32[2]
+        [4160 3120 ]
+      android.sensor.info.activeArraySize (f0000): int32[4]
+        [0 0 4160 3120 ]
+      android.sensor.info.whiteLevel (f0007): int32[1]
+        [1023 ]
+      android.sensor.blackLevelPattern (e000c): int32[4]
+        [64 64 64 64 ]
+      android.flash.info.chargeDuration (50001): int64[1]
+        [0 ]
+      android.tonemap.maxCurvePoints (130004): int32[1]
+        [512 ]
+      android.sensor.info.timestampSource (f0008): byte[1]
+        [UNKNOWN ]
+      android.statistics.info.histogramBucketCount (120001): int32[1]
+        [256 ]
+      android.statistics.info.maxHistogramCount (120003): int32[1]
+        [256 ]
+      android.statistics.info.sharpnessMapSize (120005): int32[2]
+        [0 0 ]
+      android.statistics.info.maxSharpnessMapValue (120004): int32[1]
+        [0 ]
+      android.scaler.availableFormats (d0001): int32[7]
+        [RAW_OPAQUE RAW16 YCbCr_420_888 BLOB ]
+        [37 48 IMPLEMENTATION_DEFINED ]
+      android.scaler.availableProcessedSizes (d0006): int32[52]
+        [3840 2160 2592 1944 ]
+        [2688 1512 2048 1536 ]
+        [1920 1080 1600 1200 ]
+        [1440 1080 1280 960 ]
+        [1280 768 1280 720 ]
+        [1024 768 800 600 ]
+        [864 480 800 480 ]
+        [720 480 640 480 ]
+        [640 360 480 640 ]
+        [480 360 480 320 ]
+        [352 288 320 240 ]
+        [240 320 176 144 ]
+        [160 120 144 176 ]
+      android.scaler.availableRawSizes (d0008): int32[2]
+        [3840 2160 ]
+      android.control.aeAvailableTargetFpsRanges (10014): int32[10]
+        [15 15 20 20 ]
+        [24 24 7 30 ]
+        [30 30 ]
+      android.control.aeCompensationStep (10016): rational[1]
+        [(1 / 6) ]
+      android.control.availableVideoStabilizationModes (1001a): byte[1]
+        [0 ]
+      android.scaler.availableMaxDigitalZoom (d0004): float[1]
+        [4.00000000 ]
+      android.scaler.croppingType (d000d): byte[1]
+        [CENTER_ONLY ]
+      android.control.maxRegions (1001c): int32[3]
+        [1 0 0 ]
+      android.statistics.info.availableFaceDetectModes (120000): byte[3]
+        [0 1 2 ]
+      android.statistics.info.maxFaceCount (120002): int32[1]
+        [10 ]
+      android.control.aeCompensationRange (10015): int32[2]
+        [-12 12 ]
+      android.lens.facing (80005): byte[1]
+        [BACK ]
+      android.jpeg.availableThumbnailSizes (70007): int32[16]
+        [0 0 176 144 ]
+        [240 144 256 144 ]
+        [240 160 256 154 ]
+        [240 240 320 240 ]
+      android.scaler.availableStreamConfigurations (d000a): int32[336]
+        [36 3840 2160 OUTPUT ]
+        [32 3840 2160 OUTPUT ]
+        [35 3840 2160 OUTPUT ]
+        [35 2592 1944 OUTPUT ]
+        [35 2688 1512 OUTPUT ]
+        [35 2048 1536 OUTPUT ]
+        [35 1920 1080 OUTPUT ]
+        [35 1600 1200 OUTPUT ]
+        [35 1440 1080 OUTPUT ]
+        [35 1280 960 OUTPUT ]
+        [35 1280 768 OUTPUT ]
+        [35 1280 720 OUTPUT ]
+        [35 1024 768 OUTPUT ]
+        [35 800 600 OUTPUT ]
+        [35 864 480 OUTPUT ]
+        [35 800 480 OUTPUT ]
+        [35 720 480 OUTPUT ]
+        [35 640 480 OUTPUT ]
+        [35 640 360 OUTPUT ]
+        [35 480 640 OUTPUT ]
+        [35 480 360 OUTPUT ]
+        [35 480 320 OUTPUT ]
+        [35 352 288 OUTPUT ]
+        [35 320 240 OUTPUT ]
+        [35 240 320 OUTPUT ]
+        [35 176 144 OUTPUT ]
+        [35 160 120 OUTPUT ]
+        [35 144 176 OUTPUT ]
+        [35 3840 2160 INPUT ]
+        [33 3840 2160 OUTPUT ]
+        [33 2592 1944 OUTPUT ]
+        [33 2688 1512 OUTPUT ]
+        [33 2048 1536 OUTPUT ]
+        [33 1920 1080 OUTPUT ]
+        [33 1600 1200 OUTPUT ]
+        [33 1440 1080 OUTPUT ]
+        [33 1280 960 OUTPUT ]
+        [33 1280 768 OUTPUT ]
+        [33 1280 720 OUTPUT ]
+        [33 1024 768 OUTPUT ]
+        [33 800 600 OUTPUT ]
+        [33 864 480 OUTPUT ]
+        [33 800 480 OUTPUT ]
+        [33 720 480 OUTPUT ]
+        [33 640 480 OUTPUT ]
+        [33 640 360 OUTPUT ]
+        [33 480 640 OUTPUT ]
+        [33 480 360 OUTPUT ]
+        [33 480 320 OUTPUT ]
+        [33 352 288 OUTPUT ]
+        [33 320 240 OUTPUT ]
+        [33 240 320 OUTPUT ]
+        [33 176 144 OUTPUT ]
+        [33 160 120 OUTPUT ]
+        [33 144 176 OUTPUT ]
+        [37 3840 2160 OUTPUT ]
+        [48 3840 2160 OUTPUT ]
+        [34 3840 2160 OUTPUT ]
+        [34 2592 1944 OUTPUT ]
+        [34 2688 1512 OUTPUT ]
+        [34 2048 1536 OUTPUT ]
+        [34 1920 1080 OUTPUT ]
+        [34 1600 1200 OUTPUT ]
+        [34 1440 1080 OUTPUT ]
+        [34 1280 960 OUTPUT ]
+        [34 1280 768 OUTPUT ]
+        [34 1280 720 OUTPUT ]
+        [34 1024 768 OUTPUT ]
+        [34 800 600 OUTPUT ]
+        [34 864 480 OUTPUT ]
+        [34 800 480 OUTPUT ]
+        [34 720 480 OUTPUT ]
+        [34 640 480 OUTPUT ]
+        [34 640 360 OUTPUT ]
+        [34 480 640 OUTPUT ]
+        [34 480 360 OUTPUT ]
+        [34 480 320 OUTPUT ]
+        [34 352 288 OUTPUT ]
+        [34 320 240 OUTPUT ]
+        [34 240 320 OUTPUT ]
+        [34 176 144 OUTPUT ]
+        [34 160 120 OUTPUT ]
+        [34 144 176 OUTPUT ]
+        [34 3840 2160 INPUT ]
+      android.hotPixel.mode (60000): byte[1]
+        [FAST ]
+      android.statistics.hotPixelMapMode (110003): byte[1]
+        [OFF ]
+      android.scaler.availableMinFrameDurations (d000b): int64[328]
+        [36 3840 ]
+        [2160 33333333 ]
+        [32 3840 ]
+        [2160 33333333 ]
+        [35 3840 ]
+        [2160 33333333 ]
+        [35 2592 ]
+        [1944 33333333 ]
+        [35 2688 ]
+        [1512 33333333 ]
+        [35 2048 ]
+        [1536 33333333 ]
+        [35 1920 ]
+        [1080 33333333 ]
+        [35 1600 ]
+        [1200 33333333 ]
+        [35 1440 ]
+        [1080 33333333 ]
+        [35 1280 ]
+        [960 33333333 ]
+        [35 1280 ]
+        [768 33333333 ]
+        [35 1280 ]
+        [720 33333333 ]
+        [35 1024 ]
+        [768 33333333 ]
+        [35 800 ]
+        [600 33333333 ]
+        [35 864 ]
+        [480 33333333 ]
+        [35 800 ]
+        [480 33333333 ]
+        [35 720 ]
+        [480 33333333 ]
+        [35 640 ]
+        [480 33333333 ]
+        [35 640 ]
+        [360 33333333 ]
+        [35 480 ]
+        [640 33333333 ]
+        [35 480 ]
+        [360 33333333 ]
+        [35 480 ]
+        [320 33333333 ]
+        [35 352 ]
+        [288 33333333 ]
+        [35 320 ]
+        [240 33333333 ]
+        [35 240 ]
+        [320 33333333 ]
+        [35 176 ]
+        [144 33333333 ]
+        [35 160 ]
+        [120 33333333 ]
+        [35 144 ]
+        [176 33333333 ]
+        [33 3840 ]
+        [2160 33333333 ]
+        [33 2592 ]
+        [1944 33333333 ]
+        [33 2688 ]
+        [1512 33333333 ]
+        [33 2048 ]
+        [1536 33333333 ]
+        [33 1920 ]
+        [1080 33333333 ]
+        [33 1600 ]
+        [1200 33333333 ]
+        [33 1440 ]
+        [1080 33333333 ]
+        [33 1280 ]
+        [960 33333333 ]
+        [33 1280 ]
+        [768 33333333 ]
+        [33 1280 ]
+        [720 33333333 ]
+        [33 1024 ]
+        [768 33333333 ]
+        [33 800 ]
+        [600 33333333 ]
+        [33 864 ]
+        [480 33333333 ]
+        [33 800 ]
+        [480 33333333 ]
+        [33 720 ]
+        [480 33333333 ]
+        [33 640 ]
+        [480 33333333 ]
+        [33 640 ]
+        [360 33333333 ]
+        [33 480 ]
+        [640 33333333 ]
+        [33 480 ]
+        [360 33333333 ]
+        [33 480 ]
+        [320 33333333 ]
+        [33 352 ]
+        [288 33333333 ]
+        [33 320 ]
+        [240 33333333 ]
+        [33 240 ]
+        [320 33333333 ]
+        [33 176 ]
+        [144 33333333 ]
+        [33 160 ]
+        [120 33333333 ]
+        [33 144 ]
+        [176 33333333 ]
+        [37 3840 ]
+        [2160 33333333 ]
+        [48 3840 ]
+        [2160 33333333 ]
+        [34 3840 ]
+        [2160 33333333 ]
+        [34 2592 ]
+        [1944 33333333 ]
+        [34 2688 ]
+        [1512 33333333 ]
+        [34 2048 ]
+        [1536 33333333 ]
+        [34 1920 ]
+        [1080 33333333 ]
+        [34 1600 ]
+        [1200 33333333 ]
+        [34 1440 ]
+        [1080 33333333 ]
+        [34 1280 ]
+        [960 33333333 ]
+        [34 1280 ]
+        [768 33333333 ]
+        [34 1280 ]
+        [720 33333333 ]
+        [34 1024 ]
+        [768 33333333 ]
+        [34 800 ]
+        [600 33333333 ]
+        [34 864 ]
+        [480 33333333 ]
+        [34 800 ]
+        [480 33333333 ]
+        [34 720 ]
+        [480 33333333 ]
+        [34 640 ]
+        [480 33333333 ]
+        [34 640 ]
+        [360 33333333 ]
+        [34 480 ]
+        [640 33333333 ]
+        [34 480 ]
+        [360 33333333 ]
+        [34 480 ]
+        [320 33333333 ]
+        [34 352 ]
+        [288 33333333 ]
+        [34 320 ]
+        [240 33333333 ]
+        [34 240 ]
+        [320 33333333 ]
+        [34 176 ]
+        [144 33333333 ]
+        [34 160 ]
+        [120 33333333 ]
+        [34 144 ]
+        [176 33333333 ]
+      android.jpeg.maxSize (70008): int32[1]
+        [12441608 ]
+      android.control.availableEffects (10018): byte[9]
+        [0 1 2 3 4 5 6 7 8 ]
+      android.control.availableSceneModes (10019): byte[15]
+        [4 9 8 10 5 3 13 11 15 12 14 6 7 2 1 ]
+      android.control.sceneModeOverrides (1001d): byte[45]
+        [2 1 0 2 1 0 2 1 0 2 2 0 2 1 0 2 ]
+        [1 0 2 1 0 2 1 0 2 2 0 2 6 0 2 1 ]
+        [0 2 1 0 2 1 0 2 1 0 2 1 0 ]
+      android.control.availableModes (10026): byte[3]
+        [0 1 2 ]
+      android.control.aeAvailableAntibandingModes (10012): byte[4]
+        [0 2 1 3 ]
+      android.colorCorrection.availableAberrationModes (00004): byte[3]
+        [0 1 2 ]
+      android.control.afAvailableModes (10017): byte[1]
+        [0 ]
+      android.control.awbAvailableModes (1001b): byte[9]
+        [1 2 3 4 5 6 7 8 0 ]
+      android.flash.firingPower (40000): byte[11]
+        [0 1 2 3 4 5 6 7 8 9 10 ]
+      android.flash.info.available (50000): byte[1]
+        [TRUE ]
+      android.control.aeAvailableModes (10013): byte[4]
+        [0 1 2 3 ]
+      android.sensor.info.sensitivityRange (f0001): int32[2]
+        [100 12800 ]
+      android.sensor.maxAnalogSensitivity (e000d): int32[1]
+        [775 ]
+      android.sensor.orientation (e000e): int32[1]
+        [90 ]
+      android.request.maxNumOutputStreams (c0006): int32[3]
+        [1 3 1 ]
+      android.led.availableLeds (140001): byte[0]
+      android.lens.info.focusDistanceCalibration (90007): byte[1]
+        [UNCALIBRATED ]
+      android.sensor.availableTestPatternModes (e0019): int32[5]
+        [0 1 2 3 ]
+        [4 ]
+      android.request.pipelineMaxDepth (c000a): byte[1]
+        [8 ]
+      android.request.partialResultCount (c000b): int32[1]
+        [2 ]
+      android.reprocess.maxCaptureStall (180001): int32[1]
+        [2 ]
+      android.request.availableCapabilities (c000c): byte[8]
+        [BACKWARD_COMPATIBLE MANUAL_SENSOR MANUAL_POST_PROCESSING READ_SENSOR_SETTINGS BURST_CAPTURE PRIVATE_REPROCESSING YUV_REPROCESSING RAW ]
+      android.control.aeLockAvailable (10024): byte[1]
+        [TRUE ]
+      android.control.awbLockAvailable (10025): byte[1]
+        [TRUE ]
+      android.request.maxNumInputStreams (c0008): int32[1]
+        [1 ]
+      android.scaler.availableInputOutputFormatsMap (d0009): int32[8]
+        [34 2 33 35 ]
+        [35 2 33 35 ]
+      android.sync.maxLatency (170001): int32[1]
+        [PER_FRAME_CONTROL ]
+      android.hotPixel.availableHotPixelModes (60001): byte[2]
+        [1 2 ]
+      android.shading.availableModes (100002): byte[3]
+        [0 1 2 ]
+      android.statistics.info.availableLensShadingMapModes (120007): byte[2]
+        [0 1 ]
+      android.edge.availableEdgeModes (30002): byte[4]
+        [0 1 2 3 ]
+      android.noiseReduction.availableNoiseReductionModes (a0002): byte[5]
+        [0 1 2 3 4 ]
+      android.tonemap.availableToneMapModes (130005): byte[3]
+        [0 1 2 ]
+      android.statistics.info.availableHotPixelMapModes (120006): byte[1]
+        [0 ]
+      android.sensor.referenceIlluminant1 (e0003): byte[1]
+        [D65 ]
+      android.sensor.referenceIlluminant2 (e0004): byte[1]
+        [17 ]
+      android.sensor.forwardMatrix1 (e0009): rational[9]
+        [(56 / 128) (49 / 128) ]
+        [(18 / 128) (28 / 128) ]
+        [(92 / 128) (8 / 128) ]
+        [(2 / 128) (12 / 128) ]
+        [(91 / 128) ]
+      android.sensor.forwardMatrix2 (e000a): rational[9]
+        [(56 / 128) (49 / 128) ]
+        [(18 / 128) (28 / 128) ]
+        [(92 / 128) (8 / 128) ]
+        [(2 / 128) (12 / 128) ]
+        [(91 / 128) ]
+      android.sensor.colorTransform1 (e0007): rational[9]
+        [(202 / 128) (-96 / 128) ]
+        [(-31 / 128) (-124 / 128) ]
+        [(240 / 128) (5 / 128) ]
+        [(5 / 128) (-19 / 128) ]
+        [(97 / 128) ]
+      android.sensor.colorTransform2 (e0008): rational[9]
+        [(284 / 128) (-197 / 128) ]
+        [(-50 / 128) (-137 / 128) ]
+        [(279 / 128) (-1 / 128) ]
+        [(9 / 128) (-22 / 128) ]
+        [(199 / 128) ]
+      android.sensor.calibrationTransform1 (e0005): rational[9]
+        [(128 / 128) (0 / 128) ]
+        [(0 / 128) (0 / 128) ]
+        [(128 / 128) (0 / 128) ]
+        [(0 / 128) (0 / 128) ]
+        [(128 / 128) ]
+      android.sensor.calibrationTransform2 (e0006): rational[9]
+        [(128 / 128) (0 / 128) ]
+        [(0 / 128) (0 / 128) ]
+        [(128 / 128) (0 / 128) ]
+        [(0 / 128) (0 / 128) ]
+        [(128 / 128) ]
+      android.request.availableRequestKeys (c000d): int32[56]
+        [0 1 2 3 ]
+        [65536 65537 65538 65539 ]
+        [65540 65541 65542 65543 ]
+        [65545 65546 65547 65549 ]
+        [65550 65551 65552 65553 ]
+        [131072 196608 262144 262145 ]
+        [262146 458752 458753 458754 ]
+        [458755 458756 458757 458758 ]
+        [524288 524289 524290 524291 ]
+        [524292 655360 786433 786437 ]
+        [851968 917504 917505 393216 ]
+        [1114115 917506 1048576 1114112 ]
+        [1114113 1114114 1114128 1245184 ]
+        [1245185 1245186 1245187 1441792 ]
+      android.request.availableResultKeys (c000e): int32[59]
+        [1 2 65539 65540 ]
+        [65567 65543 65568 65547 ]
+        [65570 65551 196608 262144 ]
+        [262145 262146 262149 458752 ]
+        [458753 458754 458755 458756 ]
+        [458757 458758 524288 524289 ]
+        [524290 524291 524296 524297 ]
+        [524292 655360 786433 851968 ]
+        [1048576 917504 917505 917506 ]
+        [917520 917522 917525 1441792 ]
+        [1245184 1245185 1245186 1245187 ]
+        [1114112 1114113 1114121 1114114 ]
+        [1114124 1114125 1114126 1114118 ]
+        [1114119 917523 917526 1114118 ]
+        [1114119 1114116 1114117 ]
+      android.request.availableCharacteristicsKeys (c000f): int32[80]
+        [65554 65555 65556 65557 ]
+        [65558 65559 65560 4 ]
+        [851981 1507329 983048 65561 ]
+        [65562 65563 65564 65565 ]
+        [327680 327681 458759 458760 ]
+        [589824 589825 589826 589827 ]
+        [589828 589829 589830 589831 ]
+        [524293 786438 786440 786442 ]
+        [786444 786445 786446 786447 ]
+        [786443 851972 851977 851978 ]
+        [851979 917513 917507 917508 ]
+        [917514 917511 917512 917509 ]
+        [917510 983040 983041 983042 ]
+        [983043 983044 983045 983046 ]
+        [983047 917515 917516 917517 ]
+        [917518 917529 1179648 1179649 ]
+        [1179650 1179651 1179652 1179653 ]
+        [393217 196610 655362 1245189 ]
+        [1179654 1245188 65574 65572 ]
+        [65573 1179655 1048578 1376256 ]
+      android.scaler.availableStallDurations (d000c): int64[108]
+        [33 3840 ]
+        [2160 258000000 ]
+        [33 2592 ]
+        [1944 161000000 ]
+        [33 2688 ]
+        [1512 144000000 ]
+        [33 2048 ]
+        [1536 133000000 ]
+        [33 1920 ]
+        [1080 116000000 ]
+        [33 1600 ]
+        [1200 108000000 ]
+        [33 1440 ]
+        [1080 103000000 ]
+        [33 1280 ]
+        [960 99000000 ]
+        [33 1280 ]
+        [768 91000000 ]
+        [33 1280 ]
+        [720 80000000 ]
+        [33 1024 ]
+        [768 75000000 ]
+        [33 800 ]
+        [600 68000000 ]
+        [33 864 ]
+        [480 67000000 ]
+        [33 800 ]
+        [480 66000000 ]
+        [33 720 ]
+        [480 65000000 ]
+        [33 640 ]
+        [480 61000000 ]
+        [33 640 ]
+        [360 59000000 ]
+        [33 480 ]
+        [640 55000000 ]
+        [33 480 ]
+        [360 49000000 ]
+        [33 480 ]
+        [320 49000000 ]
+        [33 352 ]
+        [288 48000000 ]
+        [33 320 ]
+        [240 45000000 ]
+        [33 240 ]
+        [320 35000000 ]
+        [33 176 ]
+        [144 30000000 ]
+        [33 160 ]
+        [120 25000000 ]
+        [33 144 ]
+        [176 18000000 ]
+        [32 3840 ]
+        [2160 200000000 ]
+      org.codeaurora.qcamera3.opaque_raw.opaque_raw_format (80030001): byte[1]
+        [0 ]
+      org.codeaurora.qcamera3.opaque_raw.opaque_raw_strides (80030000): int32[3]
+        [3840 2160 3840 ]
+      org.codeaurora.qcamera3.dualcam_calib_meta_data.dualcam_calib_meta_data_blob (800b0000): byte[440]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ]
+        [0 0 0 0 0 0 0 0 ]
+      org.codeaurora.qcamera3.sensor_meta_data.is_mono_only (80080001): byte[1]
+        [0 ]
+      android.sensor.info.preCorrectionActiveArraySize (f000a): int32[4]
+        [0 0 4160 3120 ]
+  Device 0 is open. Client instance dump:
+
+Client priority level: 2147483645
+Client PID: 13891
+Client package: light.co.lightcamera
+CameraDeviceClient[0] (0xf4459800) dump:
+  Current client UID 1000
+  State:
+    Request ID counter: 8
+    No input stream configured.
+    Current output stream IDs:
+      Stream 1
+      Stream 0
+      Stream 2
+    Latest received frame:
+      Dumping camera metadata array: 71 / 71 entries, 24208 / 24208 bytes of extra data.
+        Version: 1, Flags: 00000001
+        android.colorCorrection.mode (00000): byte[1]
+          [FAST ]
+        android.colorCorrection.transform (00001): rational[9]
+          [(298 / 128) (-176 / 128) ]
+          [(5 / 128) (-25 / 128) ]
+          [(196 / 128) (-43 / 128) ]
+          [(-1 / 128) (-150 / 128) ]
+          [(279 / 128) ]
+        android.colorCorrection.gains (00002): float[4]
+          [1.64329767 1.00000000 1.00000000 1.60405433 ]
+        android.colorCorrection.aberrationMode (00003): byte[1]
+          [FAST ]
+        android.control.aeAntibandingMode (10000): byte[1]
+          [AUTO ]
+        android.control.aeExposureCompensation (10001): int32[1]
+          [0 ]
+        android.control.aeLock (10002): byte[1]
+          [OFF ]
+        android.control.aeMode (10003): byte[1]
+          [ON ]
+        android.control.aeRegions (10004): int32[5]
+          [0 0 4160 3120 ]
+          [0 ]
+        android.control.aeTargetFpsRange (10005): int32[2]
+          [7 30 ]
+        android.control.aePrecaptureTrigger (10006): byte[1]
+          [IDLE ]
+        android.control.afMode (10007): byte[1]
+          [OFF ]
+        android.control.afTrigger (10009): byte[1]
+          [IDLE ]
+        android.control.awbLock (1000a): byte[1]
+          [OFF ]
+        android.control.awbMode (1000b): byte[1]
+          [AUTO ]
+        android.control.captureIntent (1000d): byte[1]
+          [PREVIEW ]
+        android.control.effectMode (1000e): byte[1]
+          [OFF ]
+        android.control.mode (1000f): byte[1]
+          [AUTO ]
+        android.control.sceneMode (10010): byte[1]
+          [254 ]
+        android.control.videoStabilizationMode (10011): byte[1]
+          [OFF ]
+        android.control.aePrecaptureId (1001e): int32[1]
+          [0 ]
+        android.control.aeState (1001f): byte[1]
+          [CONVERGED ]
+        android.control.afState (10020): byte[1]
+          [FOCUSED_LOCKED ]
+        android.control.afTriggerId (10021): int32[1]
+          [0 ]
+        android.control.awbState (10022): byte[1]
+          [CONVERGED ]
+        android.edge.mode (30000): byte[1]
+          [FAST ]
+        android.flash.mode (40002): byte[1]
+          [OFF ]
+        android.flash.state (40005): byte[1]
+          [READY ]
+        android.hotPixel.mode (60000): byte[1]
+          [FAST ]
+        android.lens.aperture (80000): float[1]
+          [2.20000005 ]
+        android.lens.filterDensity (80001): float[1]
+          [0.00000000 ]
+        android.lens.focalLength (80002): float[1]
+          [2.79999995 ]
+        android.lens.focusDistance (80003): float[1]
+          [0.00000000 ]
+        android.lens.opticalStabilizationMode (80004): byte[1]
+          [OFF ]
+        android.lens.focusRange (80008): float[2]
+          [0.00000000 0.00000000 ]
+        android.lens.state (80009): byte[1]
+          [STATIONARY ]
+        android.noiseReduction.mode (a0000): byte[1]
+          [FAST ]
+        android.request.frameCount (c0000): int32[1]
+          [13072 ]
+        android.request.id (c0001): int32[1]
+          [7 ]
+        android.request.pipelineDepth (c0009): byte[1]
+          [3 ]
+        android.scaler.cropRegion (d0000): int32[4]
+          [402 320 3328 2496 ]
+        android.sensor.exposureTime (e0000): int64[1]
+          [100000000 ]
+        android.sensor.frameDuration (e0001): int64[1]
+          [33333336 ]
+        android.sensor.sensitivity (e0002): int32[1]
+          [189 ]
+        android.sensor.timestamp (e0010): int64[1]
+          [113842092803527 ]
+        android.sensor.neutralColorPoint (e0012): rational[3]
+          [(78 / 128) (128 / 128) ]
+          [(80 / 128) ]
+        android.sensor.noiseProfile (e0013): double[8]
+          [0.00107168 0.01577742 0.00107168 0.01577742 ]
+          [0.00107168 0.01577742 0.00107168 0.01577742 ]
+        android.sensor.profileToneCurve (e0015): float[0]
+        android.sensor.greenSplit (e0016): float[1]
+          [1.00000000 ]
+        android.sensor.testPatternData (e0017): int32[4]
+          [0 0 0 0 ]
+        android.sensor.testPatternMode (e0018): int32[1]
+          [OFF ]
+        android.sensor.rollingShutterSkew (e001a): int64[1]
+          [7264152 ]
+        android.shading.mode (100000): byte[1]
+          [FAST ]
+        android.statistics.faceDetectMode (110000): byte[1]
+          [FULL ]
+        android.statistics.hotPixelMapMode (110003): byte[1]
+          [OFF ]
+        android.statistics.faceIds (110004): int32[0]
+        android.statistics.faceLandmarks (110005): int32[0]
+        android.statistics.faceRectangles (110006): int32[0]
+        android.statistics.faceScores (110007): byte[0]
+        android.statistics.lensShadingMap (11000b): float[884]
+          [2.59916449 2.62172461 2.62968683 2.70397639 2.51977706 2.41781330 2.42662978 2.41795516 ]
+          [2.36790276 2.24891853 2.25861478 2.22869468 2.13608074 2.06928301 2.07888126 2.04524612 ]
+          [2.02144265 1.92811012 1.93548250 1.95936942 1.82347643 1.82947862 1.83571756 1.95048821 ]
+          [1.82107413 1.75759411 1.76223946 1.70372093 1.81693304 1.71112752 1.71514463 1.62036836 ]
+          [1.76246369 1.69858265 1.70194936 1.74092448 1.86719728 1.69502354 1.69892764 1.64731348 ]
+          [1.90674496 1.72241116 1.72810960 1.74373913 2.01596284 1.79800534 1.80369997 1.78459966 ]
+          [2.03214526 1.87388802 1.88240087 1.88459337 2.15559888 1.97702730 1.98690319 2.07451582 ]
+          [2.38357186 2.10013604 2.11024427 2.18909049 2.51645970 2.25884438 2.26922798 2.23110723 ]
+          [2.81820798 2.45384884 2.46407819 2.32283044 2.59060407 2.43716717 2.44783759 2.45451617 ]
+          [2.41591620 2.25240779 2.26329279 2.22133255 2.17830181 2.05636096 2.06627107 2.05352092 ]
+          [1.99216497 1.89887309 1.90846872 1.86246026 1.86423576 1.75955641 1.76795805 1.74191320 ]
+          [1.74347377 1.65376091 1.66068459 1.63512242 1.63441908 1.57429314 1.57944381 1.53021419 ]
+          [1.59968269 1.51497388 1.51819849 1.48782551 1.56765306 1.50442827 1.50781810 1.50570488 ]
+          [1.61584175 1.50594652 1.50963128 1.49740684 1.70110750 1.54715943 1.55184662 1.57438922 ]
+          [1.75567508 1.62190771 1.62816668 1.60136974 1.87428057 1.71866786 1.72761667 1.73167074 ]
+          [2.01989198 1.83484674 1.84522367 1.85495019 2.15805316 1.97619176 1.98763204 2.00926042 ]
+          [2.29738259 2.11532187 2.12763453 2.12844563 2.42186093 2.19988418 2.21196699 2.22224712 ]
+          [2.36184645 2.28047895 2.29217887 2.18699813 2.23584723 2.09421754 2.10603213 2.03260684 ]
+          [2.02362037 1.90183151 1.91271615 1.89251220 1.85295749 1.74561667 1.75539911 1.73528576 ]
+          [1.71067393 1.61240125 1.62112200 1.59808552 1.55198038 1.49454570 1.50176513 1.48098826 ]
+          [1.46045864 1.40774810 1.41260910 1.39359629 1.39391530 1.34760940 1.35192144 1.34623575 ]
+          [1.40031004 1.33891499 1.34204936 1.34178150 1.40971649 1.34336472 1.34773982 1.34284806 ]
+          [1.48632610 1.38664711 1.39270866 1.39333224 1.56124973 1.46739209 1.47444892 1.48071122 ]
+          [1.70266640 1.56975734 1.57872534 1.58801818 1.85391486 1.69902396 1.70989215 1.72156882 ]
+          [2.00568891 1.82017553 1.83229804 1.86067224 2.15944314 1.95532000 1.96763372 2.04082537 ]
+          [2.36329794 2.06977057 2.08300114 2.20811200 2.33858442 2.13764071 2.15159941 2.16451335 ]
+          [2.11346936 1.97208345 1.98425424 1.97402191 1.91146219 1.80765641 1.81950784 1.79900801 ]
+          [1.73205340 1.64078987 1.65164781 1.63587224 1.55563653 1.48622715 1.49537563 1.48374379 ]
+          [1.40365410 1.36834228 1.37550056 1.36982071 1.31372845 1.28276026 1.28777003 1.29008281 ]
+          [1.25178063 1.23077691 1.23547578 1.22047639 1.23911631 1.20840681 1.21177161 1.21289825 ]
+          [1.26056635 1.21881485 1.22328413 1.22064686 1.32014763 1.27017307 1.27585125 1.27129686 ]
+          [1.42684233 1.33728349 1.34571064 1.35901284 1.55807769 1.44709384 1.45695806 1.46442640 ]
+          [1.72198856 1.57850492 1.59005809 1.59423792 1.90035522 1.71528244 1.72835350 1.73390305 ]
+          [2.09493685 1.84574699 1.85916924 1.84118485 2.26047301 1.95573354 1.96978402 1.91100025 ]
+          [2.23211598 2.06289244 2.07590508 2.14761114 2.02971768 1.91072035 1.92377186 1.90958548 ]
+          [1.82848358 1.72342241 1.73600185 1.71076894 1.62289560 1.56107581 1.57278311 1.54635942 ]
+          [1.45193172 1.39052618 1.40010059 1.39079142 1.30849445 1.27405667 1.28218746 1.27296126 ]
+          [1.21240497 1.19548857 1.20137644 1.18921697 1.14862025 1.13832986 1.14305186 1.13271463 ]
+          [1.12050819 1.11818862 1.12278068 1.12538457 1.13386488 1.12364352 1.12870181 1.13346446 ]
+          [1.19592357 1.17397320 1.17999685 1.19548512 1.29048538 1.24411368 1.25229442 1.25986683 ]
+          [1.43779945 1.34038019 1.35145736 1.36990070 1.61374557 1.49154425 1.50396049 1.49868369 ]
+          [1.82367277 1.64310741 1.65612280 1.65874612 2.04504538 1.79201066 1.80588329 1.78283846 ]
+          [2.22911763 1.89050329 1.90353239 1.84538448 2.23093820 2.00636172 2.01867676 2.01996851 ]
+          [2.00989008 1.83675468 1.84908831 1.84356105 1.79134107 1.67006719 1.68256748 1.65341043 ]
+          [1.58375359 1.49168813 1.50272524 1.47900856 1.38525057 1.32888079 1.33909965 1.32118464 ]
+          [1.25780022 1.21500933 1.22239673 1.21516645 1.13882625 1.12505817 1.13085854 1.12786448 ]
+          [1.06940281 1.07057476 1.07487118 1.06948149 1.04889977 1.04795420 1.05168664 1.05215311 ]
+          [1.06481266 1.05633318 1.06048393 1.06820071 1.09813309 1.09957719 1.10480905 1.12234032 ]
+          [1.19770527 1.17660725 1.18470895 1.19681501 1.36654532 1.28098547 1.29070401 1.29377818 ]
+          [1.57439363 1.43015385 1.44266450 1.44154358 1.81763160 1.59268749 1.60624397 1.60210860 ]
+          [2.00343800 1.74319744 1.75666368 1.76842988 2.19776511 1.85885143 1.87253499 1.89309967 ]
+          [2.20513272 1.99837458 2.00985956 1.92193758 2.01749682 1.84774375 1.85898292 1.85146749 ]
+          [1.82235229 1.66597056 1.67713857 1.66156292 1.58114862 1.47877562 1.48931265 1.46160340 ]
+          [1.38637054 1.31716585 1.32569230 1.31334877 1.24438119 1.20642233 1.21300054 1.20844615 ]
+          [1.12939453 1.11295235 1.11743510 1.11193347 1.05828476 1.04960227 1.05194187 1.04906034 ]
+          [1.02405238 1.00834429 1.01038587 1.02312565 1.04099631 1.02281368 1.02541089 1.03572297 ]
+          [1.09004867 1.07601881 1.07993031 1.07927430 1.19274247 1.14626038 1.15302002 1.15318274 ]
+          [1.34653139 1.24968088 1.25943303 1.25636721 1.57116342 1.39220083 1.40397251 1.40048075 ]
+          [1.78110814 1.55628657 1.56907105 1.55626273 1.99045157 1.71131814 1.72457707 1.73566234 ]
+          [2.15509629 1.82626557 1.83982956 1.95599580 2.19526100 2.02759290 2.03878736 2.01480460 ]
+          [2.06055236 1.84191251 1.85191512 1.82845664 1.82774425 1.65948594 1.66887951 1.63884950 ]
+          [1.61779928 1.48381805 1.49230778 1.45736754 1.40902698 1.31856680 1.32571602 1.30040228 ]
+          [1.28159773 1.20187593 1.20706010 1.19990492 1.15087032 1.11282647 1.11583650 1.11742806 ]
+          [1.08306420 1.05423224 1.05564666 1.06697178 1.05190754 1.02898788 1.02972794 1.04434896 ]
+          [1.05554783 1.04459608 1.04600942 1.05563474 1.11048746 1.08546793 1.08806598 1.09688735 ]
+          [1.23219299 1.15602529 1.16128743 1.17097819 1.38602114 1.26019371 1.26743686 1.27235925 ]
+          [1.59630227 1.41590834 1.42571390 1.41229308 1.81990600 1.57315195 1.58471835 1.57891166 ]
+          [1.98619270 1.72826564 1.74038219 1.77842438 2.13053060 1.85713196 1.86958194 1.93089569 ]
+          [2.32711053 2.02847171 2.03928947 1.99073601 2.12679648 1.88335824 1.89298105 1.83915520 ]
+          [1.88431561 1.70564663 1.71373582 1.66042507 1.68188179 1.53268981 1.53927517 1.50026715 ]
+          [1.49031317 1.36276507 1.36775279 1.35066497 1.33928096 1.23845685 1.24164748 1.24102819 ]
+          [1.21179807 1.15346289 1.15484464 1.14911401 1.13727105 1.09669280 1.09619415 1.10185158 ]
+          [1.11078656 1.07529449 1.07439935 1.08085883 1.13586211 1.08604181 1.08537126 1.09423721 ]
+          [1.20384991 1.12837720 1.12896192 1.13251364 1.29909873 1.19681168 1.19970453 1.20489097 ]
+          [1.46578991 1.30079103 1.30683589 1.32476842 1.66185701 1.46374619 1.47180915 1.47093427 ]
+          [1.87795007 1.62325764 1.63273728 1.64011216 2.07183552 1.76711750 1.77841675 1.83037138 ]
+          [2.17012048 1.84116268 1.85412776 2.02136159 2.23271155 2.10357881 2.11494994 2.12939429 ]
+          [2.16674948 1.94517457 1.95383787 1.90757751 2.00816011 1.77291608 1.77949488 1.75234687 ]
+          [1.80114186 1.60511374 1.61020994 1.57986331 1.60842502 1.44413483 1.44737375 1.43692243 ]
+          [1.44712687 1.31760633 1.31865704 1.31943631 1.33002627 1.22818851 1.22742736 1.23403120 ]
+          [1.26662672 1.17296600 1.16993749 1.17669129 1.23615634 1.15754139 1.15396941 1.15790427 ]
+          [1.25803900 1.15635538 1.15374207 1.17918336 1.32265079 1.20563388 1.20388889 1.20774496 ]
+          [1.42751420 1.28118277 1.28250027 1.28233826 1.59711146 1.39668477 1.40054810 1.40371978 ]
+          [1.77012694 1.54192007 1.54796422 1.56520271 1.96948731 1.69011617 1.69773483 1.71078598 ]
+          [2.19851661 1.81906104 1.82864177 1.84859705 2.39922404 1.90806520 1.91852248 1.98894918 ]
+          [2.60304785 2.22409606 2.23330402 2.23477221 2.38631248 2.04840922 2.05655551 2.01059890 ]
+          [2.13893485 1.86067951 1.86632121 1.84454691 1.93881619 1.70317650 1.70668292 1.68688548 ]
+          [1.76790130 1.55647695 1.55788660 1.56665003 1.61549842 1.43355691 1.43372273 1.43203545 ]
+          [1.49534607 1.33876538 1.33656764 1.34244096 1.43114352 1.27771699 1.27311051 1.28851855 ]
+          [1.39324069 1.25145948 1.24658668 1.24396420 1.41511416 1.26886559 1.26434422 1.26879382 ]
+          [1.50143695 1.31636012 1.31347942 1.32197511 1.58807826 1.40272772 1.40184176 1.40659893 ]
+          [1.74046934 1.51283956 1.51460481 1.51194346 1.92023826 1.64291763 1.64746666 1.64943981 ]
+          [2.09834695 1.77911770 1.78539443 1.78986263 2.29160118 1.91913247 1.92820048 1.95439076 ]
+          [2.44430304 2.02017832 2.03154635 2.10360074 2.77542710 2.35546589 2.36261606 2.24985218 ]
+          [2.55136561 2.19112778 2.19817924 2.11570072 2.32499576 2.00000954 2.00527930 1.97945380 ]
+          [2.14422083 1.83424485 1.83776963 1.84288132 1.95812798 1.70333171 1.70452368 1.67181587 ]
+          [1.83354318 1.58453953 1.58362103 1.56527662 1.72209740 1.49967492 1.49616766 1.50690997 ]
+          [1.63496542 1.42621148 1.42115211 1.44295907 1.61089051 1.41351008 1.40780604 1.42275381 ]
+          [1.62130713 1.42169368 1.41623676 1.43829250 1.69210720 1.47480369 1.47106564 1.48573160 ]
+          [1.78267443 1.55188000 1.55010748 1.55656564 1.93340755 1.65238488 1.65307283 1.65769839 ]
+          [2.09130979 1.76766860 1.77111030 1.77305639 2.24280238 1.89781547 1.90387464 1.90716648 ]
+          [2.43062115 2.04162335 2.05037212 2.08451128 2.52498841 2.16978288 2.17915630 2.25925899 ]
+          [2.92590880 2.55986953 2.56260490 2.49035668 2.58858347 2.31538749 2.32059813 2.28626823 ]
+          [2.62614250 2.14444613 2.14902210 2.10449910 2.33150291 1.99644899 1.99790263 1.92379344 ]
+          [2.18814421 1.84378600 1.84403467 1.82441318 2.05639601 1.74264085 1.74172950 1.74714351 ]
+          [2.00240254 1.66272676 1.65825355 1.69053543 1.85305011 1.62905002 1.62362313 1.66679013 ]
+          [1.84435344 1.59181046 1.58658361 1.57809567 1.86433482 1.61857247 1.61455822 1.61407816 ]
+          [1.88450456 1.65306413 1.64892459 1.65430856 1.99681604 1.73030591 1.72852087 1.73706472 ]
+          [2.15855885 1.79859233 1.79904401 1.80962324 2.32344270 1.91173553 1.91439867 1.88912380 ]
+          [2.43015099 2.02908897 2.03525829 1.99892819 2.59328675 2.17232776 2.17865419 2.14228225 ]
+          [2.71576619 2.36784863 2.37320280 2.40311384 ]
+        android.statistics.sceneFlicker (11000e): byte[1]
+          [60HZ ]
+        android.statistics.hotPixelMap (11000f): int32[0]
+        android.statistics.lensShadingMapMode (110010): byte[1]
+          [ON ]
+        android.tonemap.curveBlue (130000): float[1024]
+          [0.00000000 0.00000000 0.00195695 0.00683635 0.00391389 0.01367271 0.00587084 0.02044803 ]
+          [0.00782779 0.02716230 0.00978474 0.03387658 0.01174168 0.04052982 0.01369863 0.04718306 ]
+          [0.01565558 0.05377525 0.01761252 0.06036745 0.01956947 0.06689861 0.02152642 0.07336874 ]
+          [0.02348337 0.07983886 0.02544031 0.08624794 0.02739726 0.09259599 0.02935421 0.09894403 ]
+          [0.03131115 0.10529207 0.03326810 0.11151804 0.03522505 0.11774401 0.03718200 0.12396997 ]
+          [0.03913894 0.13013490 0.04109589 0.13623878 0.04305284 0.14228164 0.04500978 0.14832449 ]
+          [0.04696673 0.15430629 0.04892368 0.16028811 0.05088063 0.16620888 0.05283757 0.17206861 ]
+          [0.05479452 0.17792834 0.05675147 0.18372704 0.05870841 0.18946469 0.06066536 0.19520235 ]
+          [0.06262231 0.20087896 0.06457926 0.20655558 0.06653620 0.21211012 0.06849315 0.21766466 ]
+          [0.07045010 0.22321919 0.07240704 0.22871269 0.07436399 0.23414515 0.07632094 0.23951657 ]
+          [0.07827789 0.24488799 0.08023483 0.25019836 0.08219178 0.25550875 0.08414873 0.26069707 ]
+          [0.08610567 0.26588538 0.08806262 0.27107367 0.09001957 0.27620095 0.09197652 0.28126717 ]
+          [0.09393346 0.28633338 0.09589041 0.29133859 0.09784736 0.29628274 0.09980430 0.30116585 ]
+          [0.10176125 0.30604896 0.10371820 0.31093207 0.10567515 0.31569311 0.10763209 0.32045412 ]
+          [0.10958904 0.32521516 0.11154599 0.32991517 0.11350293 0.33455411 0.11545988 0.33913204 ]
+          [0.11741683 0.34370995 0.11937378 0.34822682 0.12133072 0.35274369 0.12328767 0.35719955 ]
+          [0.12524462 0.36159435 0.12720157 0.36598915 0.12915851 0.37032288 0.13111547 0.37465665 ]
+          [0.13307241 0.37892938 0.13502936 0.38314107 0.13698630 0.38735273 0.13894325 0.39150339 ]
+          [0.14090019 0.39559299 0.14285715 0.39968261 0.14481409 0.40377221 0.14677104 0.40773973 ]
+          [0.14872798 0.41176829 0.15068494 0.41567478 0.15264188 0.41958126 0.15459883 0.42348775 ]
+          [0.15655577 0.42727217 0.15851273 0.43111762 0.16046967 0.43490204 0.16242662 0.43862540 ]
+          [0.16438356 0.44228774 0.16634052 0.44601110 0.16829745 0.44961241 0.17025441 0.45321369 ]
+          [0.17221135 0.45681500 0.17416830 0.46035525 0.17612524 0.46383446 0.17808220 0.46731368 ]
+          [0.18003914 0.47073185 0.18199609 0.47415003 0.18395303 0.47750717 0.18590999 0.48086432 ]
+          [0.18786693 0.48422146 0.18982388 0.48745650 0.19178082 0.49075261 0.19373778 0.49398768 ]
+          [0.19569471 0.49716169 0.19765167 0.50033569 0.19960861 0.50344872 0.20156556 0.50656170 ]
+          [0.20352250 0.50967467 0.20547946 0.51272660 0.20743640 0.51571751 0.20939335 0.51870841 ]
+          [0.21135029 0.52169931 0.21330725 0.52462918 0.21526419 0.52755904 0.21722114 0.53042787 ]
+          [0.21917808 0.53329670 0.22113504 0.53610450 0.22309197 0.53891230 0.22504893 0.54172009 ]
+          [0.22700587 0.54446685 0.22896282 0.54721355 0.23091976 0.54989928 0.23287672 0.55258501 ]
+          [0.23483366 0.55520970 0.23679061 0.55789536 0.23874755 0.56045902 0.24070451 0.56308371 ]
+          [0.24266145 0.56564730 0.24461840 0.56814992 0.24657534 0.57065248 0.24853230 0.57315511 ]
+          [0.25048923 0.57565767 0.25244617 0.57809925 0.25440314 0.58047974 0.25636008 0.58292133 ]
+          [0.25831702 0.58530182 0.26027396 0.58768237 0.26223093 0.59000182 0.26418787 0.59232134 ]
+          [0.26614481 0.59464079 0.26810175 0.59689921 0.27005872 0.59915769 0.27201566 0.60141611 ]
+          [0.27397260 0.60361350 0.27592954 0.60581088 0.27788651 0.60800833 0.27984345 0.61014467 ]
+          [0.28180039 0.61234206 0.28375733 0.61441737 0.28571430 0.61655372 0.28767124 0.61862904 ]
+          [0.28962818 0.62070441 0.29158512 0.62277973 0.29354209 0.62479401 0.29549903 0.62686932 ]
+          [0.29745597 0.62882257 0.29941291 0.63083684 0.30136988 0.63279009 0.30332682 0.63480437 ]
+          [0.30528376 0.63669658 0.30724069 0.63864982 0.30919766 0.64054203 0.31115460 0.64243424 ]
+          [0.31311154 0.64432645 0.31506848 0.64621866 0.31702545 0.64804983 0.31898239 0.64988095 ]
+          [0.32093933 0.65171212 0.32289627 0.65354329 0.32485324 0.65531343 0.32681018 0.65714461 ]
+          [0.32876712 0.65891474 0.33072406 0.66068488 0.33268103 0.66239393 0.33463797 0.66416407 ]
+          [0.33659491 0.66587317 0.33855185 0.66758227 0.34050882 0.66929132 0.34246576 0.67093939 ]
+          [0.34442270 0.67264849 0.34637964 0.67429650 0.34833661 0.67594457 0.35029355 0.67759264 ]
+          [0.35225049 0.67924070 0.35420743 0.68082768 0.35616440 0.68241471 0.35812134 0.68406272 ]
+          [0.36007828 0.68564975 0.36203521 0.68717575 0.36399218 0.68876272 0.36594912 0.69034976 ]
+          [0.36790606 0.69187570 0.36986300 0.69340169 0.37181997 0.69492769 0.37377691 0.69645363 ]
+          [0.37573385 0.69797963 0.37769079 0.69944453 0.37964776 0.70097053 0.38160470 0.70243543 ]
+          [0.38356164 0.70390040 0.38551858 0.70536530 0.38747555 0.70683026 0.38943249 0.70829517 ]
+          [0.39138943 0.70976013 0.39334637 0.71116400 0.39530334 0.71262896 0.39726028 0.71403283 ]
+          [0.39921722 0.71543676 0.40117416 0.71684062 0.40313113 0.71824449 0.40508807 0.71964842 ]
+          [0.40704501 0.72099125 0.40900195 0.72239518 0.41095892 0.72373801 0.41291586 0.72514194 ]
+          [0.41487280 0.72648478 0.41682974 0.72782761 0.41878670 0.72917050 0.42074364 0.73051333 ]
+          [0.42270058 0.73185617 0.42465752 0.73313802 0.42661449 0.73448086 0.42857143 0.73576266 ]
+          [0.43052837 0.73710555 0.43248531 0.73838735 0.43444228 0.73966914 0.43639922 0.74095100 ]
+          [0.43835616 0.74223280 0.44031310 0.74351460 0.44227007 0.74479645 0.44422701 0.74607825 ]
+          [0.44618395 0.74736005 0.44814089 0.74858087 0.45009786 0.74986267 0.45205480 0.75108343 ]
+          [0.45401174 0.75230420 0.45596868 0.75358605 0.45792565 0.75480682 0.45988259 0.75602758 ]
+          [0.46183953 0.75724834 0.46379647 0.75846916 0.46575344 0.75968993 0.46771038 0.76091069 ]
+          [0.46966732 0.76207042 0.47162426 0.76329124 0.47358122 0.76451200 0.47553816 0.76567173 ]
+          [0.47749510 0.76689249 0.47945204 0.76805222 0.48140901 0.76921201 0.48336595 0.77037174 ]
+          [0.48532289 0.77159250 0.48727983 0.77275223 0.48923680 0.77391195 0.49119374 0.77507174 ]
+          [0.49315068 0.77623147 0.49510762 0.77733016 0.49706459 0.77848989 0.49902153 0.77964962 ]
+          [0.50097847 0.78080940 0.50293541 0.78190809 0.50489235 0.78306782 0.50684929 0.78416651 ]
+          [0.50880629 0.78526521 0.51076323 0.78642493 0.51272017 0.78752363 0.51467711 0.78862238 ]
+          [0.51663405 0.78972107 0.51859099 0.79081976 0.52054793 0.79191846 0.52250487 0.79301715 ]
+          [0.52446187 0.79411584 0.52641881 0.79521453 0.52837574 0.79631323 0.53033268 0.79741198 ]
+          [0.53228962 0.79844964 0.53424656 0.79954833 0.53620350 0.80064702 0.53816044 0.80168468 ]
+          [0.54011744 0.80278337 0.54207438 0.80382103 0.54403132 0.80485868 0.54598826 0.80595738 ]
+          [0.54794520 0.80699503 0.54990214 0.80803269 0.55185908 0.80907035 0.55381602 0.81010807 ]
+          [0.55577302 0.81114572 0.55772996 0.81218338 0.55968690 0.81322104 0.56164384 0.81425869 ]
+          [0.56360078 0.81523532 0.56555772 0.81627297 0.56751466 0.81731063 0.56947160 0.81828725 ]
+          [0.57142860 0.81932491 0.57338554 0.82030153 0.57534248 0.82133919 0.57729942 0.82231581 ]
+          [0.57925636 0.82335347 0.58121330 0.82433009 0.58317024 0.82530671 0.58512717 0.82628334 ]
+          [0.58708417 0.82725996 0.58904111 0.82823658 0.59099805 0.82927424 0.59295499 0.83018982 ]
+          [0.59491193 0.83116645 0.59686887 0.83214307 0.59882581 0.83311969 0.60078275 0.83409631 ]
+          [0.60273975 0.83501190 0.60469669 0.83598852 0.60665363 0.83696514 0.60861057 0.83788073 ]
+          [0.61056751 0.83885735 0.61252445 0.83977294 0.61448139 0.84068853 0.61643833 0.84166515 ]
+          [0.61839533 0.84258074 0.62035227 0.84349632 0.62230921 0.84441191 0.62426615 0.84532750 ]
+          [0.62622309 0.84624308 0.62818003 0.84715861 0.63013697 0.84807420 0.63209391 0.84898978 ]
+          [0.63405091 0.84990537 0.63600785 0.85082096 0.63796479 0.85173655 0.63992172 0.85259110 ]
+          [0.64187866 0.85350668 0.64383560 0.85442227 0.64579254 0.85527682 0.64774948 0.85619241 ]
+          [0.64970648 0.85704696 0.65166342 0.85790145 0.65362036 0.85881704 0.65557730 0.85967159 ]
+          [0.65753424 0.86052614 0.65949118 0.86138070 0.66144812 0.86229628 0.66340506 0.86315084 ]
+          [0.66536206 0.86400539 0.66731900 0.86485994 0.66927594 0.86571443 0.67123288 0.86650795 ]
+          [0.67318982 0.86736250 0.67514676 0.86821705 0.67710370 0.86907160 0.67906064 0.86992615 ]
+          [0.68101764 0.87071967 0.68297458 0.87157416 0.68493152 0.87236768 0.68688846 0.87322223 ]
+          [0.68884540 0.87401575 0.69080234 0.87487030 0.69275928 0.87566382 0.69471622 0.87651837 ]
+          [0.69667321 0.87731183 0.69863015 0.87810534 0.70058709 0.87889886 0.70254403 0.87975341 ]
+          [0.70450097 0.88054693 0.70645791 0.88134038 0.70841485 0.88213390 0.71037179 0.88292742 ]
+          [0.71232879 0.88372093 0.71428573 0.88451445 0.71624267 0.88530797 0.71819961 0.88610142 ]
+          [0.72015655 0.88689494 0.72211349 0.88768846 0.72407043 0.88842094 0.72602737 0.88921446 ]
+          [0.72798437 0.89000791 0.72994131 0.89074039 0.73189825 0.89153391 0.73385519 0.89232743 ]
+          [0.73581213 0.89305985 0.73776907 0.89385337 0.73972601 0.89464688 0.74168295 0.89537936 ]
+          [0.74363995 0.89617288 0.74559689 0.89690530 0.74755383 0.89763778 0.74951077 0.89843130 ]
+          [0.75146770 0.89916378 0.75342464 0.89995730 0.75538158 0.90068972 0.75733852 0.90142220 ]
+          [0.75929552 0.90221572 0.76125246 0.90294820 0.76320940 0.90368062 0.76516634 0.90447414 ]
+          [0.76712328 0.90520662 0.76908022 0.90593910 0.77103716 0.90667152 0.77299410 0.90746504 ]
+          [0.77495110 0.90819752 0.77690804 0.90893000 0.77886498 0.90966243 0.78082192 0.91039491 ]
+          [0.78277886 0.91118842 0.78473580 0.91192091 0.78669274 0.91265339 0.78864968 0.91338581 ]
+          [0.79060668 0.91411829 0.79256362 0.91485077 0.79452056 0.91558325 0.79647750 0.91637671 ]
+          [0.79843444 0.91710919 0.80039138 0.91784167 0.80234832 0.91857415 0.80430526 0.91930658 ]
+          [0.80626225 0.92003906 0.80821919 0.92083257 0.81017613 0.92156506 0.81213307 0.92229748 ]
+          [0.81409001 0.92302996 0.81604695 0.92376244 0.81800389 0.92449492 0.81996083 0.92528838 ]
+          [0.82191783 0.92602086 0.82387477 0.92675334 0.82583171 0.92748582 0.82778865 0.92827934 ]
+          [0.82974559 0.92901176 0.83170253 0.92974424 0.83365947 0.93053776 0.83561641 0.93127024 ]
+          [0.83757341 0.93200266 0.83953035 0.93279618 0.84148729 0.93352866 0.84344423 0.93426114 ]
+          [0.84540117 0.93505460 0.84735811 0.93578708 0.84931505 0.93658060 0.85127199 0.93731308 ]
+          [0.85322899 0.93810660 0.85518593 0.93883902 0.85714287 0.93963253 0.85909981 0.94042605 ]
+          [0.86105675 0.94115853 0.86301368 0.94195205 0.86497062 0.94274551 0.86692756 0.94347799 ]
+          [0.86888456 0.94427150 0.87084150 0.94506502 0.87279844 0.94585854 0.87475538 0.94659096 ]
+          [0.87671232 0.94738448 0.87866926 0.94817799 0.88062620 0.94897151 0.88258314 0.94976503 ]
+          [0.88454014 0.95055848 0.88649708 0.95135200 0.88845402 0.95214552 0.89041096 0.95293903 ]
+          [0.89236790 0.95379359 0.89432484 0.95458704 0.89628178 0.95538056 0.89823872 0.95617408 ]
+          [0.90019572 0.95696759 0.90215266 0.95782214 0.90410960 0.95861566 0.90606654 0.95940912 ]
+          [0.90802348 0.96026367 0.90998042 0.96105719 0.91193736 0.96191174 0.91389430 0.96270525 ]
+          [0.91585129 0.96355981 0.91780823 0.96435326 0.91976517 0.96520782 0.92172211 0.96600133 ]
+          [0.92367905 0.96685588 0.92563599 0.96771044 0.92759293 0.96850395 0.92954987 0.96935850 ]
+          [0.93150687 0.97021300 0.93346381 0.97100651 0.93542075 0.97186106 0.93737769 0.97271562 ]
+          [0.93933463 0.97357017 0.94129157 0.97436368 0.94324851 0.97521824 0.94520545 0.97607273 ]
+          [0.94716245 0.97692728 0.94911939 0.97778183 0.95107633 0.97857535 0.95303327 0.97942990 ]
+          [0.95499021 0.98028445 0.95694715 0.98113900 0.95890409 0.98199356 0.96086103 0.98278701 ]
+          [0.96281803 0.98364156 0.96477497 0.98449612 0.96673191 0.98535067 0.96868885 0.98614419 ]
+          [0.97064579 0.98699874 0.97260273 0.98785329 0.97455966 0.98864675 0.97651660 0.98950130 ]
+          [0.97847360 0.99029481 0.98043054 0.99114937 0.98238748 0.99194288 0.98434442 0.99279743 ]
+          [0.98630136 0.99359089 0.98825830 0.99438441 0.99021524 0.99523896 0.99217218 0.99603248 ]
+          [0.99412918 0.99682599 0.99608612 0.99761951 0.99804306 0.99841297 1.00000000 1.00000000 ]
+        android.tonemap.curveGreen (130001): float[1024]
+          [0.00000000 0.00000000 0.00195695 0.00683635 0.00391389 0.01367271 0.00587084 0.02044803 ]
+          [0.00782779 0.02716230 0.00978474 0.03387658 0.01174168 0.04052982 0.01369863 0.04718306 ]
+          [0.01565558 0.05377525 0.01761252 0.06036745 0.01956947 0.06689861 0.02152642 0.07336874 ]
+          [0.02348337 0.07983886 0.02544031 0.08624794 0.02739726 0.09259599 0.02935421 0.09894403 ]
+          [0.03131115 0.10529207 0.03326810 0.11151804 0.03522505 0.11774401 0.03718200 0.12396997 ]
+          [0.03913894 0.13013490 0.04109589 0.13623878 0.04305284 0.14228164 0.04500978 0.14832449 ]
+          [0.04696673 0.15430629 0.04892368 0.16028811 0.05088063 0.16620888 0.05283757 0.17206861 ]
+          [0.05479452 0.17792834 0.05675147 0.18372704 0.05870841 0.18946469 0.06066536 0.19520235 ]
+          [0.06262231 0.20087896 0.06457926 0.20655558 0.06653620 0.21211012 0.06849315 0.21766466 ]
+          [0.07045010 0.22321919 0.07240704 0.22871269 0.07436399 0.23414515 0.07632094 0.23951657 ]
+          [0.07827789 0.24488799 0.08023483 0.25019836 0.08219178 0.25550875 0.08414873 0.26069707 ]
+          [0.08610567 0.26588538 0.08806262 0.27107367 0.09001957 0.27620095 0.09197652 0.28126717 ]
+          [0.09393346 0.28633338 0.09589041 0.29133859 0.09784736 0.29628274 0.09980430 0.30116585 ]
+          [0.10176125 0.30604896 0.10371820 0.31093207 0.10567515 0.31569311 0.10763209 0.32045412 ]
+          [0.10958904 0.32521516 0.11154599 0.32991517 0.11350293 0.33455411 0.11545988 0.33913204 ]
+          [0.11741683 0.34370995 0.11937378 0.34822682 0.12133072 0.35274369 0.12328767 0.35719955 ]
+          [0.12524462 0.36159435 0.12720157 0.36598915 0.12915851 0.37032288 0.13111547 0.37465665 ]
+          [0.13307241 0.37892938 0.13502936 0.38314107 0.13698630 0.38735273 0.13894325 0.39150339 ]
+          [0.14090019 0.39559299 0.14285715 0.39968261 0.14481409 0.40377221 0.14677104 0.40773973 ]
+          [0.14872798 0.41176829 0.15068494 0.41567478 0.15264188 0.41958126 0.15459883 0.42348775 ]
+          [0.15655577 0.42727217 0.15851273 0.43111762 0.16046967 0.43490204 0.16242662 0.43862540 ]
+          [0.16438356 0.44228774 0.16634052 0.44601110 0.16829745 0.44961241 0.17025441 0.45321369 ]
+          [0.17221135 0.45681500 0.17416830 0.46035525 0.17612524 0.46383446 0.17808220 0.46731368 ]
+          [0.18003914 0.47073185 0.18199609 0.47415003 0.18395303 0.47750717 0.18590999 0.48086432 ]
+          [0.18786693 0.48422146 0.18982388 0.48745650 0.19178082 0.49075261 0.19373778 0.49398768 ]
+          [0.19569471 0.49716169 0.19765167 0.50033569 0.19960861 0.50344872 0.20156556 0.50656170 ]
+          [0.20352250 0.50967467 0.20547946 0.51272660 0.20743640 0.51571751 0.20939335 0.51870841 ]
+          [0.21135029 0.52169931 0.21330725 0.52462918 0.21526419 0.52755904 0.21722114 0.53042787 ]
+          [0.21917808 0.53329670 0.22113504 0.53610450 0.22309197 0.53891230 0.22504893 0.54172009 ]
+          [0.22700587 0.54446685 0.22896282 0.54721355 0.23091976 0.54989928 0.23287672 0.55258501 ]
+          [0.23483366 0.55520970 0.23679061 0.55789536 0.23874755 0.56045902 0.24070451 0.56308371 ]
+          [0.24266145 0.56564730 0.24461840 0.56814992 0.24657534 0.57065248 0.24853230 0.57315511 ]
+          [0.25048923 0.57565767 0.25244617 0.57809925 0.25440314 0.58047974 0.25636008 0.58292133 ]
+          [0.25831702 0.58530182 0.26027396 0.58768237 0.26223093 0.59000182 0.26418787 0.59232134 ]
+          [0.26614481 0.59464079 0.26810175 0.59689921 0.27005872 0.59915769 0.27201566 0.60141611 ]
+          [0.27397260 0.60361350 0.27592954 0.60581088 0.27788651 0.60800833 0.27984345 0.61014467 ]
+          [0.28180039 0.61234206 0.28375733 0.61441737 0.28571430 0.61655372 0.28767124 0.61862904 ]
+          [0.28962818 0.62070441 0.29158512 0.62277973 0.29354209 0.62479401 0.29549903 0.62686932 ]
+          [0.29745597 0.62882257 0.29941291 0.63083684 0.30136988 0.63279009 0.30332682 0.63480437 ]
+          [0.30528376 0.63669658 0.30724069 0.63864982 0.30919766 0.64054203 0.31115460 0.64243424 ]
+          [0.31311154 0.64432645 0.31506848 0.64621866 0.31702545 0.64804983 0.31898239 0.64988095 ]
+          [0.32093933 0.65171212 0.32289627 0.65354329 0.32485324 0.65531343 0.32681018 0.65714461 ]
+          [0.32876712 0.65891474 0.33072406 0.66068488 0.33268103 0.66239393 0.33463797 0.66416407 ]
+          [0.33659491 0.66587317 0.33855185 0.66758227 0.34050882 0.66929132 0.34246576 0.67093939 ]
+          [0.34442270 0.67264849 0.34637964 0.67429650 0.34833661 0.67594457 0.35029355 0.67759264 ]
+          [0.35225049 0.67924070 0.35420743 0.68082768 0.35616440 0.68241471 0.35812134 0.68406272 ]
+          [0.36007828 0.68564975 0.36203521 0.68717575 0.36399218 0.68876272 0.36594912 0.69034976 ]
+          [0.36790606 0.69187570 0.36986300 0.69340169 0.37181997 0.69492769 0.37377691 0.69645363 ]
+          [0.37573385 0.69797963 0.37769079 0.69944453 0.37964776 0.70097053 0.38160470 0.70243543 ]
+          [0.38356164 0.70390040 0.38551858 0.70536530 0.38747555 0.70683026 0.38943249 0.70829517 ]
+          [0.39138943 0.70976013 0.39334637 0.71116400 0.39530334 0.71262896 0.39726028 0.71403283 ]
+          [0.39921722 0.71543676 0.40117416 0.71684062 0.40313113 0.71824449 0.40508807 0.71964842 ]
+          [0.40704501 0.72099125 0.40900195 0.72239518 0.41095892 0.72373801 0.41291586 0.72514194 ]
+          [0.41487280 0.72648478 0.41682974 0.72782761 0.41878670 0.72917050 0.42074364 0.73051333 ]
+          [0.42270058 0.73185617 0.42465752 0.73313802 0.42661449 0.73448086 0.42857143 0.73576266 ]
+          [0.43052837 0.73710555 0.43248531 0.73838735 0.43444228 0.73966914 0.43639922 0.74095100 ]
+          [0.43835616 0.74223280 0.44031310 0.74351460 0.44227007 0.74479645 0.44422701 0.74607825 ]
+          [0.44618395 0.74736005 0.44814089 0.74858087 0.45009786 0.74986267 0.45205480 0.75108343 ]
+          [0.45401174 0.75230420 0.45596868 0.75358605 0.45792565 0.75480682 0.45988259 0.75602758 ]
+          [0.46183953 0.75724834 0.46379647 0.75846916 0.46575344 0.75968993 0.46771038 0.76091069 ]
+          [0.46966732 0.76207042 0.47162426 0.76329124 0.47358122 0.76451200 0.47553816 0.76567173 ]
+          [0.47749510 0.76689249 0.47945204 0.76805222 0.48140901 0.76921201 0.48336595 0.77037174 ]
+          [0.48532289 0.77159250 0.48727983 0.77275223 0.48923680 0.77391195 0.49119374 0.77507174 ]
+          [0.49315068 0.77623147 0.49510762 0.77733016 0.49706459 0.77848989 0.49902153 0.77964962 ]
+          [0.50097847 0.78080940 0.50293541 0.78190809 0.50489235 0.78306782 0.50684929 0.78416651 ]
+          [0.50880629 0.78526521 0.51076323 0.78642493 0.51272017 0.78752363 0.51467711 0.78862238 ]
+          [0.51663405 0.78972107 0.51859099 0.79081976 0.52054793 0.79191846 0.52250487 0.79301715 ]
+          [0.52446187 0.79411584 0.52641881 0.79521453 0.52837574 0.79631323 0.53033268 0.79741198 ]
+          [0.53228962 0.79844964 0.53424656 0.79954833 0.53620350 0.80064702 0.53816044 0.80168468 ]
+          [0.54011744 0.80278337 0.54207438 0.80382103 0.54403132 0.80485868 0.54598826 0.80595738 ]
+          [0.54794520 0.80699503 0.54990214 0.80803269 0.55185908 0.80907035 0.55381602 0.81010807 ]
+          [0.55577302 0.81114572 0.55772996 0.81218338 0.55968690 0.81322104 0.56164384 0.81425869 ]
+          [0.56360078 0.81523532 0.56555772 0.81627297 0.56751466 0.81731063 0.56947160 0.81828725 ]
+          [0.57142860 0.81932491 0.57338554 0.82030153 0.57534248 0.82133919 0.57729942 0.82231581 ]
+          [0.57925636 0.82335347 0.58121330 0.82433009 0.58317024 0.82530671 0.58512717 0.82628334 ]
+          [0.58708417 0.82725996 0.58904111 0.82823658 0.59099805 0.82927424 0.59295499 0.83018982 ]
+          [0.59491193 0.83116645 0.59686887 0.83214307 0.59882581 0.83311969 0.60078275 0.83409631 ]
+          [0.60273975 0.83501190 0.60469669 0.83598852 0.60665363 0.83696514 0.60861057 0.83788073 ]
+          [0.61056751 0.83885735 0.61252445 0.83977294 0.61448139 0.84068853 0.61643833 0.84166515 ]
+          [0.61839533 0.84258074 0.62035227 0.84349632 0.62230921 0.84441191 0.62426615 0.84532750 ]
+          [0.62622309 0.84624308 0.62818003 0.84715861 0.63013697 0.84807420 0.63209391 0.84898978 ]
+          [0.63405091 0.84990537 0.63600785 0.85082096 0.63796479 0.85173655 0.63992172 0.85259110 ]
+          [0.64187866 0.85350668 0.64383560 0.85442227 0.64579254 0.85527682 0.64774948 0.85619241 ]
+          [0.64970648 0.85704696 0.65166342 0.85790145 0.65362036 0.85881704 0.65557730 0.85967159 ]
+          [0.65753424 0.86052614 0.65949118 0.86138070 0.66144812 0.86229628 0.66340506 0.86315084 ]
+          [0.66536206 0.86400539 0.66731900 0.86485994 0.66927594 0.86571443 0.67123288 0.86650795 ]
+          [0.67318982 0.86736250 0.67514676 0.86821705 0.67710370 0.86907160 0.67906064 0.86992615 ]
+          [0.68101764 0.87071967 0.68297458 0.87157416 0.68493152 0.87236768 0.68688846 0.87322223 ]
+          [0.68884540 0.87401575 0.69080234 0.87487030 0.69275928 0.87566382 0.69471622 0.87651837 ]
+          [0.69667321 0.87731183 0.69863015 0.87810534 0.70058709 0.87889886 0.70254403 0.87975341 ]
+          [0.70450097 0.88054693 0.70645791 0.88134038 0.70841485 0.88213390 0.71037179 0.88292742 ]
+          [0.71232879 0.88372093 0.71428573 0.88451445 0.71624267 0.88530797 0.71819961 0.88610142 ]
+          [0.72015655 0.88689494 0.72211349 0.88768846 0.72407043 0.88842094 0.72602737 0.88921446 ]
+          [0.72798437 0.89000791 0.72994131 0.89074039 0.73189825 0.89153391 0.73385519 0.89232743 ]
+          [0.73581213 0.89305985 0.73776907 0.89385337 0.73972601 0.89464688 0.74168295 0.89537936 ]
+          [0.74363995 0.89617288 0.74559689 0.89690530 0.74755383 0.89763778 0.74951077 0.89843130 ]
+          [0.75146770 0.89916378 0.75342464 0.89995730 0.75538158 0.90068972 0.75733852 0.90142220 ]
+          [0.75929552 0.90221572 0.76125246 0.90294820 0.76320940 0.90368062 0.76516634 0.90447414 ]
+          [0.76712328 0.90520662 0.76908022 0.90593910 0.77103716 0.90667152 0.77299410 0.90746504 ]
+          [0.77495110 0.90819752 0.77690804 0.90893000 0.77886498 0.90966243 0.78082192 0.91039491 ]
+          [0.78277886 0.91118842 0.78473580 0.91192091 0.78669274 0.91265339 0.78864968 0.91338581 ]
+          [0.79060668 0.91411829 0.79256362 0.91485077 0.79452056 0.91558325 0.79647750 0.91637671 ]
+          [0.79843444 0.91710919 0.80039138 0.91784167 0.80234832 0.91857415 0.80430526 0.91930658 ]
+          [0.80626225 0.92003906 0.80821919 0.92083257 0.81017613 0.92156506 0.81213307 0.92229748 ]
+          [0.81409001 0.92302996 0.81604695 0.92376244 0.81800389 0.92449492 0.81996083 0.92528838 ]
+          [0.82191783 0.92602086 0.82387477 0.92675334 0.82583171 0.92748582 0.82778865 0.92827934 ]
+          [0.82974559 0.92901176 0.83170253 0.92974424 0.83365947 0.93053776 0.83561641 0.93127024 ]
+          [0.83757341 0.93200266 0.83953035 0.93279618 0.84148729 0.93352866 0.84344423 0.93426114 ]
+          [0.84540117 0.93505460 0.84735811 0.93578708 0.84931505 0.93658060 0.85127199 0.93731308 ]
+          [0.85322899 0.93810660 0.85518593 0.93883902 0.85714287 0.93963253 0.85909981 0.94042605 ]
+          [0.86105675 0.94115853 0.86301368 0.94195205 0.86497062 0.94274551 0.86692756 0.94347799 ]
+          [0.86888456 0.94427150 0.87084150 0.94506502 0.87279844 0.94585854 0.87475538 0.94659096 ]
+          [0.87671232 0.94738448 0.87866926 0.94817799 0.88062620 0.94897151 0.88258314 0.94976503 ]
+          [0.88454014 0.95055848 0.88649708 0.95135200 0.88845402 0.95214552 0.89041096 0.95293903 ]
+          [0.89236790 0.95379359 0.89432484 0.95458704 0.89628178 0.95538056 0.89823872 0.95617408 ]
+          [0.90019572 0.95696759 0.90215266 0.95782214 0.90410960 0.95861566 0.90606654 0.95940912 ]
+          [0.90802348 0.96026367 0.90998042 0.96105719 0.91193736 0.96191174 0.91389430 0.96270525 ]
+          [0.91585129 0.96355981 0.91780823 0.96435326 0.91976517 0.96520782 0.92172211 0.96600133 ]
+          [0.92367905 0.96685588 0.92563599 0.96771044 0.92759293 0.96850395 0.92954987 0.96935850 ]
+          [0.93150687 0.97021300 0.93346381 0.97100651 0.93542075 0.97186106 0.93737769 0.97271562 ]
+          [0.93933463 0.97357017 0.94129157 0.97436368 0.94324851 0.97521824 0.94520545 0.97607273 ]
+          [0.94716245 0.97692728 0.94911939 0.97778183 0.95107633 0.97857535 0.95303327 0.97942990 ]
+          [0.95499021 0.98028445 0.95694715 0.98113900 0.95890409 0.98199356 0.96086103 0.98278701 ]
+          [0.96281803 0.98364156 0.96477497 0.98449612 0.96673191 0.98535067 0.96868885 0.98614419 ]
+          [0.97064579 0.98699874 0.97260273 0.98785329 0.97455966 0.98864675 0.97651660 0.98950130 ]
+          [0.97847360 0.99029481 0.98043054 0.99114937 0.98238748 0.99194288 0.98434442 0.99279743 ]
+          [0.98630136 0.99359089 0.98825830 0.99438441 0.99021524 0.99523896 0.99217218 0.99603248 ]
+          [0.99412918 0.99682599 0.99608612 0.99761951 0.99804306 0.99841297 1.00000000 1.00000000 ]
+        android.tonemap.curveRed (130002): float[1024]
+          [0.00000000 0.00000000 0.00195695 0.00683635 0.00391389 0.01367271 0.00587084 0.02044803 ]
+          [0.00782779 0.02716230 0.00978474 0.03387658 0.01174168 0.04052982 0.01369863 0.04718306 ]
+          [0.01565558 0.05377525 0.01761252 0.06036745 0.01956947 0.06689861 0.02152642 0.07336874 ]
+          [0.02348337 0.07983886 0.02544031 0.08624794 0.02739726 0.09259599 0.02935421 0.09894403 ]
+          [0.03131115 0.10529207 0.03326810 0.11151804 0.03522505 0.11774401 0.03718200 0.12396997 ]
+          [0.03913894 0.13013490 0.04109589 0.13623878 0.04305284 0.14228164 0.04500978 0.14832449 ]
+          [0.04696673 0.15430629 0.04892368 0.16028811 0.05088063 0.16620888 0.05283757 0.17206861 ]
+          [0.05479452 0.17792834 0.05675147 0.18372704 0.05870841 0.18946469 0.06066536 0.19520235 ]
+          [0.06262231 0.20087896 0.06457926 0.20655558 0.06653620 0.21211012 0.06849315 0.21766466 ]
+          [0.07045010 0.22321919 0.07240704 0.22871269 0.07436399 0.23414515 0.07632094 0.23951657 ]
+          [0.07827789 0.24488799 0.08023483 0.25019836 0.08219178 0.25550875 0.08414873 0.26069707 ]
+          [0.08610567 0.26588538 0.08806262 0.27107367 0.09001957 0.27620095 0.09197652 0.28126717 ]
+          [0.09393346 0.28633338 0.09589041 0.29133859 0.09784736 0.29628274 0.09980430 0.30116585 ]
+          [0.10176125 0.30604896 0.10371820 0.31093207 0.10567515 0.31569311 0.10763209 0.32045412 ]
+          [0.10958904 0.32521516 0.11154599 0.32991517 0.11350293 0.33455411 0.11545988 0.33913204 ]
+          [0.11741683 0.34370995 0.11937378 0.34822682 0.12133072 0.35274369 0.12328767 0.35719955 ]
+          [0.12524462 0.36159435 0.12720157 0.36598915 0.12915851 0.37032288 0.13111547 0.37465665 ]
+          [0.13307241 0.37892938 0.13502936 0.38314107 0.13698630 0.38735273 0.13894325 0.39150339 ]
+          [0.14090019 0.39559299 0.14285715 0.39968261 0.14481409 0.40377221 0.14677104 0.40773973 ]
+          [0.14872798 0.41176829 0.15068494 0.41567478 0.15264188 0.41958126 0.15459883 0.42348775 ]
+          [0.15655577 0.42727217 0.15851273 0.43111762 0.16046967 0.43490204 0.16242662 0.43862540 ]
+          [0.16438356 0.44228774 0.16634052 0.44601110 0.16829745 0.44961241 0.17025441 0.45321369 ]
+          [0.17221135 0.45681500 0.17416830 0.46035525 0.17612524 0.46383446 0.17808220 0.46731368 ]
+          [0.18003914 0.47073185 0.18199609 0.47415003 0.18395303 0.47750717 0.18590999 0.48086432 ]
+          [0.18786693 0.48422146 0.18982388 0.48745650 0.19178082 0.49075261 0.19373778 0.49398768 ]
+          [0.19569471 0.49716169 0.19765167 0.50033569 0.19960861 0.50344872 0.20156556 0.50656170 ]
+          [0.20352250 0.50967467 0.20547946 0.51272660 0.20743640 0.51571751 0.20939335 0.51870841 ]
+          [0.21135029 0.52169931 0.21330725 0.52462918 0.21526419 0.52755904 0.21722114 0.53042787 ]
+          [0.21917808 0.53329670 0.22113504 0.53610450 0.22309197 0.53891230 0.22504893 0.54172009 ]
+          [0.22700587 0.54446685 0.22896282 0.54721355 0.23091976 0.54989928 0.23287672 0.55258501 ]
+          [0.23483366 0.55520970 0.23679061 0.55789536 0.23874755 0.56045902 0.24070451 0.56308371 ]
+          [0.24266145 0.56564730 0.24461840 0.56814992 0.24657534 0.57065248 0.24853230 0.57315511 ]
+          [0.25048923 0.57565767 0.25244617 0.57809925 0.25440314 0.58047974 0.25636008 0.58292133 ]
+          [0.25831702 0.58530182 0.26027396 0.58768237 0.26223093 0.59000182 0.26418787 0.59232134 ]
+          [0.26614481 0.59464079 0.26810175 0.59689921 0.27005872 0.59915769 0.27201566 0.60141611 ]
+          [0.27397260 0.60361350 0.27592954 0.60581088 0.27788651 0.60800833 0.27984345 0.61014467 ]
+          [0.28180039 0.61234206 0.28375733 0.61441737 0.28571430 0.61655372 0.28767124 0.61862904 ]
+          [0.28962818 0.62070441 0.29158512 0.62277973 0.29354209 0.62479401 0.29549903 0.62686932 ]
+          [0.29745597 0.62882257 0.29941291 0.63083684 0.30136988 0.63279009 0.30332682 0.63480437 ]
+          [0.30528376 0.63669658 0.30724069 0.63864982 0.30919766 0.64054203 0.31115460 0.64243424 ]
+          [0.31311154 0.64432645 0.31506848 0.64621866 0.31702545 0.64804983 0.31898239 0.64988095 ]
+          [0.32093933 0.65171212 0.32289627 0.65354329 0.32485324 0.65531343 0.32681018 0.65714461 ]
+          [0.32876712 0.65891474 0.33072406 0.66068488 0.33268103 0.66239393 0.33463797 0.66416407 ]
+          [0.33659491 0.66587317 0.33855185 0.66758227 0.34050882 0.66929132 0.34246576 0.67093939 ]
+          [0.34442270 0.67264849 0.34637964 0.67429650 0.34833661 0.67594457 0.35029355 0.67759264 ]
+          [0.35225049 0.67924070 0.35420743 0.68082768 0.35616440 0.68241471 0.35812134 0.68406272 ]
+          [0.36007828 0.68564975 0.36203521 0.68717575 0.36399218 0.68876272 0.36594912 0.69034976 ]
+          [0.36790606 0.69187570 0.36986300 0.69340169 0.37181997 0.69492769 0.37377691 0.69645363 ]
+          [0.37573385 0.69797963 0.37769079 0.69944453 0.37964776 0.70097053 0.38160470 0.70243543 ]
+          [0.38356164 0.70390040 0.38551858 0.70536530 0.38747555 0.70683026 0.38943249 0.70829517 ]
+          [0.39138943 0.70976013 0.39334637 0.71116400 0.39530334 0.71262896 0.39726028 0.71403283 ]
+          [0.39921722 0.71543676 0.40117416 0.71684062 0.40313113 0.71824449 0.40508807 0.71964842 ]
+          [0.40704501 0.72099125 0.40900195 0.72239518 0.41095892 0.72373801 0.41291586 0.72514194 ]
+          [0.41487280 0.72648478 0.41682974 0.72782761 0.41878670 0.72917050 0.42074364 0.73051333 ]
+          [0.42270058 0.73185617 0.42465752 0.73313802 0.42661449 0.73448086 0.42857143 0.73576266 ]
+          [0.43052837 0.73710555 0.43248531 0.73838735 0.43444228 0.73966914 0.43639922 0.74095100 ]
+          [0.43835616 0.74223280 0.44031310 0.74351460 0.44227007 0.74479645 0.44422701 0.74607825 ]
+          [0.44618395 0.74736005 0.44814089 0.74858087 0.45009786 0.74986267 0.45205480 0.75108343 ]
+          [0.45401174 0.75230420 0.45596868 0.75358605 0.45792565 0.75480682 0.45988259 0.75602758 ]
+          [0.46183953 0.75724834 0.46379647 0.75846916 0.46575344 0.75968993 0.46771038 0.76091069 ]
+          [0.46966732 0.76207042 0.47162426 0.76329124 0.47358122 0.76451200 0.47553816 0.76567173 ]
+          [0.47749510 0.76689249 0.47945204 0.76805222 0.48140901 0.76921201 0.48336595 0.77037174 ]
+          [0.48532289 0.77159250 0.48727983 0.77275223 0.48923680 0.77391195 0.49119374 0.77507174 ]
+          [0.49315068 0.77623147 0.49510762 0.77733016 0.49706459 0.77848989 0.49902153 0.77964962 ]
+          [0.50097847 0.78080940 0.50293541 0.78190809 0.50489235 0.78306782 0.50684929 0.78416651 ]
+          [0.50880629 0.78526521 0.51076323 0.78642493 0.51272017 0.78752363 0.51467711 0.78862238 ]
+          [0.51663405 0.78972107 0.51859099 0.79081976 0.52054793 0.79191846 0.52250487 0.79301715 ]
+          [0.52446187 0.79411584 0.52641881 0.79521453 0.52837574 0.79631323 0.53033268 0.79741198 ]
+          [0.53228962 0.79844964 0.53424656 0.79954833 0.53620350 0.80064702 0.53816044 0.80168468 ]
+          [0.54011744 0.80278337 0.54207438 0.80382103 0.54403132 0.80485868 0.54598826 0.80595738 ]
+          [0.54794520 0.80699503 0.54990214 0.80803269 0.55185908 0.80907035 0.55381602 0.81010807 ]
+          [0.55577302 0.81114572 0.55772996 0.81218338 0.55968690 0.81322104 0.56164384 0.81425869 ]
+          [0.56360078 0.81523532 0.56555772 0.81627297 0.56751466 0.81731063 0.56947160 0.81828725 ]
+          [0.57142860 0.81932491 0.57338554 0.82030153 0.57534248 0.82133919 0.57729942 0.82231581 ]
+          [0.57925636 0.82335347 0.58121330 0.82433009 0.58317024 0.82530671 0.58512717 0.82628334 ]
+          [0.58708417 0.82725996 0.58904111 0.82823658 0.59099805 0.82927424 0.59295499 0.83018982 ]
+          [0.59491193 0.83116645 0.59686887 0.83214307 0.59882581 0.83311969 0.60078275 0.83409631 ]
+          [0.60273975 0.83501190 0.60469669 0.83598852 0.60665363 0.83696514 0.60861057 0.83788073 ]
+          [0.61056751 0.83885735 0.61252445 0.83977294 0.61448139 0.84068853 0.61643833 0.84166515 ]
+          [0.61839533 0.84258074 0.62035227 0.84349632 0.62230921 0.84441191 0.62426615 0.84532750 ]
+          [0.62622309 0.84624308 0.62818003 0.84715861 0.63013697 0.84807420 0.63209391 0.84898978 ]
+          [0.63405091 0.84990537 0.63600785 0.85082096 0.63796479 0.85173655 0.63992172 0.85259110 ]
+          [0.64187866 0.85350668 0.64383560 0.85442227 0.64579254 0.85527682 0.64774948 0.85619241 ]
+          [0.64970648 0.85704696 0.65166342 0.85790145 0.65362036 0.85881704 0.65557730 0.85967159 ]
+          [0.65753424 0.86052614 0.65949118 0.86138070 0.66144812 0.86229628 0.66340506 0.86315084 ]
+          [0.66536206 0.86400539 0.66731900 0.86485994 0.66927594 0.86571443 0.67123288 0.86650795 ]
+          [0.67318982 0.86736250 0.67514676 0.86821705 0.67710370 0.86907160 0.67906064 0.86992615 ]
+          [0.68101764 0.87071967 0.68297458 0.87157416 0.68493152 0.87236768 0.68688846 0.87322223 ]
+          [0.68884540 0.87401575 0.69080234 0.87487030 0.69275928 0.87566382 0.69471622 0.87651837 ]
+          [0.69667321 0.87731183 0.69863015 0.87810534 0.70058709 0.87889886 0.70254403 0.87975341 ]
+          [0.70450097 0.88054693 0.70645791 0.88134038 0.70841485 0.88213390 0.71037179 0.88292742 ]
+          [0.71232879 0.88372093 0.71428573 0.88451445 0.71624267 0.88530797 0.71819961 0.88610142 ]
+          [0.72015655 0.88689494 0.72211349 0.88768846 0.72407043 0.88842094 0.72602737 0.88921446 ]
+          [0.72798437 0.89000791 0.72994131 0.89074039 0.73189825 0.89153391 0.73385519 0.89232743 ]
+          [0.73581213 0.89305985 0.73776907 0.89385337 0.73972601 0.89464688 0.74168295 0.89537936 ]
+          [0.74363995 0.89617288 0.74559689 0.89690530 0.74755383 0.89763778 0.74951077 0.89843130 ]
+          [0.75146770 0.89916378 0.75342464 0.89995730 0.75538158 0.90068972 0.75733852 0.90142220 ]
+          [0.75929552 0.90221572 0.76125246 0.90294820 0.76320940 0.90368062 0.76516634 0.90447414 ]
+          [0.76712328 0.90520662 0.76908022 0.90593910 0.77103716 0.90667152 0.77299410 0.90746504 ]
+          [0.77495110 0.90819752 0.77690804 0.90893000 0.77886498 0.90966243 0.78082192 0.91039491 ]
+          [0.78277886 0.91118842 0.78473580 0.91192091 0.78669274 0.91265339 0.78864968 0.91338581 ]
+          [0.79060668 0.91411829 0.79256362 0.91485077 0.79452056 0.91558325 0.79647750 0.91637671 ]
+          [0.79843444 0.91710919 0.80039138 0.91784167 0.80234832 0.91857415 0.80430526 0.91930658 ]
+          [0.80626225 0.92003906 0.80821919 0.92083257 0.81017613 0.92156506 0.81213307 0.92229748 ]
+          [0.81409001 0.92302996 0.81604695 0.92376244 0.81800389 0.92449492 0.81996083 0.92528838 ]
+          [0.82191783 0.92602086 0.82387477 0.92675334 0.82583171 0.92748582 0.82778865 0.92827934 ]
+          [0.82974559 0.92901176 0.83170253 0.92974424 0.83365947 0.93053776 0.83561641 0.93127024 ]
+          [0.83757341 0.93200266 0.83953035 0.93279618 0.84148729 0.93352866 0.84344423 0.93426114 ]
+          [0.84540117 0.93505460 0.84735811 0.93578708 0.84931505 0.93658060 0.85127199 0.93731308 ]
+          [0.85322899 0.93810660 0.85518593 0.93883902 0.85714287 0.93963253 0.85909981 0.94042605 ]
+          [0.86105675 0.94115853 0.86301368 0.94195205 0.86497062 0.94274551 0.86692756 0.94347799 ]
+          [0.86888456 0.94427150 0.87084150 0.94506502 0.87279844 0.94585854 0.87475538 0.94659096 ]
+          [0.87671232 0.94738448 0.87866926 0.94817799 0.88062620 0.94897151 0.88258314 0.94976503 ]
+          [0.88454014 0.95055848 0.88649708 0.95135200 0.88845402 0.95214552 0.89041096 0.95293903 ]
+          [0.89236790 0.95379359 0.89432484 0.95458704 0.89628178 0.95538056 0.89823872 0.95617408 ]
+          [0.90019572 0.95696759 0.90215266 0.95782214 0.90410960 0.95861566 0.90606654 0.95940912 ]
+          [0.90802348 0.96026367 0.90998042 0.96105719 0.91193736 0.96191174 0.91389430 0.96270525 ]
+          [0.91585129 0.96355981 0.91780823 0.96435326 0.91976517 0.96520782 0.92172211 0.96600133 ]
+          [0.92367905 0.96685588 0.92563599 0.96771044 0.92759293 0.96850395 0.92954987 0.96935850 ]
+          [0.93150687 0.97021300 0.93346381 0.97100651 0.93542075 0.97186106 0.93737769 0.97271562 ]
+          [0.93933463 0.97357017 0.94129157 0.97436368 0.94324851 0.97521824 0.94520545 0.97607273 ]
+          [0.94716245 0.97692728 0.94911939 0.97778183 0.95107633 0.97857535 0.95303327 0.97942990 ]
+          [0.95499021 0.98028445 0.95694715 0.98113900 0.95890409 0.98199356 0.96086103 0.98278701 ]
+          [0.96281803 0.98364156 0.96477497 0.98449612 0.96673191 0.98535067 0.96868885 0.98614419 ]
+          [0.97064579 0.98699874 0.97260273 0.98785329 0.97455966 0.98864675 0.97651660 0.98950130 ]
+          [0.97847360 0.99029481 0.98043054 0.99114937 0.98238748 0.99194288 0.98434442 0.99279743 ]
+          [0.98630136 0.99359089 0.98825830 0.99438441 0.99021524 0.99523896 0.99217218 0.99603248 ]
+          [0.99412918 0.99682599 0.99608612 0.99761951 0.99804306 0.99841297 1.00000000 1.00000000 ]
+        android.tonemap.mode (130003): byte[1]
+          [HIGH_QUALITY ]
+        android.blackLevel.lock (160000): byte[1]
+          [OFF ]
+        android.sync.frameNumber (170000): int64[1]
+          [13072 ]
+        org.codeaurora.qcamera3.privatedata.privatedata_reprocess (80010000): int32[2024]
+          [-215343100 -215846908 -215396348 -215396348 ]
+          [-215396348 -215396348 -215396348 -215396348 ]
+          [-215396348 -215396348 -215396348 -215871484 ]
+          [-215543800 0 65535 1087025076 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 -1082130432 -1082130432 -1082130432 ]
+          [-1082130432 -1082130432 -1082130432 2858 ]
+          [0 0 0 0 ]
+          [0 12 0 -291505792 ]
+          [-224997376 -149265896 0 -211651940 ]
+          [-254928640 1 0 1009604025 ]
+          [1131721633 0 633 225 ]
+          [-153147024 1065353216 1013 0 ]
+          [0 0 0 0 ]
+          [0 0 0 1 ]
+          [0 13073 0 1070749435 ]
+          [1065353216 1070420513 1070750461 1065353216 ]
+          [1070420239 5750 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 3 ]
+          [3 3 3 0 ]
+          [0 8 8 3 ]
+          [3 3 6 0 ]
+          [0 0 8 7 ]
+          [7 7 0 0 ]
+          [0 8 8 0 ]
+          [7 7 0 0 ]
+          [8 8 8 0 ]
+          [8 0 8 8 ]
+          [8 8 8 8 ]
+          [8 0 0 0 ]
+          [0 0 8 7 ]
+          [7 7 7 7 ]
+          [7 8 8 1 ]
+          [8 8 16 16 ]
+          [8 8 8 1 ]
+          [1 0 0 1075124686 ]
+          [-1079014903 1026215327 -1102712721 1069822666 ]
+          [-1095904526 -1140327239 -1080679203 1074501832 ]
+          [0 0 0 0 ]
+          [0 0 0 29 ]
+          [121 1133641728 1150738432 1094818202 ]
+          [8 0 0 0 ]
+          [0 47 1835008 1835120 ]
+          [1818848 1802575 1802685 1786411 ]
+          [1786520 1770245 1770353 1754077 ]
+          [1737800 1737906 1721628 1705349 ]
+          [1705453 1705557 1672893 1672995 ]
+          [1673097 1656815 1640532 1624248 ]
+          [1624347 1608062 1608160 1591874 ]
+          [1575587 1575683 1559395 1543106 ]
+          [1543200 1526910 1527003 1494328 ]
+          [1494419 1494510 1478217 1461923 ]
+          [1445628 1445716 1429420 1429507 ]
+          [1396826 1396911 1396996 1380697 ]
+          [1364397 1364480 1348179 1331877 ]
+          [1315574 1315654 1315734 1283046 ]
+          [1283124 1283202 1266896 1250589 ]
+          [1234281 1234356 1218047 1218121 ]
+          [1201811 1185500 1185572 1169260 ]
+          [1169331 1153018 1136704 1136773 ]
+          [1120458 1104142 1104209 1104276 ]
+          [1071575 1088024 1055322 1055386 ]
+          [1055450 1022746 1039192 1022871 ]
+          [1006549 990226 1006670 973963 ]
+          [974022 974081 957756 941430 ]
+          [941487 925160 925216 908888 ]
+          [908943 908998 876285 892722 ]
+          [876392 860061 860113 843781 ]
+          [843832 843883 827550 811216 ]
+          [811265 811314 794979 795027 ]
+          [778691 778738 762401 762447 ]
+          [762493 746155 746200 729861 ]
+          [729905 713565 729992 697268 ]
+          [713694 697353 681011 681052 ]
+          [681093 681134 664791 648447 ]
+          [664870 648526 648565 632220 ]
+          [632258 632296 615950 615987 ]
+          [616024 599677 599713 599749 ]
+          [583401 599820 567088 583506 ]
+          [567157 567191 567225 550875 ]
+          [567292 534558 550974 534623 ]
+          [551039 518304 534719 518367 ]
+          [518398 518429 518460 502107 ]
+          [502137 502167 502197 485843 ]
+          [502256 485902 485931 469576 ]
+          [485988 469633 469661 469689 ]
+          [453333 469744 453388 453415 ]
+          [453442 453469 437112 437138 ]
+          [453548 437191 420833 437242 ]
+          [437268 420910 420935 420960 ]
+          [420985 421010 404651 421059 ]
+          [404700 404724 404748 404772 ]
+          [404796 404820 388460 404867 ]
+          [388507 388530 388553 388576 ]
+          [388599 372238 388644 372283 ]
+          [388689 372328 372350 372372 ]
+          [372394 372416 356054 372459 ]
+          [356097 372502 356140 356161 ]
+          [356182 356203 356224 356245 ]
+          [356266 356287 339924 356328 ]
+          [339965 339985 356389 340026 ]
+          [340046 340066 340086 340106 ]
+          [340126 323762 340165 340185 ]
+          [323821 340224 323860 323879 ]
+          [323898 340301 323937 323956 ]
+          [323975 323994 307629 324031 ]
+          [324050 324069 307704 324106 ]
+          [307741 307759 324161 307796 ]
+          [307814 307832 307850 307868 ]
+          [307886 307904 307922 307940 ]
+          [307958 291592 307993 308011 ]
+          [291645 308046 291680 291697 ]
+          [308098 291732 291749 291766 ]
+          [291783 291800 291817 291834 ]
+          [291851 275484 291884 291901 ]
+          [275534 291934 275567 291967 ]
+          [275600 292000 275633 275649 ]
+          [275665 275681 275697 292097 ]
+          [259346 275745 275761 275777 ]
+          [275793 259425 275824 275840 ]
+          [259472 275871 259503 259518 ]
+          [275917 259549 259564 259579 ]
+          [259594 259609 259624 259639 ]
+          [259654 259669 259684 259699 ]
+          [243330 259728 259743 243374 ]
+          [259772 243403 243417 259815 ]
+          [243446 243460 243474 259872 ]
+          [243503 243517 243531 243545 ]
+          [227175 243572 243586 243600 ]
+          [243614 227244 243641 227271 ]
+          [243668 227298 243695 227325 ]
+          [243722 227352 227365 227378 ]
+          [243775 227405 227418 227431 ]
+          [227444 227457 227470 227483 ]
+          [227496 227509 227522 211151 ]
+          [227547 227560 211189 227585 ]
+          [227598 211227 227623 227636 ]
+          [211265 227661 211290 211302 ]
+          [227698 211327 227723 211352 ]
+          [211364 227760 211389 211401 ]
+          [227797 211426 211438 211450 ]
+          [227846 211475 211487 211499 ]
+          [211511 227907 211536 211548 ]
+          [211560 211572 211584 211596 ]
+          [227992 211621 211633 211645 ]
+          [211657 211669 228065 211694 ]
+          [211706 211718 211730 211742 ]
+          [228138 211767 211779 211791 ]
+          [228187 211816 211828 228224 ]
+          [211853 211865 228261 211890 ]
+          [211902 228298 211927 228323 ]
+          [211952 228348 211977 228373 ]
+          [228386 212015 228411 228424 ]
+          [212053 228449 228462 228475 ]
+          [212104 228500 228513 228526 ]
+          [228539 228552 228565 228578 ]
+          [228591 244988 228618 228631 ]
+          [228644 228657 245054 228684 ]
+          [228697 245094 228724 245121 ]
+          [228751 245148 228778 245175 ]
+          [228805 245202 245216 228846 ]
+          [245243 245257 228887 245284 ]
+          [245298 245312 228942 245339 ]
+          [245353 245367 245381 229011 ]
+          [245408 245422 245436 245450 ]
+          [229080 245477 245491 245505 ]
+          [229135 245532 245546 229176 ]
+          [245573 229203 245600 229230 ]
+          [245627 229257 229270 245667 ]
+          [229297 229310 229323 229336 ]
+          [442341 32767 1835008 1835120 ]
+          [1818848 1802575 1802685 1786411 ]
+          [1786520 1770245 1770353 1754077 ]
+          [1737800 1737906 1721628 1705349 ]
+          [1705453 1705557 1672893 1672995 ]
+          [1673097 1656815 1640532 1624248 ]
+          [1624347 1608062 1608160 1591874 ]
+          [1575587 1575683 1559395 1543106 ]
+          [1543200 1526910 1527003 1494328 ]
+          [1494419 1494510 1478217 1461923 ]
+          [1445628 1445716 1429420 1429507 ]
+          [1396826 1396911 1396996 1380697 ]
+          [1364397 1364480 1348179 1331877 ]
+          [1315574 1315654 1315734 1283046 ]
+          [1283124 1283202 1266896 1250589 ]
+          [1234281 1234356 1218047 1218121 ]
+          [1201811 1185500 1185572 1169260 ]
+          [1169331 1153018 1136704 1136773 ]
+          [1120458 1104142 1104209 1104276 ]
+          [1071575 1088024 1055322 1055386 ]
+          [1055450 1022746 1039192 1022871 ]
+          [1006549 990226 1006670 973963 ]
+          [974022 974081 957756 941430 ]
+          [941487 925160 925216 908888 ]
+          [908943 908998 876285 892722 ]
+          [876392 860061 860113 843781 ]
+          [843832 843883 827550 811216 ]
+          [811265 811314 794979 795027 ]
+          [778691 778738 762401 762447 ]
+          [762493 746155 746200 729861 ]
+          [729905 713565 729992 697268 ]
+          [713694 697353 681011 681052 ]
+          [681093 681134 664791 648447 ]
+          [664870 648526 648565 632220 ]
+          [632258 632296 615950 615987 ]
+          [616024 599677 599713 599749 ]
+          [583401 599820 567088 583506 ]
+          [567157 567191 567225 550875 ]
+          [567292 534558 550974 534623 ]
+          [551039 518304 534719 518367 ]
+          [518398 518429 518460 502107 ]
+          [502137 502167 502197 485843 ]
+          [502256 485902 485931 469576 ]
+          [485988 469633 469661 469689 ]
+          [453333 469744 453388 453415 ]
+          [453442 453469 437112 437138 ]
+          [453548 437191 420833 437242 ]
+          [437268 420910 420935 420960 ]
+          [420985 421010 404651 421059 ]
+          [404700 404724 404748 404772 ]
+          [404796 404820 388460 404867 ]
+          [388507 388530 388553 388576 ]
+          [388599 372238 388644 372283 ]
+          [388689 372328 372350 372372 ]
+          [372394 372416 356054 372459 ]
+          [356097 372502 356140 356161 ]
+          [356182 356203 356224 356245 ]
+          [356266 356287 339924 356328 ]
+          [339965 339985 356389 340026 ]
+          [340046 340066 340086 340106 ]
+          [340126 323762 340165 340185 ]
+          [323821 340224 323860 323879 ]
+          [323898 340301 323937 323956 ]
+          [323975 323994 307629 324031 ]
+          [324050 324069 307704 324106 ]
+          [307741 307759 324161 307796 ]
+          [307814 307832 307850 307868 ]
+          [307886 307904 307922 307940 ]
+          [307958 291592 307993 308011 ]
+          [291645 308046 291680 291697 ]
+          [308098 291732 291749 291766 ]
+          [291783 291800 291817 291834 ]
+          [291851 275484 291884 291901 ]
+          [275534 291934 275567 291967 ]
+          [275600 292000 275633 275649 ]
+          [275665 275681 275697 292097 ]
+          [259346 275745 275761 275777 ]
+          [275793 259425 275824 275840 ]
+          [259472 275871 259503 259518 ]
+          [275917 259549 259564 259579 ]
+          [259594 259609 259624 259639 ]
+          [259654 259669 259684 259699 ]
+          [243330 259728 259743 243374 ]
+          [259772 243403 243417 259815 ]
+          [243446 243460 243474 259872 ]
+          [243503 243517 243531 243545 ]
+          [227175 243572 243586 243600 ]
+          [243614 227244 243641 227271 ]
+          [243668 227298 243695 227325 ]
+          [243722 227352 227365 227378 ]
+          [243775 227405 227418 227431 ]
+          [227444 227457 227470 227483 ]
+          [227496 227509 227522 211151 ]
+          [227547 227560 211189 227585 ]
+          [227598 211227 227623 227636 ]
+          [211265 227661 211290 211302 ]
+          [227698 211327 227723 211352 ]
+          [211364 227760 211389 211401 ]
+          [227797 211426 211438 211450 ]
+          [227846 211475 211487 211499 ]
+          [211511 227907 211536 211548 ]
+          [211560 211572 211584 211596 ]
+          [227992 211621 211633 211645 ]
+          [211657 211669 228065 211694 ]
+          [211706 211718 211730 211742 ]
+          [228138 211767 211779 211791 ]
+          [228187 211816 211828 228224 ]
+          [211853 211865 228261 211890 ]
+          [211902 228298 211927 228323 ]
+          [211952 228348 211977 228373 ]
+          [228386 212015 228411 228424 ]
+          [212053 228449 228462 228475 ]
+          [212104 228500 228513 228526 ]
+          [228539 228552 228565 228578 ]
+          [228591 244988 228618 228631 ]
+          [228644 228657 245054 228684 ]
+          [228697 245094 228724 245121 ]
+          [228751 245148 228778 245175 ]
+          [228805 245202 245216 228846 ]
+          [245243 245257 228887 245284 ]
+          [245298 245312 228942 245339 ]
+          [245353 245367 245381 229011 ]
+          [245408 245422 245436 245450 ]
+          [229080 245477 245491 245505 ]
+          [229135 245532 245546 229176 ]
+          [245573 229203 245600 229230 ]
+          [245627 229257 229270 245667 ]
+          [229297 229310 229323 229336 ]
+          [442341 32767 1835008 1835120 ]
+          [1818848 1802575 1802685 1786411 ]
+          [1786520 1770245 1770353 1754077 ]
+          [1737800 1737906 1721628 1705349 ]
+          [1705453 1705557 1672893 1672995 ]
+          [1673097 1656815 1640532 1624248 ]
+          [1624347 1608062 1608160 1591874 ]
+          [1575587 1575683 1559395 1543106 ]
+          [1543200 1526910 1527003 1494328 ]
+          [1494419 1494510 1478217 1461923 ]
+          [1445628 1445716 1429420 1429507 ]
+          [1396826 1396911 1396996 1380697 ]
+          [1364397 1364480 1348179 1331877 ]
+          [1315574 1315654 1315734 1283046 ]
+          [1283124 1283202 1266896 1250589 ]
+          [1234281 1234356 1218047 1218121 ]
+          [1201811 1185500 1185572 1169260 ]
+          [1169331 1153018 1136704 1136773 ]
+          [1120458 1104142 1104209 1104276 ]
+          [1071575 1088024 1055322 1055386 ]
+          [1055450 1022746 1039192 1022871 ]
+          [1006549 990226 1006670 973963 ]
+          [974022 974081 957756 941430 ]
+          [941487 925160 925216 908888 ]
+          [908943 908998 876285 892722 ]
+          [876392 860061 860113 843781 ]
+          [843832 843883 827550 811216 ]
+          [811265 811314 794979 795027 ]
+          [778691 778738 762401 762447 ]
+          [762493 746155 746200 729861 ]
+          [729905 713565 729992 697268 ]
+          [713694 697353 681011 681052 ]
+          [681093 681134 664791 648447 ]
+          [664870 648526 648565 632220 ]
+          [632258 632296 615950 615987 ]
+          [616024 599677 599713 599749 ]
+          [583401 599820 567088 583506 ]
+          [567157 567191 567225 550875 ]
+          [567292 534558 550974 534623 ]
+          [551039 518304 534719 518367 ]
+          [518398 518429 518460 502107 ]
+          [502137 502167 502197 485843 ]
+          [502256 485902 485931 469576 ]
+          [485988 469633 469661 469689 ]
+          [453333 469744 453388 453415 ]
+          [453442 453469 437112 437138 ]
+          [453548 437191 420833 437242 ]
+          [437268 420910 420935 420960 ]
+          [420985 421010 404651 421059 ]
+          [404700 404724 404748 404772 ]
+          [404796 404820 388460 404867 ]
+          [388507 388530 388553 388576 ]
+          [388599 372238 388644 372283 ]
+          [388689 372328 372350 372372 ]
+          [372394 372416 356054 372459 ]
+          [356097 372502 356140 356161 ]
+          [356182 356203 356224 356245 ]
+          [356266 356287 339924 356328 ]
+          [339965 339985 356389 340026 ]
+          [340046 340066 340086 340106 ]
+          [340126 323762 340165 340185 ]
+          [323821 340224 323860 323879 ]
+          [323898 340301 323937 323956 ]
+          [323975 323994 307629 324031 ]
+          [324050 324069 307704 324106 ]
+          [307741 307759 324161 307796 ]
+          [307814 307832 307850 307868 ]
+          [307886 307904 307922 307940 ]
+          [307958 291592 307993 308011 ]
+          [291645 308046 291680 291697 ]
+          [308098 291732 291749 291766 ]
+          [291783 291800 291817 291834 ]
+          [291851 275484 291884 291901 ]
+          [275534 291934 275567 291967 ]
+          [275600 292000 275633 275649 ]
+          [275665 275681 275697 292097 ]
+          [259346 275745 275761 275777 ]
+          [275793 259425 275824 275840 ]
+          [259472 275871 259503 259518 ]
+          [275917 259549 259564 259579 ]
+          [259594 259609 259624 259639 ]
+          [259654 259669 259684 259699 ]
+          [243330 259728 259743 243374 ]
+          [259772 243403 243417 259815 ]
+          [243446 243460 243474 259872 ]
+          [243503 243517 243531 243545 ]
+          [227175 243572 243586 243600 ]
+          [243614 227244 243641 227271 ]
+          [243668 227298 243695 227325 ]
+          [243722 227352 227365 227378 ]
+          [243775 227405 227418 227431 ]
+          [227444 227457 227470 227483 ]
+          [227496 227509 227522 211151 ]
+          [227547 227560 211189 227585 ]
+          [227598 211227 227623 227636 ]
+          [211265 227661 211290 211302 ]
+          [227698 211327 227723 211352 ]
+          [211364 227760 211389 211401 ]
+          [227797 211426 211438 211450 ]
+          [227846 211475 211487 211499 ]
+          [211511 227907 211536 211548 ]
+          [211560 211572 211584 211596 ]
+          [227992 211621 211633 211645 ]
+          [211657 211669 228065 211694 ]
+          [211706 211718 211730 211742 ]
+          [228138 211767 211779 211791 ]
+          [228187 211816 211828 228224 ]
+          [211853 211865 228261 211890 ]
+          [211902 228298 211927 228323 ]
+          [211952 228348 211977 228373 ]
+          [228386 212015 228411 228424 ]
+          [212053 228449 228462 228475 ]
+          [212104 228500 228513 228526 ]
+          [228539 228552 228565 228578 ]
+          [228591 244988 228618 228631 ]
+          [228644 228657 245054 228684 ]
+          [228697 245094 228724 245121 ]
+          [228751 245148 228778 245175 ]
+          [228805 245202 245216 228846 ]
+          [245243 245257 228887 245284 ]
+          [245298 245312 228942 245339 ]
+          [245353 245367 245381 229011 ]
+          [245408 245422 245436 245450 ]
+          [229080 245477 245491 245505 ]
+          [229135 245532 245546 229176 ]
+          [245573 229203 245600 229230 ]
+          [245627 229257 229270 245667 ]
+          [229297 229310 229323 229336 ]
+          [442341 32767 4 512 ]
+          [3 14 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+          [0 0 0 0 ]
+        org.codeaurora.qcamera3.CDS.cds_mode (80020000): int32[1]
+          [0 ]
+  Device dump:
+    Device status: ACTIVE
+    Stream configuration:
+    Operation mode: NORMAL 
+      No input stream.
+    Stream[0]: Output
+      Consumer name: ImageReader-1440x1080f100m5-13891-0
+      State: 4
+      Dims: 1440 x 1080, format 0x21, dataspace 0x101
+      Max size: 2545800
+      Combined usage: 131075, max HAL buffers: 3
+      Frames produced: 0, last timestamp: 0 ns
+      Total buffers: 8, currently dequeued: 0
+    Stream[1]: Output
+      Consumer name: ImageReader-3840x2160f30m5-13891-1
+      State: 4
+      Dims: 1 x 3088, format 0x30, dataspace 0x0
+      Max size: 0
+      Combined usage: 131075, max HAL buffers: 1
+      Frames produced: 0, last timestamp: 0 ns
+      Total buffers: 6, currently dequeued: 0
+    Stream[2]: Output
+      Consumer name: SurfaceTexture-0-13891-0
+      State: 4
+      Dims: 1440 x 1080, format 0x22, dataspace 0x0
+      Max size: 0
+      Combined usage: 537002240, max HAL buffers: 6
+      Frames produced: 0, last timestamp: 113842241884527 ns
+      Total buffers: 8, currently dequeued: 4
+    In-flight requests:
+      Frame 13078 |  Timestamp: 0, metadata arrived: false, buffers left: 1
+      Frame 13079 |  Timestamp: 0, metadata arrived: false, buffers left: 1
+      Frame 13080 |  Timestamp: 0, metadata arrived: false, buffers left: 1
+      Frame 13081 |  Timestamp: 0, metadata arrived: false, buffers left: 1
+    Last request sent:
+      Dumping camera metadata array: 50 / 50 entries, 56 / 56 bytes of extra data.
+        Version: 1, Flags: 00000001
+        android.colorCorrection.mode (00000): byte[1]
+          [FAST ]
+        android.colorCorrection.aberrationMode (00003): byte[1]
+          [FAST ]
+        android.control.aeAntibandingMode (10000): byte[1]
+          [AUTO ]
+        android.control.aeExposureCompensation (10001): int32[1]
+          [0 ]
+        android.control.aeLock (10002): byte[1]
+          [OFF ]
+        android.control.aeMode (10003): byte[1]
+          [ON ]
+        android.control.aeRegions (10004): int32[5]
+          [0 0 0 0 ]
+          [0 ]
+        android.control.aePrecaptureTrigger (10006): byte[1]
+          [IDLE ]
+        android.control.afMode (10007): byte[1]
+          [OFF ]
+        android.control.afTrigger (10009): byte[1]
+          [IDLE ]
+        android.control.awbLock (1000a): byte[1]
+          [OFF ]
+        android.control.awbMode (1000b): byte[1]
+          [AUTO ]
+        android.control.captureIntent (1000d): byte[1]
+          [PREVIEW ]
+        android.control.effectMode (1000e): byte[1]
+          [OFF ]
+        android.control.mode (1000f): byte[1]
+          [AUTO ]
+        android.control.sceneMode (10010): byte[1]
+          [FACE_PRIORITY ]
+        android.control.videoStabilizationMode (10011): byte[1]
+          [OFF ]
+        android.demosaic.mode (20000): byte[1]
+          [FAST ]
+        android.edge.mode (30000): byte[1]
+          [FAST ]
+        android.flash.firingPower (40000): byte[1]
+          [4 ]
+        android.flash.mode (40002): byte[1]
+          [OFF ]
+        android.hotPixel.mode (60000): byte[1]
+          [FAST ]
+        android.lens.aperture (80000): float[1]
+          [2.20000005 ]
+        android.lens.filterDensity (80001): float[1]
+          [0.00000000 ]
+        android.lens.focalLength (80002): float[1]
+          [2.79999995 ]
+        android.lens.focusDistance (80003): float[1]
+          [0.00000000 ]
+        android.lens.opticalStabilizationMode (80004): byte[1]
+          [OFF ]
+        android.noiseReduction.mode (a0000): byte[1]
+          [FAST ]
+        android.request.id (c0001): int32[1]
+          [7 ]
+        android.request.type (c0005): byte[1]
+          [CAPTURE ]
+        android.sensor.exposureTime (e0000): int64[1]
+          [10449 ]
+        android.sensor.frameDuration (e0001): int64[1]
+          [33000000 ]
+        android.sensor.sensitivity (e0002): int32[1]
+          [100 ]
+        android.sensor.testPatternMode (e0018): int32[1]
+          [OFF ]
+        android.statistics.faceDetectMode (110000): byte[1]
+          [FULL ]
+        android.statistics.histogramMode (110001): byte[1]
+          [OFF ]
+        android.statistics.sharpnessMapMode (110002): byte[1]
+          [OFF ]
+        android.statistics.hotPixelMapMode (110003): byte[1]
+          [OFF ]
+        android.statistics.lensShadingMapMode (110010): byte[1]
+          [ON ]
+        android.tonemap.mode (130003): byte[1]
+          [HIGH_QUALITY ]
+        android.blackLevel.lock (160000): byte[1]
+          [OFF ]
+        co.light.iso_range_min (80000008): int32[1]
+          [0 ]
+        co.light.iso_range_max (80000009): int32[1]
+          [0 ]
+        co.light.shutter_range_min (8000000a): int64[1]
+          [0 ]
+        co.light.shutter_range_max (8000000b): int64[1]
+          [0 ]
+        co.light.stacked_capture_state (8000000e): byte[1]
+          [1 ]
+        org.codeaurora.qcamera3.CDS.cds_mode (80020000): int32[1]
+          [0 ]
+        org.codeaurora.qcamera3.temporal_denoise.enable (80060000): byte[1]
+          [1 ]
+        org.codeaurora.qcamera3.temporal_denoise.process_type (80060001): int32[1]
+          [0 ]
+        org.codeaurora.qcamera3.dualcam_link_meta_data.related_camera_id (800a0002): int32[1]
+          [0 ]
+    HAL device dump:
+
+ Camera HAL3 information Begin 
+
+Number of pending requests: 4 
+-------+-------------------+-------------+----------+---------------------
+ Frame | Number of Buffers |   Req Id:   | Blob Req | Input buffer present
+-------+-------------------+-------------+----------+---------------------
+ 13078 |                 1 |           7 |        0 | 0x0 
+ 13079 |                 1 |           7 |        0 | 0x0 
+ 13080 |                 1 |           7 |        0 | 0x0 
+ 13081 |                 1 |           7 |        0 | 0x0 
+
+Pending buffer map: Number of buffers: 4
+-------+------------------
+ Frame | Stream type mask 
+-------+------------------
+ 13078 |           2 
+ 13079 |           2 
+ 13080 |           2 
+ 13081 |           2 
+-------+------------------
+
+Pending frame drop list: 0
+-------+-----------
+ Frame | Stream ID 
+-------+-----------
+-------+-----------
+
+ Camera HAL3 information End 
+
+Camera traces (4):
+  
+  
+  ----- pid 6424 at 2026-12-24 20:00:37 -----
+  Cmd line: /system/bin/mediaserver
+  
+  "mediaserver" sysTid=6424
+    #00 pc 00020cf8  /system/lib/libbinder.so (_ZN7android14IPCThreadState14talkWithDriverEb+184)
+    #01 pc 00021508  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+12)
+    #02 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #03 pc 000018f8  /system/bin/mediaserver
+    #04 pc 00018734  /system/lib/libc.so (__libc_init+92)
+    #05 pc 00001dc4  /system/bin/mediaserver
+  
+  "Binder_1" sysTid=6428
+    #00 pc 00065ab8  /system/lib/libc.so (__ioctl+8)
+    #01 pc 00071850  /system/lib/libc.so (ioctl+28)
+    #02 pc 00020cf8  /system/lib/libbinder.so (_ZN7android14IPCThreadState14talkWithDriverEb+184)
+    #03 pc 00021508  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+12)
+    #04 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #05 pc 00029854  /system/lib/libbinder.so
+    #06 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #07 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #08 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_2" sysTid=6429
+    #00 pc 00065ab8  /system/lib/libc.so (__ioctl+8)
+    #01 pc 00071850  /system/lib/libc.so (ioctl+28)
+    #02 pc 00020cf8  /system/lib/libbinder.so (_ZN7android14IPCThreadState14talkWithDriverEb+184)
+    #03 pc 00021508  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+12)
+    #04 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #05 pc 00029854  /system/lib/libbinder.so
+    #06 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #07 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #08 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "ApmTone" sysTid=6466
+    #00 pc 00018a5c  /system/lib/libc.so (syscall+32)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 00007d6c  /system/lib/libaudiopolicyservice.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "ApmAudio" sysTid=6467
+    #00 pc 00018a5c  /system/lib/libc.so (syscall+32)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 00007d6c  /system/lib/libaudiopolicyservice.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "ApmOutput" sysTid=6468
+    #00 pc 00018a5c  /system/lib/libc.so (syscall+32)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 00007d6c  /system/lib/libaudiopolicyservice.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "mediaserver" sysTid=6469
+    #00 pc 0006696c  /system/lib/libc.so (read+12)
+    #01 pc 000084b4  /system/vendor/lib/libdiag.so
+    #02 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #03 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "mediaserver" sysTid=6470
+    #00 pc 000658f0  /system/lib/libc.so (__accept4+8)
+    #01 pc 00000e0c  /system/lib/libnetd_client.so
+    #02 pc 00002a84  /system/vendor/lib/libaudiodevarb.so (_ZN17ServerIpcEndpoint15runSocketThreadEv+200)
+    #03 pc 00001c64  /system/vendor/lib/libaudiodevarb.so (_ZN11IpcEndpoint12threadFuncCbEPv+16)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "FastMixer" sysTid=6471
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00058074  /system/lib/libaudioflinger.so
+    #02 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "AudioOut_2" sysTid=6472
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0003a824  /system/lib/libaudioflinger.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "FastMixer" sysTid=6473
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00058074  /system/lib/libaudioflinger.so
+    #02 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "AudioOut_4" sysTid=6474
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0003a824  /system/lib/libaudioflinger.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "AudioOut_6" sysTid=6475
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0003a824  /system/lib/libaudioflinger.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "FastMixer" sysTid=6476
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00058074  /system/lib/libaudioflinger.so
+    #02 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "AudioOut_8" sysTid=6477
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0003a824  /system/lib/libaudioflinger.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_3" sysTid=6670
+    #00 pc 00065ab8  /system/lib/libc.so (__ioctl+8)
+    #01 pc 00071850  /system/lib/libc.so (ioctl+28)
+    #02 pc 00020cf8  /system/lib/libbinder.so (_ZN7android14IPCThreadState14talkWithDriverEb+184)
+    #03 pc 00021508  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+12)
+    #04 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #05 pc 00029854  /system/lib/libbinder.so
+    #06 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #07 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #08 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_4" sysTid=9808
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00064084  /system/lib/libc.so (_ZL33__pthread_mutex_lock_with_timeoutP24pthread_mutex_internal_tPK8timespeci+592)
+    #02 pc 00064444  /system/lib/libc.so (pthread_mutex_lock+96)
+    #03 pc 00098684  /system/lib/libcameraservice.so (_ZN7android13Camera3Device21clearStreamingRequestEPx+88)
+    #04 pc 00085dbc  /system/lib/libcameraservice.so (_ZN7android18CameraDeviceClient12detachDeviceEv+148)
+    #05 pc 00059928  /system/lib/libcameraservice.so (_ZN7android17Camera2ClientBaseINS_22CameraDeviceClientBaseEE10disconnectEv+180)
+    #06 pc 0004bff8  /system/lib/libcameraservice.so (_ZN7android13CameraService21evictClientIdByRemoteERKNS_2wpINS_7IBinderEEE+560)
+    #07 pc 0004d028  /system/lib/libcameraservice.so (_ZN7android13CameraService10binderDiedERKNS_2wpINS_7IBinderEEE+88)
+    #08 pc 00019c6c  /system/lib/libbinder.so (_ZN7android8BpBinder14reportOneDeathERKNS0_8ObituaryE+132)
+    #09 pc 00019d44  /system/lib/libbinder.so (_ZN7android8BpBinder12sendObituaryEv+128)
+    #10 pc 0002141c  /system/lib/libbinder.so (_ZN7android14IPCThreadState14executeCommandEi+996)
+    #11 pc 0002156c  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+112)
+    #12 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #13 pc 00029854  /system/lib/libbinder.so
+    #14 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #15 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #16 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_Dispatch" sysTid=13820
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0001ce68  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_evntPoll" sysTid=13821
+    #00 pc 00065b58  /system/lib/libc.so (__ppoll+20)
+    #01 pc 0001f8e4  /system/lib/libc.so (poll+64)
+    #02 pc 0001ca50  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_dataPoll" sysTid=13827
+    #00 pc 00065b58  /system/lib/libc.so (__ppoll+20)
+    #01 pc 0001f8e4  /system/lib/libc.so (poll+64)
+    #02 pc 0001ca50  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "C3Dev-0-Status" sysTid=13828
+    #00 pc 00018a5c  /system/lib/libc.so (syscall+32)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000ab608  /system/lib/libcameraservice.so (_ZN7android7camera313StatusTracker10threadLoopEv+528)
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "C3Dev-0-ReqQueu" sysTid=13829
+    #00 pc 0000cc30  /system/lib/libutils.so (_ZN7android9CallStack6updateEii+76)
+    #01 pc 0000e778  /system/lib/libutils.so (_ZN7android16ProcessCallStack6updateEv+568)
+    #02 pc 000acb10  /system/lib/libcameraservice.so (_ZN7android7camera312CameraTraces9saveTraceEv+156)
+    #03 pc 00096cb8  /system/lib/libcameraservice.so (_ZN7android13Camera3Device20setErrorStateLockedVEPKcSt9__va_list+176)
+    #04 pc 00096d14  /system/lib/libcameraservice.so (_ZN7android13Camera3Device13setErrorStateEPKcz+48)
+    #05 pc 00096f60  /system/lib/libcameraservice.so (_ZN7android13Camera3Device11notifyErrorERK17camera3_error_msgPNS_16CameraDeviceBase20NotificationListenerE+560)
+    #06 pc 00099ef0  /system/lib/libcameraservice.so (_ZN7android13Camera3Device6notifyEPK18camera3_notify_msg+228)
+    #07 pc 000698c8  /system/lib/hw/camera.msm8996.so (_ZN7qcamera25QCamera3HardwareInterface23handleCameraDeviceErrorEv+268)
+    #08 pc 0006a4f0  /system/lib/hw/camera.msm8996.so (_ZN7qcamera25QCamera3HardwareInterface21processCaptureRequestEP23camera3_capture_request+208)
+    #09 pc 0006de64  /system/lib/hw/camera.msm8996.so (_ZN7qcamera25QCamera3HardwareInterface23process_capture_requestEPK14camera3_deviceP23camera3_capture_request+52)
+    #10 pc 0009c8a0  /system/lib/libcameraservice.so (_ZN7android13Camera3Device13RequestThread10threadLoopEv+472)
+    #11 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #12 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #13 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "[err-unknown-tid-13830]" sysTid=13830
+  
+  "cam_data_proc" sysTid=13837
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_jpeg_jobmgr" sysTid=13838
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0000b10c  /system/lib/libmmjpeg_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "OMX_ImgEnc" sysTid=13839
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0001a608  /system/vendor/lib/libqomx_jpegenc_pipe.so (_ZN14QOMXImageCodec13handleMessageEv+240)
+    #03 pc 0000a6a0  /system/vendor/lib/libqomx_jpegenc_pipe.so (_ZN15OMXImageEncoder7ExecuteEv+64)
+    #04 pc 0000dab4  /system/vendor/lib/libmmqjpeg_codec.so (_ZN8QIThread3runEP13QThreadObject+48)
+    #05 pc 0000de00  /system/vendor/lib/libmmqjpeg_codec.so (_ZN8QIThread4sRunEPv+832)
+    #06 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #07 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "cam_data_proc" sysTid=13840
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "cam_data_proc" sysTid=13841
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "cam_data_proc" sysTid=13842
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "cam_data_proc" sysTid=13843
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_1" sysTid=13844
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0006b274  /system/lib/libc++.so (_ZNSt3__118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+56)
+    #03 pc 00092f6c  /system/lib/hw/camera.msm8996.so (_ZN7qcamera15TransferManager14MessageHandler10receiveMsgEPNSt3__14pairINS0_11MessageTypeEPKvEE+48)
+    #04 pc 00096498  /system/lib/hw/camera.msm8996.so (_ZN7qcamera15TransferManager14MessageHandler13execThreadFunEv+60)
+    #05 pc 00092be0  /system/lib/hw/camera.msm8996.so (_ZNSt3__114__thread_proxyINS_5tupleIJMN7qcamera15TransferManager14MessageHandlerEFvvEPS4_EEEEEPvS9_+112)
+    #06 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #07 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_1" sysTid=13845
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0006b274  /system/lib/libc++.so (_ZNSt3__118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+56)
+    #03 pc 00092f6c  /system/lib/hw/camera.msm8996.so (_ZN7qcamera15TransferManager14MessageHandler10receiveMsgEPNSt3__14pairINS0_11MessageTypeEPKvEE+48)
+    #04 pc 00096498  /system/lib/hw/camera.msm8996.so (_ZN7qcamera15TransferManager14MessageHandler13execThreadFunEv+60)
+    #05 pc 00092be0  /system/lib/hw/camera.msm8996.so (_ZNSt3__114__thread_proxyINS_5tupleIJMN7qcamera15TransferManager14MessageHandlerEFvvEPS4_EEEEEPvS9_+112)
+    #06 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #07 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "yuv_listener" sysTid=13853
+    #00 pc 00065b80  /system/lib/libc.so (__pselect6+20)
+    #01 pc 0001f9d0  /system/lib/libc.so (select+128)
+    #02 pc 00084f38  /system/lib/hw/camera.msm8996.so (_ZN7qcamera18QCamera3RawChannel11listenerYuvEPv+296)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_RAW" sysTid=13859
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0007de80  /system/lib/hw/camera.msm8996.so (_ZN7qcamera14QCamera3Stream15dataProcRoutineEPv+116)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_RAW" sysTid=13860
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0007de80  /system/lib/hw/camera.msm8996.so (_ZN7qcamera14QCamera3Stream15dataProcRoutineEPv+116)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  ----- end 6424 -----
+  
+  
+  
+  ----- pid 6424 at 2026-12-24 20:00:22 -----
+  Cmd line: /system/bin/mediaserver
+  
+  "mediaserver" sysTid=6424
+    #00 pc 00020cf8  /system/lib/libbinder.so (_ZN7android14IPCThreadState14talkWithDriverEb+184)
+    #01 pc 00021508  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+12)
+    #02 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #03 pc 000018f8  /system/bin/mediaserver
+    #04 pc 00018734  /system/lib/libc.so (__libc_init+92)
+    #05 pc 00001dc4  /system/bin/mediaserver
+  
+  "Binder_1" sysTid=6428
+    #00 pc 00065ab8  /system/lib/libc.so (__ioctl+8)
+    #01 pc 00071850  /system/lib/libc.so (ioctl+28)
+    #02 pc 00020cf8  /system/lib/libbinder.so (_ZN7android14IPCThreadState14talkWithDriverEb+184)
+    #03 pc 00021508  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+12)
+    #04 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #05 pc 00029854  /system/lib/libbinder.so
+    #06 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #07 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #08 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_2" sysTid=6429
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00064084  /system/lib/libc.so (_ZL33__pthread_mutex_lock_with_timeoutP24pthread_mutex_internal_tPK8timespeci+592)
+    #02 pc 00064444  /system/lib/libc.so (pthread_mutex_lock+96)
+    #03 pc 00098684  /system/lib/libcameraservice.so (_ZN7android13Camera3Device21clearStreamingRequestEPx+88)
+    #04 pc 00085dbc  /system/lib/libcameraservice.so (_ZN7android18CameraDeviceClient12detachDeviceEv+148)
+    #05 pc 00059928  /system/lib/libcameraservice.so (_ZN7android17Camera2ClientBaseINS_22CameraDeviceClientBaseEE10disconnectEv+180)
+    #06 pc 00023738  /system/lib/libcamera_client.so (_ZN7android18BnCameraDeviceUser10onTransactEjRKNS_6ParcelEPS1_j+252)
+    #07 pc 00018580  /system/lib/libbinder.so (_ZN7android7BBinder8transactEjRKNS_6ParcelEPS1_j+156)
+    #08 pc 000214bc  /system/lib/libbinder.so (_ZN7android14IPCThreadState14executeCommandEi+1156)
+    #09 pc 0002156c  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+112)
+    #10 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #11 pc 00029854  /system/lib/libbinder.so
+    #12 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #13 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #14 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "ApmTone" sysTid=6466
+    #00 pc 00018a5c  /system/lib/libc.so (syscall+32)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 00007d6c  /system/lib/libaudiopolicyservice.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "ApmAudio" sysTid=6467
+    #00 pc 00018a5c  /system/lib/libc.so (syscall+32)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 00007d6c  /system/lib/libaudiopolicyservice.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "ApmOutput" sysTid=6468
+    #00 pc 00018a5c  /system/lib/libc.so (syscall+32)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 00007d6c  /system/lib/libaudiopolicyservice.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "mediaserver" sysTid=6469
+    #00 pc 0006696c  /system/lib/libc.so (read+12)
+    #01 pc 000084b4  /system/vendor/lib/libdiag.so
+    #02 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #03 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "mediaserver" sysTid=6470
+    #00 pc 000658f0  /system/lib/libc.so (__accept4+8)
+    #01 pc 00000e0c  /system/lib/libnetd_client.so
+    #02 pc 00002a84  /system/vendor/lib/libaudiodevarb.so (_ZN17ServerIpcEndpoint15runSocketThreadEv+200)
+    #03 pc 00001c64  /system/vendor/lib/libaudiodevarb.so (_ZN11IpcEndpoint12threadFuncCbEPv+16)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "FastMixer" sysTid=6471
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00058074  /system/lib/libaudioflinger.so
+    #02 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "AudioOut_2" sysTid=6472
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0003a824  /system/lib/libaudioflinger.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "FastMixer" sysTid=6473
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00058074  /system/lib/libaudioflinger.so
+    #02 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "AudioOut_4" sysTid=6474
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0003a824  /system/lib/libaudioflinger.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "AudioOut_6" sysTid=6475
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0003a824  /system/lib/libaudioflinger.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "FastMixer" sysTid=6476
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00058074  /system/lib/libaudioflinger.so
+    #02 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "AudioOut_8" sysTid=6477
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0003a824  /system/lib/libaudioflinger.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_3" sysTid=6670
+    #00 pc 00065ab8  /system/lib/libc.so (__ioctl+8)
+    #01 pc 00071850  /system/lib/libc.so (ioctl+28)
+    #02 pc 00020cf8  /system/lib/libbinder.so (_ZN7android14IPCThreadState14talkWithDriverEb+184)
+    #03 pc 00021508  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+12)
+    #04 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #05 pc 00029854  /system/lib/libbinder.so
+    #06 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #07 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #08 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_4" sysTid=9808
+    #00 pc 00065ab8  /system/lib/libc.so (__ioctl+8)
+    #01 pc 00071850  /system/lib/libc.so (ioctl+28)
+    #02 pc 00020cf8  /system/lib/libbinder.so (_ZN7android14IPCThreadState14talkWithDriverEb+184)
+    #03 pc 00021508  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+12)
+    #04 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #05 pc 00029854  /system/lib/libbinder.so
+    #06 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #07 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #08 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_Dispatch" sysTid=13422
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0001ce68  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_evntPoll" sysTid=13423
+    #00 pc 00065b58  /system/lib/libc.so (__ppoll+20)
+    #01 pc 0001f8e4  /system/lib/libc.so (poll+64)
+    #02 pc 0001ca50  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_dataPoll" sysTid=13429
+    #00 pc 00065b58  /system/lib/libc.so (__ppoll+20)
+    #01 pc 0001f8e4  /system/lib/libc.so (poll+64)
+    #02 pc 0001ca50  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "C3Dev-0-Status" sysTid=13430
+    #00 pc 00018a5c  /system/lib/libc.so (syscall+32)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000ab608  /system/lib/libcameraservice.so (_ZN7android7camera313StatusTracker10threadLoopEv+528)
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "C3Dev-0-ReqQueu" sysTid=13431
+    #00 pc 0000cc30  /system/lib/libutils.so (_ZN7android9CallStack6updateEii+76)
+    #01 pc 0000e778  /system/lib/libutils.so (_ZN7android16ProcessCallStack6updateEv+568)
+    #02 pc 000acb10  /system/lib/libcameraservice.so (_ZN7android7camera312CameraTraces9saveTraceEv+156)
+    #03 pc 00096cb8  /system/lib/libcameraservice.so (_ZN7android13Camera3Device20setErrorStateLockedVEPKcSt9__va_list+176)
+    #04 pc 00097230  /system/lib/libcameraservice.so (_ZN7android13Camera3Device14setErrorStateVEPKcSt9__va_list+40)
+    #05 pc 0009b570  /system/lib/libcameraservice.so (_ZN7android13Camera3Device13RequestThread13setErrorStateEPKcz+92)
+    #06 pc 0009cab0  /system/lib/libcameraservice.so (_ZN7android13Camera3Device13RequestThread10threadLoopEv+1000)
+    #07 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #08 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #09 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "[err-unknown-tid-13432]" sysTid=13432
+  
+  "cam_data_proc" sysTid=13439
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_jpeg_jobmgr" sysTid=13440
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0000b10c  /system/lib/libmmjpeg_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "OMX_ImgEnc" sysTid=13441
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0001a608  /system/vendor/lib/libqomx_jpegenc_pipe.so (_ZN14QOMXImageCodec13handleMessageEv+240)
+    #03 pc 0000a6a0  /system/vendor/lib/libqomx_jpegenc_pipe.so (_ZN15OMXImageEncoder7ExecuteEv+64)
+    #04 pc 0000dab4  /system/vendor/lib/libmmqjpeg_codec.so (_ZN8QIThread3runEP13QThreadObject+48)
+    #05 pc 0000de00  /system/vendor/lib/libmmqjpeg_codec.so (_ZN8QIThread4sRunEPv+832)
+    #06 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #07 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "cam_data_proc" sysTid=13442
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "cam_data_proc" sysTid=13443
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "cam_data_proc" sysTid=13444
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "cam_data_proc" sysTid=13445
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_3" sysTid=13446
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0006b274  /system/lib/libc++.so (_ZNSt3__118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+56)
+    #03 pc 00092f6c  /system/lib/hw/camera.msm8996.so (_ZN7qcamera15TransferManager14MessageHandler10receiveMsgEPNSt3__14pairINS0_11MessageTypeEPKvEE+48)
+    #04 pc 00096498  /system/lib/hw/camera.msm8996.so (_ZN7qcamera15TransferManager14MessageHandler13execThreadFunEv+60)
+    #05 pc 00092be0  /system/lib/hw/camera.msm8996.so (_ZNSt3__114__thread_proxyINS_5tupleIJMN7qcamera15TransferManager14MessageHandlerEFvvEPS4_EEEEEPvS9_+112)
+    #06 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #07 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_3" sysTid=13447
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0006b274  /system/lib/libc++.so (_ZNSt3__118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+56)
+    #03 pc 00092f6c  /system/lib/hw/camera.msm8996.so (_ZN7qcamera15TransferManager14MessageHandler10receiveMsgEPNSt3__14pairINS0_11MessageTypeEPKvEE+48)
+    #04 pc 00096498  /system/lib/hw/camera.msm8996.so (_ZN7qcamera15TransferManager14MessageHandler13execThreadFunEv+60)
+    #05 pc 00092be0  /system/lib/hw/camera.msm8996.so (_ZNSt3__114__thread_proxyINS_5tupleIJMN7qcamera15TransferManager14MessageHandlerEFvvEPS4_EEEEEPvS9_+112)
+    #06 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #07 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "yuv_listener" sysTid=13455
+    #00 pc 00065b80  /system/lib/libc.so (__pselect6+20)
+    #01 pc 0001f9d0  /system/lib/libc.so (select+128)
+    #02 pc 00084f38  /system/lib/hw/camera.msm8996.so (_ZN7qcamera18QCamera3RawChannel11listenerYuvEPv+296)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_METADATA" sysTid=13456
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0007de80  /system/lib/hw/camera.msm8996.so (_ZN7qcamera14QCamera3Stream15dataProcRoutineEPv+116)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_ANALYSISCAM" sysTid=13457
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0007de80  /system/lib/hw/camera.msm8996.so (_ZN7qcamera14QCamera3Stream15dataProcRoutineEPv+116)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_SNAPSHOT" sysTid=13458
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0007de80  /system/lib/hw/camera.msm8996.so (_ZN7qcamera14QCamera3Stream15dataProcRoutineEPv+116)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_PREVIEW" sysTid=13459
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0007de80  /system/lib/hw/camera.msm8996.so (_ZN7qcamera14QCamera3Stream15dataProcRoutineEPv+116)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_RAW" sysTid=13460
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0007de80  /system/lib/hw/camera.msm8996.so (_ZN7qcamera14QCamera3Stream15dataProcRoutineEPv+116)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_RAW" sysTid=13461
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0007de80  /system/lib/hw/camera.msm8996.so (_ZN7qcamera14QCamera3Stream15dataProcRoutineEPv+116)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_RAW" sysTid=13462
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0007de80  /system/lib/hw/camera.msm8996.so (_ZN7qcamera14QCamera3Stream15dataProcRoutineEPv+116)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_StrmAppDat" sysTid=13463
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0001ce68  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_StrmAppDat" sysTid=13464
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0001ce68  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_StrmAppDat" sysTid=13471
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0001ce68  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_StrmAppDat" sysTid=13472
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0001ce68  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_StrmAppDat" sysTid=13473
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0001ce68  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_StrmAppDat" sysTid=13474
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0001ce68  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_StrmAppDat" sysTid=13475
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0001ce68  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  ----- end 6424 -----
+  
+  
+  
+  ----- pid 6424 at 2026-12-24 19:56:43 -----
+  Cmd line: /system/bin/mediaserver
+  
+  "mediaserver" sysTid=6424
+    #00 pc 00020cf8  /system/lib/libbinder.so (_ZN7android14IPCThreadState14talkWithDriverEb+184)
+    #01 pc 00021508  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+12)
+    #02 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #03 pc 000018f8  /system/bin/mediaserver
+    #04 pc 00018734  /system/lib/libc.so (__libc_init+92)
+    #05 pc 00001dc4  /system/bin/mediaserver
+  
+  "Binder_1" sysTid=6428
+    #00 pc 00065ab8  /system/lib/libc.so (__ioctl+8)
+    #01 pc 00071850  /system/lib/libc.so (ioctl+28)
+    #02 pc 00020cf8  /system/lib/libbinder.so (_ZN7android14IPCThreadState14talkWithDriverEb+184)
+    #03 pc 00021508  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+12)
+    #04 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #05 pc 00029854  /system/lib/libbinder.so
+    #06 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #07 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #08 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_2" sysTid=6429
+    #00 pc 00065ab8  /system/lib/libc.so (__ioctl+8)
+    #01 pc 00071850  /system/lib/libc.so (ioctl+28)
+    #02 pc 00020cf8  /system/lib/libbinder.so (_ZN7android14IPCThreadState14talkWithDriverEb+184)
+    #03 pc 00021508  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+12)
+    #04 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #05 pc 00029854  /system/lib/libbinder.so
+    #06 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #07 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #08 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "ApmTone" sysTid=6466
+    #00 pc 00018a5c  /system/lib/libc.so (syscall+32)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 00007d6c  /system/lib/libaudiopolicyservice.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "ApmAudio" sysTid=6467
+    #00 pc 00018a5c  /system/lib/libc.so (syscall+32)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 00007d6c  /system/lib/libaudiopolicyservice.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "ApmOutput" sysTid=6468
+    #00 pc 00018a5c  /system/lib/libc.so (syscall+32)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 00007d6c  /system/lib/libaudiopolicyservice.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "mediaserver" sysTid=6469
+    #00 pc 0006696c  /system/lib/libc.so (read+12)
+    #01 pc 000084b4  /system/vendor/lib/libdiag.so
+    #02 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #03 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "mediaserver" sysTid=6470
+    #00 pc 000658f0  /system/lib/libc.so (__accept4+8)
+    #01 pc 00000e0c  /system/lib/libnetd_client.so
+    #02 pc 00002a84  /system/vendor/lib/libaudiodevarb.so (_ZN17ServerIpcEndpoint15runSocketThreadEv+200)
+    #03 pc 00001c64  /system/vendor/lib/libaudiodevarb.so (_ZN11IpcEndpoint12threadFuncCbEPv+16)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "FastMixer" sysTid=6471
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00058074  /system/lib/libaudioflinger.so
+    #02 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "AudioOut_2" sysTid=6472
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0003a824  /system/lib/libaudioflinger.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "FastMixer" sysTid=6473
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00058074  /system/lib/libaudioflinger.so
+    #02 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "AudioOut_4" sysTid=6474
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0003a824  /system/lib/libaudioflinger.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "AudioOut_6" sysTid=6475
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0003a824  /system/lib/libaudioflinger.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "FastMixer" sysTid=6476
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00058074  /system/lib/libaudioflinger.so
+    #02 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "AudioOut_8" sysTid=6477
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0003a824  /system/lib/libaudioflinger.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_3" sysTid=6670
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00064084  /system/lib/libc.so (_ZL33__pthread_mutex_lock_with_timeoutP24pthread_mutex_internal_tPK8timespeci+592)
+    #02 pc 00064444  /system/lib/libc.so (pthread_mutex_lock+96)
+    #03 pc 00098684  /system/lib/libcameraservice.so (_ZN7android13Camera3Device21clearStreamingRequestEPx+88)
+    #04 pc 00085dbc  /system/lib/libcameraservice.so (_ZN7android18CameraDeviceClient12detachDeviceEv+148)
+    #05 pc 00059928  /system/lib/libcameraservice.so (_ZN7android17Camera2ClientBaseINS_22CameraDeviceClientBaseEE10disconnectEv+180)
+    #06 pc 0004bff8  /system/lib/libcameraservice.so (_ZN7android13CameraService21evictClientIdByRemoteERKNS_2wpINS_7IBinderEEE+560)
+    #07 pc 0004d028  /system/lib/libcameraservice.so (_ZN7android13CameraService10binderDiedERKNS_2wpINS_7IBinderEEE+88)
+    #08 pc 00019c6c  /system/lib/libbinder.so (_ZN7android8BpBinder14reportOneDeathERKNS0_8ObituaryE+132)
+    #09 pc 00019d44  /system/lib/libbinder.so (_ZN7android8BpBinder12sendObituaryEv+128)
+    #10 pc 0002141c  /system/lib/libbinder.so (_ZN7android14IPCThreadState14executeCommandEi+996)
+    #11 pc 0002156c  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+112)
+    #12 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #13 pc 00029854  /system/lib/libbinder.so
+    #14 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #15 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #16 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_4" sysTid=9808
+    #00 pc 00065ab8  /system/lib/libc.so (__ioctl+8)
+    #01 pc 00071850  /system/lib/libc.so (ioctl+28)
+    #02 pc 00020cf8  /system/lib/libbinder.so (_ZN7android14IPCThreadState14talkWithDriverEb+184)
+    #03 pc 00021508  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+12)
+    #04 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #05 pc 00029854  /system/lib/libbinder.so
+    #06 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #07 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #08 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_Dispatch" sysTid=13274
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0001ce68  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_evntPoll" sysTid=13275
+    #00 pc 00065b58  /system/lib/libc.so (__ppoll+20)
+    #01 pc 0001f8e4  /system/lib/libc.so (poll+64)
+    #02 pc 0001ca50  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_dataPoll" sysTid=13281
+    #00 pc 00065b58  /system/lib/libc.so (__ppoll+20)
+    #01 pc 0001f8e4  /system/lib/libc.so (poll+64)
+    #02 pc 0001ca50  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "C3Dev-0-Status" sysTid=13282
+    #00 pc 00018a5c  /system/lib/libc.so (syscall+32)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000ab608  /system/lib/libcameraservice.so (_ZN7android7camera313StatusTracker10threadLoopEv+528)
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "C3Dev-0-ReqQueu" sysTid=13283
+    #00 pc 0000cc30  /system/lib/libutils.so (_ZN7android9CallStack6updateEii+76)
+    #01 pc 0000e778  /system/lib/libutils.so (_ZN7android16ProcessCallStack6updateEv+568)
+    #02 pc 000acb10  /system/lib/libcameraservice.so (_ZN7android7camera312CameraTraces9saveTraceEv+156)
+    #03 pc 00096cb8  /system/lib/libcameraservice.so (_ZN7android13Camera3Device20setErrorStateLockedVEPKcSt9__va_list+176)
+    #04 pc 00096d14  /system/lib/libcameraservice.so (_ZN7android13Camera3Device13setErrorStateEPKcz+48)
+    #05 pc 00096f60  /system/lib/libcameraservice.so (_ZN7android13Camera3Device11notifyErrorERK17camera3_error_msgPNS_16CameraDeviceBase20NotificationListenerE+560)
+    #06 pc 00099ef0  /system/lib/libcameraservice.so (_ZN7android13Camera3Device6notifyEPK18camera3_notify_msg+228)
+    #07 pc 000698c8  /system/lib/hw/camera.msm8996.so (_ZN7qcamera25QCamera3HardwareInterface23handleCameraDeviceErrorEv+268)
+    #08 pc 0006a4f0  /system/lib/hw/camera.msm8996.so (_ZN7qcamera25QCamera3HardwareInterface21processCaptureRequestEP23camera3_capture_request+208)
+    #09 pc 0006de64  /system/lib/hw/camera.msm8996.so (_ZN7qcamera25QCamera3HardwareInterface23process_capture_requestEPK14camera3_deviceP23camera3_capture_request+52)
+    #10 pc 0009c8a0  /system/lib/libcameraservice.so (_ZN7android13Camera3Device13RequestThread10threadLoopEv+472)
+    #11 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #12 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #13 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "[err-unknown-tid-13284]" sysTid=13284
+  
+  "cam_data_proc" sysTid=13291
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_jpeg_jobmgr" sysTid=13292
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0000b10c  /system/lib/libmmjpeg_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "OMX_ImgEnc" sysTid=13293
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0001a608  /system/vendor/lib/libqomx_jpegenc_pipe.so (_ZN14QOMXImageCodec13handleMessageEv+240)
+    #03 pc 0000a6a0  /system/vendor/lib/libqomx_jpegenc_pipe.so (_ZN15OMXImageEncoder7ExecuteEv+64)
+    #04 pc 0000dab4  /system/vendor/lib/libmmqjpeg_codec.so (_ZN8QIThread3runEP13QThreadObject+48)
+    #05 pc 0000de00  /system/vendor/lib/libmmqjpeg_codec.so (_ZN8QIThread4sRunEPv+832)
+    #06 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #07 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "cam_data_proc" sysTid=13294
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "cam_data_proc" sysTid=13295
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "cam_data_proc" sysTid=13296
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "cam_data_proc" sysTid=13297
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_2" sysTid=13298
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0006b274  /system/lib/libc++.so (_ZNSt3__118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+56)
+    #03 pc 00092f6c  /system/lib/hw/camera.msm8996.so (_ZN7qcamera15TransferManager14MessageHandler10receiveMsgEPNSt3__14pairINS0_11MessageTypeEPKvEE+48)
+    #04 pc 00096498  /system/lib/hw/camera.msm8996.so (_ZN7qcamera15TransferManager14MessageHandler13execThreadFunEv+60)
+    #05 pc 00092be0  /system/lib/hw/camera.msm8996.so (_ZNSt3__114__thread_proxyINS_5tupleIJMN7qcamera15TransferManager14MessageHandlerEFvvEPS4_EEEEEPvS9_+112)
+    #06 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #07 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_2" sysTid=13299
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0006b274  /system/lib/libc++.so (_ZNSt3__118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+56)
+    #03 pc 00092f6c  /system/lib/hw/camera.msm8996.so (_ZN7qcamera15TransferManager14MessageHandler10receiveMsgEPNSt3__14pairINS0_11MessageTypeEPKvEE+48)
+    #04 pc 00096498  /system/lib/hw/camera.msm8996.so (_ZN7qcamera15TransferManager14MessageHandler13execThreadFunEv+60)
+    #05 pc 00092be0  /system/lib/hw/camera.msm8996.so (_ZNSt3__114__thread_proxyINS_5tupleIJMN7qcamera15TransferManager14MessageHandlerEFvvEPS4_EEEEEPvS9_+112)
+    #06 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #07 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "yuv_listener" sysTid=13307
+    #00 pc 00065b80  /system/lib/libc.so (__pselect6+20)
+    #01 pc 0001f9d0  /system/lib/libc.so (select+128)
+    #02 pc 00084f38  /system/lib/hw/camera.msm8996.so (_ZN7qcamera18QCamera3RawChannel11listenerYuvEPv+296)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_RAW" sysTid=13313
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0007de80  /system/lib/hw/camera.msm8996.so (_ZN7qcamera14QCamera3Stream15dataProcRoutineEPv+116)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_RAW" sysTid=13314
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0007de80  /system/lib/hw/camera.msm8996.so (_ZN7qcamera14QCamera3Stream15dataProcRoutineEPv+116)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  ----- end 6424 -----
+  
+  
+  
+  ----- pid 6424 at 2026-12-24 19:56:32 -----
+  Cmd line: /system/bin/mediaserver
+  
+  "mediaserver" sysTid=6424
+    #00 pc 00020cf8  /system/lib/libbinder.so (_ZN7android14IPCThreadState14talkWithDriverEb+184)
+    #01 pc 00021508  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+12)
+    #02 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #03 pc 000018f8  /system/bin/mediaserver
+    #04 pc 00018734  /system/lib/libc.so (__libc_init+92)
+    #05 pc 00001dc4  /system/bin/mediaserver
+  
+  "Binder_1" sysTid=6428
+    #00 pc 00065ab8  /system/lib/libc.so (__ioctl+8)
+    #01 pc 00071850  /system/lib/libc.so (ioctl+28)
+    #02 pc 00020cf8  /system/lib/libbinder.so (_ZN7android14IPCThreadState14talkWithDriverEb+184)
+    #03 pc 00021508  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+12)
+    #04 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #05 pc 00029854  /system/lib/libbinder.so
+    #06 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #07 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #08 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_2" sysTid=6429
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00064084  /system/lib/libc.so (_ZL33__pthread_mutex_lock_with_timeoutP24pthread_mutex_internal_tPK8timespeci+592)
+    #02 pc 00064444  /system/lib/libc.so (pthread_mutex_lock+96)
+    #03 pc 00098684  /system/lib/libcameraservice.so (_ZN7android13Camera3Device21clearStreamingRequestEPx+88)
+    #04 pc 00085dbc  /system/lib/libcameraservice.so (_ZN7android18CameraDeviceClient12detachDeviceEv+148)
+    #05 pc 00059928  /system/lib/libcameraservice.so (_ZN7android17Camera2ClientBaseINS_22CameraDeviceClientBaseEE10disconnectEv+180)
+    #06 pc 00023738  /system/lib/libcamera_client.so (_ZN7android18BnCameraDeviceUser10onTransactEjRKNS_6ParcelEPS1_j+252)
+    #07 pc 00018580  /system/lib/libbinder.so (_ZN7android7BBinder8transactEjRKNS_6ParcelEPS1_j+156)
+    #08 pc 000214bc  /system/lib/libbinder.so (_ZN7android14IPCThreadState14executeCommandEi+1156)
+    #09 pc 0002156c  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+112)
+    #10 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #11 pc 00029854  /system/lib/libbinder.so
+    #12 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #13 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #14 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "ApmTone" sysTid=6466
+    #00 pc 00018a5c  /system/lib/libc.so (syscall+32)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 00007d6c  /system/lib/libaudiopolicyservice.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "ApmAudio" sysTid=6467
+    #00 pc 00018a5c  /system/lib/libc.so (syscall+32)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 00007d6c  /system/lib/libaudiopolicyservice.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "ApmOutput" sysTid=6468
+    #00 pc 00018a5c  /system/lib/libc.so (syscall+32)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 00007d6c  /system/lib/libaudiopolicyservice.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "mediaserver" sysTid=6469
+    #00 pc 0006696c  /system/lib/libc.so (read+12)
+    #01 pc 000084b4  /system/vendor/lib/libdiag.so
+    #02 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #03 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "mediaserver" sysTid=6470
+    #00 pc 000658f0  /system/lib/libc.so (__accept4+8)
+    #01 pc 00000e0c  /system/lib/libnetd_client.so
+    #02 pc 00002a84  /system/vendor/lib/libaudiodevarb.so (_ZN17ServerIpcEndpoint15runSocketThreadEv+200)
+    #03 pc 00001c64  /system/vendor/lib/libaudiodevarb.so (_ZN11IpcEndpoint12threadFuncCbEPv+16)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "FastMixer" sysTid=6471
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00058074  /system/lib/libaudioflinger.so
+    #02 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "AudioOut_2" sysTid=6472
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0003a824  /system/lib/libaudioflinger.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "FastMixer" sysTid=6473
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00058074  /system/lib/libaudioflinger.so
+    #02 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "AudioOut_4" sysTid=6474
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0003a824  /system/lib/libaudioflinger.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "AudioOut_6" sysTid=6475
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0003a824  /system/lib/libaudioflinger.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "FastMixer" sysTid=6476
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00058074  /system/lib/libaudioflinger.so
+    #02 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "AudioOut_8" sysTid=6477
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0003a824  /system/lib/libaudioflinger.so
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_3" sysTid=6670
+    #00 pc 00065ab8  /system/lib/libc.so (__ioctl+8)
+    #01 pc 00071850  /system/lib/libc.so (ioctl+28)
+    #02 pc 00020cf8  /system/lib/libbinder.so (_ZN7android14IPCThreadState14talkWithDriverEb+184)
+    #03 pc 00021508  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+12)
+    #04 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #05 pc 00029854  /system/lib/libbinder.so
+    #06 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #07 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #08 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_4" sysTid=9808
+    #00 pc 00065ab8  /system/lib/libc.so (__ioctl+8)
+    #01 pc 00071850  /system/lib/libc.so (ioctl+28)
+    #02 pc 00020cf8  /system/lib/libbinder.so (_ZN7android14IPCThreadState14talkWithDriverEb+184)
+    #03 pc 00021508  /system/lib/libbinder.so (_ZN7android14IPCThreadState20getAndExecuteCommandEv+12)
+    #04 pc 00021600  /system/lib/libbinder.so (_ZN7android14IPCThreadState14joinThreadPoolEb+68)
+    #05 pc 00029854  /system/lib/libbinder.so
+    #06 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #07 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #08 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_Dispatch" sysTid=12536
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0001ce68  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_evntPoll" sysTid=12537
+    #00 pc 00065b58  /system/lib/libc.so (__ppoll+20)
+    #01 pc 0001f8e4  /system/lib/libc.so (poll+64)
+    #02 pc 0001ca50  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_dataPoll" sysTid=12543
+    #00 pc 00065b58  /system/lib/libc.so (__ppoll+20)
+    #01 pc 0001f8e4  /system/lib/libc.so (poll+64)
+    #02 pc 0001ca50  /system/lib/libmmcamera_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "C3Dev-0-Status" sysTid=12544
+    #00 pc 00018a5c  /system/lib/libc.so (syscall+32)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000ab608  /system/lib/libcameraservice.so (_ZN7android7camera313StatusTracker10threadLoopEv+528)
+    #03 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #04 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #05 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "C3Dev-0-ReqQueu" sysTid=12545
+    #00 pc 0000cc30  /system/lib/libutils.so (_ZN7android9CallStack6updateEii+76)
+    #01 pc 0000e778  /system/lib/libutils.so (_ZN7android16ProcessCallStack6updateEv+568)
+    #02 pc 000acb10  /system/lib/libcameraservice.so (_ZN7android7camera312CameraTraces9saveTraceEv+156)
+    #03 pc 00096cb8  /system/lib/libcameraservice.so (_ZN7android13Camera3Device20setErrorStateLockedVEPKcSt9__va_list+176)
+    #04 pc 00096d14  /system/lib/libcameraservice.so (_ZN7android13Camera3Device13setErrorStateEPKcz+48)
+    #05 pc 00096f60  /system/lib/libcameraservice.so (_ZN7android13Camera3Device11notifyErrorERK17camera3_error_msgPNS_16CameraDeviceBase20NotificationListenerE+560)
+    #06 pc 00099ef0  /system/lib/libcameraservice.so (_ZN7android13Camera3Device6notifyEPK18camera3_notify_msg+228)
+    #07 pc 000698c8  /system/lib/hw/camera.msm8996.so (_ZN7qcamera25QCamera3HardwareInterface23handleCameraDeviceErrorEv+268)
+    #08 pc 0006a4f0  /system/lib/hw/camera.msm8996.so (_ZN7qcamera25QCamera3HardwareInterface21processCaptureRequestEP23camera3_capture_request+208)
+    #09 pc 0006de64  /system/lib/hw/camera.msm8996.so (_ZN7qcamera25QCamera3HardwareInterface23process_capture_requestEPK14camera3_deviceP23camera3_capture_request+52)
+    #10 pc 0009c8a0  /system/lib/libcameraservice.so (_ZN7android13Camera3Device13RequestThread10threadLoopEv+472)
+    #11 pc 0001261c  /system/lib/libutils.so (_ZN7android6Thread11_threadLoopEPv+328)
+    #12 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #13 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "[err-unknown-tid-12546]" sysTid=12546
+  
+  "cam_data_proc" sysTid=12550
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_jpeg_jobmgr" sysTid=12551
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0000b10c  /system/lib/libmmjpeg_interface.so
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "OMX_ImgEnc" sysTid=12552
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0001a608  /system/vendor/lib/libqomx_jpegenc_pipe.so (_ZN14QOMXImageCodec13handleMessageEv+240)
+    #03 pc 0000a6a0  /system/vendor/lib/libqomx_jpegenc_pipe.so (_ZN15OMXImageEncoder7ExecuteEv+64)
+    #04 pc 0000dab4  /system/vendor/lib/libmmqjpeg_codec.so (_ZN8QIThread3runEP13QThreadObject+48)
+    #05 pc 0000de00  /system/vendor/lib/libmmqjpeg_codec.so (_ZN8QIThread4sRunEPv+832)
+    #06 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #07 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "cam_data_proc" sysTid=12553
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "cam_data_proc" sysTid=12554
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "cam_data_proc" sysTid=12555
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "cam_data_proc" sysTid=12556
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 000906f4  /system/lib/hw/camera.msm8996.so (_ZN7qcamera21QCamera3PostProcessor18dataProcessRoutineEPv+168)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_3" sysTid=12557
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0006b274  /system/lib/libc++.so (_ZNSt3__118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+56)
+    #03 pc 00092f6c  /system/lib/hw/camera.msm8996.so (_ZN7qcamera15TransferManager14MessageHandler10receiveMsgEPNSt3__14pairINS0_11MessageTypeEPKvEE+48)
+    #04 pc 00096498  /system/lib/hw/camera.msm8996.so (_ZN7qcamera15TransferManager14MessageHandler13execThreadFunEv+60)
+    #05 pc 00092be0  /system/lib/hw/camera.msm8996.so (_ZNSt3__114__thread_proxyINS_5tupleIJMN7qcamera15TransferManager14MessageHandlerEFvvEPS4_EEEEEPvS9_+112)
+    #06 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #07 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "Binder_3" sysTid=12558
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0006b274  /system/lib/libc++.so (_ZNSt3__118condition_variable4waitERNS_11unique_lockINS_5mutexEEE+56)
+    #03 pc 00092f6c  /system/lib/hw/camera.msm8996.so (_ZN7qcamera15TransferManager14MessageHandler10receiveMsgEPNSt3__14pairINS0_11MessageTypeEPKvEE+48)
+    #04 pc 00096498  /system/lib/hw/camera.msm8996.so (_ZN7qcamera15TransferManager14MessageHandler13execThreadFunEv+60)
+    #05 pc 00092be0  /system/lib/hw/camera.msm8996.so (_ZNSt3__114__thread_proxyINS_5tupleIJMN7qcamera15TransferManager14MessageHandlerEFvvEPS4_EEEEEPvS9_+112)
+    #06 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #07 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "yuv_listener" sysTid=12563
+    #00 pc 00065b80  /system/lib/libc.so (__pselect6+20)
+    #01 pc 0001f9d0  /system/lib/libc.so (select+128)
+    #02 pc 00084f38  /system/lib/hw/camera.msm8996.so (_ZN7qcamera18QCamera3RawChannel11listenerYuvEPv+296)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_RAW" sysTid=12569
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0007de80  /system/lib/hw/camera.msm8996.so (_ZN7qcamera14QCamera3Stream15dataProcRoutineEPv+116)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  "CAM_RAW" sysTid=12570
+    #00 pc 00018a58  /system/lib/libc.so (syscall+28)
+    #01 pc 00062f98  /system/lib/libc.so (_ZL33__pthread_cond_timedwait_relativeP23pthread_cond_internal_tP15pthread_mutex_tPK8timespec+80)
+    #02 pc 0007de80  /system/lib/hw/camera.msm8996.so (_ZN7qcamera14QCamera3Stream15dataProcRoutineEPv+116)
+    #03 pc 000632b4  /system/lib/libc.so (_ZL15__pthread_startPv+44)
+    #04 pc 0001c044  /system/lib/libc.so (__start_thread+12)
+  
+  ----- end 6424 -----
+  

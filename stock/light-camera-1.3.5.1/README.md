@@ -1,0 +1,16 @@
+# Stock Light camera 1.3.5.1
+
+Pulled from L16 `LFCLHMB7C0700105` on 2026-12-24. Package `light.co.lightcamera`, versionName `1.3.5.1_0118_00025263`, versionCode 10. The APK has no `classes.dex`. The code is the oat-embedded dex in `light_camera.odex`.
+
+| File | SHA-256 |
+|---|---|
+| `light_camera.apk` | `199b99ac0c38dede3195428ccd1f6a84bef526b10532e27e68fa4312b685be8d` |
+| `light_camera.odex` | `e6620d3eaaff7cf142af69647895b58b21f41741a94157cdd16850f5d910e517` |
+
+`classes.dex` is the single `dex\n035` image at odex offset 20644, length 4699120. The header checksum is `0x5fcb06ec`. The Adler32 of the stored bytes is `0x386ea6da`, because ART rewrote the dex inside the oat. jadx 1.5.7 loads it with `-Pdex-input.verify-checksum=no`. Empty methods fail on opcode `0x73` (ART quickened return). `src/ZoomManager.java` and `src/TouchStrip.java` are that decompilation.
+
+`media.camera.txt` is `dumpsys media.camera` from the same device. Advertised focal lengths, both `android.lens.info.availableFocalLengths` and `co.light.light_raw.focal_length`:
+
+`2.8`, `7.0`, `15.0` mm.
+
+`ZoomManager` multiplies by 10, so those are 28, 70 and 150 mm equivalent. `calculateFocalLength` never selects the last entry, so a request at 5.36× still sends 7.0 mm. The 15.0 mm lens is not requested.

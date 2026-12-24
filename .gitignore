@@ -4,6 +4,8 @@
 *.jar
 *.dex
 *.apk.idsig
+# Stock camera pulled from the L16 is kept in git on purpose.
+!stock/light-camera-1.3.5.1/**
 debug.log
 out/*
 check/*
