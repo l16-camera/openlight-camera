@@ -70,4 +70,30 @@ Evidence `ev_8265f3ad98d471dfa01cb77834565936b008533d64a548d23c6fb901cb4e2527`. 
 
 Константы внешнего класса: минимум скролла 5, максимум 150, скорость флинга 6000, длина полоски 800, середина 400, окно тапа от центра 100, порог левого и правого тапа 100, `IS_ENG_BUILD` и `VERBOSE_LOG` оба false. `Event`: `FLING_RIGHT`, `FLING_LEFT`, `LONG_PRESS_START_LEFT`, `LONG_PRESS_START_RIGHT`, `LONG_PRESS_END`, `TAP_LEFT`, `TAP_RIGHT`, `TAP_CENTER`, `SWIPE_LEFT`, `SWIPE_RIGHT`, `UNKNOWN`.
 
-`AnonymousClass3` (`ev_ea8c43ae23bb19ea6367d98515ae545914535f5c5df695c3b2d4632e8f2e817d`) реализует `onDown`, `onFling`, `onLongPress`, `onScroll`, `onShowPress`, `onSingleTapUp`. Тела этих шести методов в этом проходе не снимались. Синтетический `access$800` из внешнего класса зовёт `processScrollEventToDetectSensitiveFling`, так что скролл детектора в набор флинга заведён. Координаты тапа и long press по константам 100 / 400 / 800 в заметку не перенесены: их считает неснятое тело `AnonymousClass3`.
+`AnonymousClass3` (`ev_ea8c43ae23bb19ea6367d98515ae545914535f5c5df695c3b2d4632e8f2e817d`) реализует `onDown`, `onFling`, `onLongPress`, `onScroll`, `onShowPress`, `onSingleTapUp`. Тела жестов сняты REA 0.7.1 с того же `light_camera-dexfixed.apk`.
+
+`onScroll` (`ev_a82620833894bd71cde575535c9600ed6a5532de6af4982257b3d4e6a57682bd`) сначала зовёт `processScrollEventToDetectSensitiveFling`. Затем, если сдвиг по X строго между −150 и −5, шлёт один `SWIPE_RIGHT`. Если строго между +5 и +150, шлёт один `SWIPE_LEFT`. Сдвиг на 150 px и больше свайпом не становится. Один callback детектора даёт не больше одного события на сторону.
+
+`onFling` (`ev_9c22ee2c9a879d44a4fb0e897de58b6a2638eba179d9d8b5994df3e5280a37db`): при нулевом `MotionEvent` возврат false. Скорость по X больше 6000 — `FLING_RIGHT` и `stopFlingEventDetection`. Меньше −6000 — `FLING_LEFT`. Между этими порогами возврат false.
+
+`onSingleTapUp` (`ev_61662f1de3908d6a7157738539141f752f81a7f9b227bad086905a6cde0d5f43`) останавливает набор флинга. X от 300 до 500 — `TAP_CENTER`. X меньше 100 — `TAP_LEFT`. X больше 700 — `TAP_RIGHT`.
+
+`onLongPress` (`ev_6a5dcb1ea7228a163a90050e6961e54acc0f4eb59761b1c43bda761f9a9b05d6`) останавливает набор флинга. X меньше 400 — флаг левого долгого нажатия и `LONG_PRESS_START_LEFT`. Иначе правый флаг и `LONG_PRESS_START_RIGHT`.
+
+Единственный вызов `registerEventListener` — `BasePreviewFragment.onDelayedResume` (`ev_d664692c01bcde851bffed1a6e48f9922778e19f3424ae2d10e39f4fff3d238b`). Слушатель `BasePreviewFragment.AnonymousClass6.onEvent` (`ev_63e72cc1c73f93e6963a8c786319c6ee8bcb3521ab5ffacea76bf939313c1c0a`) пишет имя события в лог. Если камера не в простое, событие отбрасывается. Дальше только две ветки: `FLING_RIGHT` вызывает `setZoomToNextPrimeLevel(true)`, `FLING_LEFT` — `setZoomToNextPrimeLevel(false)`. `SWIPE_*`, `TAP_*` и `LONG_PRESS_*` зум не меняют.
+
+`setZoomToNextPrimeLevel` (`ev_31710373004a0959eb58905d9177e5a90203ab00bd463c952e207dc69ab32995`) возвращается сразу, если идёт замер экспозиции или фокусировка. Иначе показывает колесо зума, берёт следующее или предыдущее простое фокусное через `ZoomManager.calculatePrimeLevel` и, если оно отличается от текущего, вызывает `zoomToNextPrime`.
+
+Поэтому в штатном приложении одиночный свайп зума не даёт. Серия больше 8 свайпов в одну сторону за 400 мс становится одним `FLING_*` и прыгает на следующее простое фокусное. Быстрый жест со скоростью за ±6000 делает тот же прыжок сразу.
+
+## Сравнение с Openlight
+
+Текущий код — `src/openlight/co/touchstrip/TouchStrip.java` и слушатель `light_camera/smali/openlight/co/camera/BasePreviewFragment$6.smali`. Вход, порог скорости, зоны тапа и деление долгого нажатия по X = 400 совпадают со штатным APK. `IS_ENG_BUILD` в штатном коде — константа false; в Openlight это `Build.TYPE` равен `eng`.
+
+Отличия:
+
+- Штатный runnable через 400 мс повышает серию до `FLING_*`. Openlight в этом runnable только вызывает `stopFlingEventDetection`. Проведение пальцем больше не прыгает между простыми фокусными.
+- Штатный `onScroll` шлёт один `SWIPE` на callback, и слушатель его игнорирует. Openlight копит дистанцию в `emitScrollSteps`: один `SWIPE` стоит 15 единиц полоски. Настройка `device_touchstrip_speed_setting` делает цену 30 для `slow` и 7,5 для `fast`. За один callback уходит не больше 4 событий. В штатном APK этой настройки нет.
+- Слушатель Openlight на `SWIPE_RIGHT` вызывает `ZoomManager.setZoom(+1)`, на `SWIPE_LEFT` — `setZoom(-1)`, затем `performZoom`. Это один зубец колеса.
+- `TAP_LEFT` и `TAP_RIGHT` в Openlight идут в тот же `setZoomToNextPrimeLevel`, что и флинг. Штатный слушатель на тап по краю зум не меняет.
+- `FLING_*` по-прежнему прыгает на следующее простое фокусное. `LONG_PRESS_*` и `TAP_CENTER` зум не меняют ни там, ни там. Событие по-прежнему отбрасывается, если камера не в простое.
