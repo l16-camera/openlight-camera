@@ -13,4 +13,4 @@ Pulled from L16 `LFCLHMB7C0700105` on 2026-12-24. Package `light.co.lightcamera`
 
 `2.8`, `7.0`, `15.0` mm.
 
-`ZoomManager` multiplies by 10, so those are 28, 70 and 150 mm equivalent. `calculateFocalLength` never selects the last entry, so a request at 5.36× still sends 7.0 mm. The 15.0 mm lens is not requested.
+`ZoomManager` multiplies by 10, so those are 28, 70 and 150 mm equivalent. `calculateFocalLength` never selects the last entry, so a request at 5.36× still sends 7.0 mm. The stock app therefore never asks for the 15.0 mm tele preview. Details, vendor keys, and the REA evidence are in `notes.md`.
