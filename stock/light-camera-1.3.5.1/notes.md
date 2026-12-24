@@ -56,6 +56,18 @@ Evidence `ev_8265f3ad98d471dfa01cb77834565936b008533d64a548d23c6fb901cb4e2527`. 
 - `ImagePreviewFragment$1.updateUiAfterTest()`
 - `ZoomManager.zoomToNextPrime(float, ZoomWheel)`
 
-## Полоска
+## Полоска — рабочий код, не заглушка
 
-`TouchStrip.processEvent` (`ev_04e6ac8e152d8b24d9f032271344f3b4e20db7b5bba393b1be2f7b9257fef049`) возвращает false, если `mIsTouchStripDisabled` или `MotionEvent.getSource() != 1048584` (`SOURCE_TOUCHPAD`). Иначе ставит source `2` и отдаёт событие детектору жестов. Значение настройки по умолчанию — `off`. Полоска сама `performZoom` не вызывает.
+`light.co.touchstrip.TouchStrip` в 1.3.5.1 сам классифицирует жест и шлёт событие слушателям. Это не пустой класс. Внешнее тело сохранено в `src/TouchStrip.java` (jadx 1.5.7, checksum выключен). Внутренние классы там не декодировались: пустой `<clinit>` падает на опкоде ART `0x73`. Тело runnable флинга снято REA 0.7.1. Полоска сама `performZoom` не вызывает: пять прямых вызовов перечислены выше, `TouchStrip` среди них нет.
+
+Вход — `processEvent` (`ev_04e6ac8e152d8b24d9f032271344f3b4e20db7b5bba393b1be2f7b9257fef049`). Возвращает false, если `mIsTouchStripDisabled` или `MotionEvent.getSource() != 1048584` (`SOURCE_TOUCHPAD`). Иначе ставит source `2` и вызывает `detectLongPressOrProcessEvent`. Конструктор ставит `mIsTouchStripDisabled = true`. `updateTouchStripStatus` читает `device_touchstrip_setting`; и значение по умолчанию, и значение «выключено» — строка `"off"`. Пока настройка off, `GestureDetectorCompat` не создаётся. Событие с другим source, в том числе сырой `sendevent` без `SOURCE_TOUCHPAD`, этот метод отбрасывает.
+
+`detectLongPressOrProcessEvent` на `ACTION_UP` смотрит флаги долгого нажатия. Если был левый или правый long press, шлёт `LONG_PRESS_END` и снимает флаг. Иначе отдаёт событие детектору.
+
+`processScrollEventToDetectSensitiveFling` (`ev_b450543d3a436d74e62b3d3891c209f115984774a61ea2adb86f23c0ecfd2498`): сдвиг меньше −5 px — `SWIPE_RIGHT`, больше +5 px — `SWIPE_LEFT`, между ними возврат. Смена направления останавливает набор и начинает новый. Та же сторона увеличивает `mCurrentScrollEventConsecutiveOccurrences` и прибавляет модуль сдвига к `mCurrentScrollEventsCumulativeDistance`. `startFlingEventDetection` ставит runnable на главный looper через `TIME_DURATION_TO_COUNT_EVENTS` = 400 мс.
+
+`TouchStrip.AnonymousClass1.run` (`ev_e0127b3cb4bb317419100a8693bfce85fdd0163be8400bde041797a25c612981`) повышает серию до флинга, если текущее событие — `SWIPE_LEFT` или `SWIPE_RIGHT` и счётчик подряд идущих событий больше 8. `SWIPE_LEFT` становится `FLING_LEFT`, `SWIPE_RIGHT` — `FLING_RIGHT`. Затем `stopFlingEventDetection` обнуляет счётчик, сумму и событие. Второе сравнение в том же условии тоже читает счётчик событий, а не накопленную дистанцию: `occurrences > THRESHOLD_CUMULATIVE_DISTANCE_IN_DURATION` (350). Поле дистанции этот runnable не читает, и ветка 350 недостижима, потому что `occurrences > 8` уже истинно раньше.
+
+Константы внешнего класса: минимум скролла 5, максимум 150, скорость флинга 6000, длина полоски 800, середина 400, окно тапа от центра 100, порог левого и правого тапа 100, `IS_ENG_BUILD` и `VERBOSE_LOG` оба false. `Event`: `FLING_RIGHT`, `FLING_LEFT`, `LONG_PRESS_START_LEFT`, `LONG_PRESS_START_RIGHT`, `LONG_PRESS_END`, `TAP_LEFT`, `TAP_RIGHT`, `TAP_CENTER`, `SWIPE_LEFT`, `SWIPE_RIGHT`, `UNKNOWN`.
+
+`AnonymousClass3` (`ev_ea8c43ae23bb19ea6367d98515ae545914535f5c5df695c3b2d4632e8f2e817d`) реализует `onDown`, `onFling`, `onLongPress`, `onScroll`, `onShowPress`, `onSingleTapUp`. Тела этих шести методов в этом проходе не снимались. Синтетический `access$800` из внешнего класса зовёт `processScrollEventToDetectSensitiveFling`, так что скролл детектора в набор флинга заведён. Координаты тапа и long press по константам 100 / 400 / 800 в заметку не перенесены: их считает неснятое тело `AnonymousClass3`.
