@@ -236,7 +236,9 @@
     :goto_31
     add-int/lit8 v4, v1, -0x1
 
-    if-ge v3, v4, :cond_4b
+    # Include the last lens. A shorter zoom must keep the previous ratio:
+    # writing mZoomLevel here would replace the 70 mm crop with the full factor.
+    if-gt v3, v4, :cond_4b
 
     .line 452
     aget v4, v0, v3
@@ -250,20 +252,15 @@
 
     cmpl-float v5, v5, v4
 
-    if-ltz v5, :cond_44
+    if-ltz v5, :cond_46
 
     iget v5, p0, Lopenlight/co/camera/managers/zoom/ZoomManager;->mZoomLevel:F
 
     div-float/2addr v5, v4
 
-    goto :goto_46
-
-    :cond_44
-    iget v5, p0, Lopenlight/co/camera/managers/zoom/ZoomManager;->mZoomLevel:F
-
-    :goto_46
     iput v5, p0, Lopenlight/co/camera/managers/zoom/ZoomManager;->mRelativeToPrimeZoomLevel:F
 
+    :cond_46
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_31
@@ -360,9 +357,8 @@
 
     cmpl-float v6, v6, v7
 
+    # The last lens is a real request. i < count-1 used to keep 7 mm at 5.36x.
     if-ltz v6, :cond_2c
-
-    if-ge v3, v5, :cond_2c
 
     aget v4, v0, v3
 
