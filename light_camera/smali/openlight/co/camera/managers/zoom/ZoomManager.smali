@@ -202,9 +202,7 @@
     move-result-object v0
 
     .line 447
-    iget-object v1, p0, Lopenlight/co/camera/managers/zoom/ZoomManager;->mCameraInfo:Lopenlight/co/camera/CameraInfo;
-
-    invoke-virtual {v1}, Lopenlight/co/camera/CameraInfo;->getNumberOfLenses()I
+    invoke-direct {p0}, Lopenlight/co/camera/managers/zoom/ZoomManager;->getPreviewLensCount()I
 
     move-result v1
 
@@ -234,11 +232,7 @@
     move v3, v2
 
     :goto_31
-    add-int/lit8 v4, v1, -0x1
-
-    # Include the last lens. A shorter zoom must keep the previous ratio:
-    # writing mZoomLevel here would replace the 70 mm crop with the full factor.
-    if-gt v3, v4, :cond_4b
+    if-ge v3, v1, :cond_4b
 
     .line 452
     aget v4, v0, v3
@@ -317,9 +311,7 @@
     move-result-object v0
 
     .line 468
-    iget-object v1, p0, Lopenlight/co/camera/managers/zoom/ZoomManager;->mCameraInfo:Lopenlight/co/camera/CameraInfo;
-
-    invoke-virtual {v1}, Lopenlight/co/camera/CameraInfo;->getNumberOfLenses()I
+    invoke-direct {p0}, Lopenlight/co/camera/managers/zoom/ZoomManager;->getPreviewLensCount()I
 
     move-result v1
 
@@ -342,9 +334,7 @@
     move v3, v2
 
     :goto_19
-    add-int/lit8 v5, v1, -0x1
-
-    if-gt v3, v5, :cond_2f
+    if-ge v3, v1, :cond_2f
 
     .line 475
     iget v6, p0, Lopenlight/co/camera/managers/zoom/ZoomManager;->mZoomLevel:F
@@ -357,7 +347,7 @@
 
     cmpl-float v6, v6, v7
 
-    # The last lens is a real request. i < count-1 used to keep 7 mm at 5.36x.
+    # Select the longest lens whose native zoom ratio has been reached.
     if-ltz v6, :cond_2c
 
     aget v4, v0, v3
@@ -438,6 +428,34 @@
     monitor-exit v0
 
     throw v1
+.end method
+
+# Use the same lens range for focal length selection and the crop calculation.
+.method private getPreviewLensCount()I
+    .locals 3
+
+    iget-object v0, p0, Lopenlight/co/camera/managers/zoom/ZoomManager;->mCameraInfo:Lopenlight/co/camera/CameraInfo;
+
+    invoke-virtual {v0}, Lopenlight/co/camera/CameraInfo;->getNumberOfLenses()I
+
+    move-result v0
+
+    invoke-static {}, Lopenlight/co/lib/utils/FeatureManager;->get()Lopenlight/co/lib/utils/FeatureManager;
+
+    move-result-object v1
+
+    const-string v2, "preview.telephoto.native"
+
+    invoke-virtual {v1, v2}, Lopenlight/co/lib/utils/FeatureManager;->getBoolean(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :return_count
+
+    add-int/lit8 v0, v0, -0x1
+
+    :return_count
+    return v0
 .end method
 
 .method private getPrevZoomLevel()F
@@ -984,9 +1002,21 @@
 
     iget v2, p0, Lopenlight/co/camera/managers/zoom/ZoomManager;->mFocalLength:F
 
-    cmpl-float v1, v1, v2
+    cmpl-float v3, v1, v2
+
+    if-eqz v3, :cond_6a
+
+    # The native 15 mm switch can still be reconfiguring the ISP when the
+    # post-zoom AF timer fires. Leave that transition to the repeating request.
+    const/high16 v3, 0x41700000    # 15.0f
+
+    cmpl-float v1, v1, v3
 
     if-eqz v1, :cond_6a
+
+    cmpl-float v2, v2, v3
+
+    if-eqz v2, :cond_6a
 
     .line 192
     iget-object v1, p0, Lopenlight/co/camera/managers/zoom/ZoomManager;->mZoomUpdateOnUiListener:Lopenlight/co/camera/managers/zoom/ZoomManager$ZoomUpdateOnUi;

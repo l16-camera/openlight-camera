@@ -2,6 +2,10 @@
 # Loaded from external storage at startup; missing keys use the hardcoded defaults listed below.
 
 # --- General ---
+# Request native 15 mm at 150 mm equivalent instead of a crop from 7 mm.
+# Experimental: switching lenses can time out in the camera HAL.
+preview.telephoto.native=false
+
 # Enable debug mode even on user builds (default: false)
 debug_on_user=false
 

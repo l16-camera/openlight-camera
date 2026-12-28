@@ -28,3 +28,15 @@ to discuss what you would like to change.
 ## License
 
 [MIT](https://choosealicense.com/licenses/mit/)
+### L16 UI diagnostics over MCP
+
+Run `python3 scripts/l16-ui-mcp.py` as a local stdio MCP server on the Mac with
+ADB on its PATH and the L16 connected by USB. The default target is the
+side-by-side package `openlight.co.cpreview`. Use `--package` to select another
+OpenLight build and `--serial` when more than one ADB device is attached.
+
+The tools can launch OpenLight, take a screenshot, inspect the UI tree and
+Camera2 state, and send taps or swipes. `set_focal_length` uses the app's
+existing test intent and requires test intents to be enabled on the device.
+Use `state` after each transition to compare the requested focal length with
+the last result reported by the HAL.
