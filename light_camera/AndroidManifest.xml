@@ -63,5 +63,11 @@
         <activity android:name="net.hockeyapp.android.PaintActivity"/>
         <activity android:name="net.hockeyapp.android.LoginActivity"/>
         <activity android:name="net.hockeyapp.android.ExpiryInfoActivity"/>
+        <activity android:exported="true" android:label="JPEG probe" android:name="openlight.co.camera.utils.LriJpegProbeActivity" android:process=":lrijpeg">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
     </application>
 </manifest>

@@ -1010,6 +1010,17 @@
 
     .line 210
     :goto_25
+    if-eqz v3, :cond_c_only_save
+
+    iget-object v7, p0, Lopenlight/co/camera/utils/ImageUtil$ImageSaver;->mImage:Landroid/media/Image;
+
+    invoke-static {v7}, Lopenlight/co/camera/utils/COnlyJpeg;->accept(Landroid/media/Image;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_c_only_refuse
+
+    :cond_c_only_save
     :try_start_25
     iget-object v7, p0, Lopenlight/co/camera/utils/ImageUtil$ImageSaver;->mImage:Landroid/media/Image;
 
@@ -1321,6 +1332,22 @@
     invoke-interface {p0, v2}, Lopenlight/co/camera/listener/OnImageSavedListener;->onComplete(Z)V
 
     :cond_128
+    return-void
+
+    :cond_c_only_refuse
+    iget-object v7, p0, Lopenlight/co/camera/utils/ImageUtil$ImageSaver;->mImage:Landroid/media/Image;
+
+    invoke-virtual {v7}, Landroid/media/Image;->close()V
+
+    const/4 v2, 0x0
+
+    iget-object v0, p0, Lopenlight/co/camera/utils/ImageUtil$ImageSaver;->mListener:Lopenlight/co/camera/listener/OnImageSavedListener;
+
+    if-eqz v0, :cond_c_only_done
+
+    invoke-interface {v0, v2}, Lopenlight/co/camera/listener/OnImageSavedListener;->onComplete(Z)V
+
+    :cond_c_only_done
     return-void
 
     :catchall_129

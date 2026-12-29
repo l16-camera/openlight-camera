@@ -195,6 +195,15 @@
     .line 41
     invoke-super {p0}, Landroid/app/Application;->onCreate()V
 
+    invoke-static {}, Lopenlight/co/camera/utils/LriJpegProcess;->isProbeProcess()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_app
+
+    return-void
+
+    :cond_app
     .line 42
     sput-object p0, Lopenlight/co/camera/CameraApp;->sInstance:Lopenlight/co/camera/CameraApp;
 
