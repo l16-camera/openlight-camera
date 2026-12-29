@@ -1,0 +1,73 @@
+writeImage-start profile=1 format=0
+rss write-start VmRSS=45076kB VmHWM=45100kB
+dlopen /system/lib64/libc++_shared.so 0x7fa13f41f8
+dlopen /system/lib64/libceres.so 0x7fa13f43e8
+dlopen /system/lib64/libcp.so 0x7fa13f45d8
+dlsym _ZN5CIAPI8Renderer6CreateENS_15RendererProfileE 0x7f8c81d920
+dlsym _ZN5CIAPI8RendererD1Ev 0x7f8c81cc84
+dlsym _ZN5CIAPI12RendererBase18setInputDataStreamEPKvm 0x7f8c81e2c4
+dlsym _ZN5CIAPI12RendererBase11setPropertyENS_8ParamIntEi 0x7f8c81df0c
+dlsym _ZN5CIAPI8Renderer10writeImageERKNSt6__ndk110shared_ptrINS1_13basic_ostreamIcNS1_11char_traitsIcEEEEEERKNS_5PointIiEENS_17ExportImageFormatENS1_8functionIFviEEE 0x7f8c81d33c
+dlsym _ZNK5CIAPI8Renderer12outputBufferEv 0x7f8c81d1c4
+dlsym _ZN5CIAPI12ImagePyramidD1Ev 0x7f8c81f730
+dlsym _ZNK5CIAPI12ImagePyramid10levelCountEv 0x7f8c81f788
+dlsym _ZNK5CIAPI12ImagePyramidixEi 0x7f8c81f79c
+dlsym _ZNK5CIAPI5Image5widthEv 0x7f8c81f060
+dlsym _ZNK5CIAPI5Image6heightEv 0x7f8c81f06c
+run 1 before-create bytes=97716472
+run 1 after-create ptr=0x7f9c624e00 ctrl=0x7f9c6454a0
+run 1 setInput ms=444
+run 1 canvas levels=4 4160x3120
+dlsym _ZNSt6__ndk115basic_streambufIcNS_11char_traitsIcEEEC1Ev 0x7f9c965d78
+dlsym _ZNSt6__ndk113basic_ostreamIcNS_11char_traitsIcEEEC1EPNS_15basic_streambufIcS2_EE 0x7f9c96c584
+ostream rdstate=0 rdbuf=0x7f9c6f8400 sb=0x7f9c6f8400
+run 1 before-writeImage 4160x3120 format=0
+run 1 after-writeImage ok=1 ms=10737 bytes=2938040 full=0 head=ffd8
+run 1 wrote /storage/emulated/0/Download/l16-writeimage-1.jpg
+rss writeImage VmRSS=886920kB VmHWM=1213568kB
+dlsym _ZN5CIAPI8Renderer6CreateENS_15RendererProfileE 0x7f8c81d920
+dlsym _ZN5CIAPI8RendererD1Ev 0x7f8c81cc84
+dlsym _ZN5CIAPI12RendererBase18setInputDataStreamEPKvm 0x7f8c81e2c4
+dlsym _ZN5CIAPI12RendererBase11setPropertyENS_8ParamIntEi 0x7f8c81df0c
+dlsym _ZN5CIAPI8Renderer10writeImageERKNSt6__ndk110shared_ptrINS1_13basic_ostreamIcNS1_11char_traitsIcEEEEEERKNS_5PointIiEENS_17ExportImageFormatENS1_8functionIFviEEE 0x7f8c81d33c
+dlsym _ZNK5CIAPI8Renderer12outputBufferEv 0x7f8c81d1c4
+dlsym _ZN5CIAPI12ImagePyramidD1Ev 0x7f8c81f730
+dlsym _ZNK5CIAPI12ImagePyramid10levelCountEv 0x7f8c81f788
+dlsym _ZNK5CIAPI12ImagePyramidixEi 0x7f8c81f79c
+dlsym _ZNK5CIAPI5Image5widthEv 0x7f8c81f060
+dlsym _ZNK5CIAPI5Image6heightEv 0x7f8c81f06c
+run 2 before-create bytes=97716472
+run 2 after-create ptr=0x7f9c624e00 ctrl=0x7f9c6454a0
+run 2 setInput ms=394
+run 2 canvas levels=4 4160x3120
+dlsym _ZNSt6__ndk115basic_streambufIcNS_11char_traitsIcEEEC1Ev 0x7f9c965d78
+dlsym _ZNSt6__ndk113basic_ostreamIcNS_11char_traitsIcEEEC1EPNS_15basic_streambufIcS2_EE 0x7f9c96c584
+ostream rdstate=0 rdbuf=0x7f9c6f8400 sb=0x7f9c6f8400
+run 2 before-writeImage 4160x3120 format=0
+run 2 after-writeImage ok=1 ms=11044 bytes=2938040 full=0 head=ffd8
+run 2 wrote /storage/emulated/0/Download/l16-writeimage-2.jpg
+rss writeImage VmRSS=912844kB VmHWM=1237704kB
+dlsym _ZN5CIAPI8Renderer6CreateENS_15RendererProfileE 0x7f8c81d920
+dlsym _ZN5CIAPI8RendererD1Ev 0x7f8c81cc84
+dlsym _ZN5CIAPI12RendererBase18setInputDataStreamEPKvm 0x7f8c81e2c4
+dlsym _ZN5CIAPI12RendererBase11setPropertyENS_8ParamIntEi 0x7f8c81df0c
+dlsym _ZN5CIAPI8Renderer10writeImageERKNSt6__ndk110shared_ptrINS1_13basic_ostreamIcNS1_11char_traitsIcEEEEEERKNS_5PointIiEENS_17ExportImageFormatENS1_8functionIFviEEE 0x7f8c81d33c
+dlsym _ZNK5CIAPI8Renderer12outputBufferEv 0x7f8c81d1c4
+dlsym _ZN5CIAPI12ImagePyramidD1Ev 0x7f8c81f730
+dlsym _ZNK5CIAPI12ImagePyramid10levelCountEv 0x7f8c81f788
+dlsym _ZNK5CIAPI12ImagePyramidixEi 0x7f8c81f79c
+dlsym _ZNK5CIAPI5Image5widthEv 0x7f8c81f060
+dlsym _ZNK5CIAPI5Image6heightEv 0x7f8c81f06c
+run 3 before-create bytes=97716472
+run 3 after-create ptr=0x7f9c624e00 ctrl=0x7f9c6454a0
+run 3 setInput ms=385
+run 3 canvas levels=4 4160x3120
+dlsym _ZNSt6__ndk115basic_streambufIcNS_11char_traitsIcEEEC1Ev 0x7f9c965d78
+dlsym _ZNSt6__ndk113basic_ostreamIcNS_11char_traitsIcEEEC1EPNS_15basic_streambufIcS2_EE 0x7f9c96c584
+ostream rdstate=0 rdbuf=0x7f9c6f8400 sb=0x7f9c6f8400
+run 3 before-writeImage 4160x3120 format=0
+run 3 after-writeImage ok=1 ms=11412 bytes=2938040 full=0 head=ffd8
+run 3 wrote /storage/emulated/0/Download/l16-writeimage-3.jpg
+rss writeImage VmRSS=910964kB VmHWM=1237704kB
+writeImage-runs passed=3
+writeImage-end

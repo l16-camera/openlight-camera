@@ -9,4 +9,7 @@ public final class LriJpegProbe {
     private LriJpegProbe() {}
 
     public static native String nativeProbe(String cOnlyPath, String bcPath, String reportPath);
+
+    /** Profile 1, format 0, three times. Does not publish a gallery JPEG. */
+    public static native String nativeWriteImage(String lriPath, String outPrefix);
 }
