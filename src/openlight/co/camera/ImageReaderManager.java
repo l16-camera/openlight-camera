@@ -176,6 +176,13 @@ public class ImageReaderManager {
         mOnImageStatusListener = listener;
     }
 
+    /** Same callback ImageSaver uses after a scanned JPEG, from the UI process. */
+    public void notifyImageSaved(int format, String path, int orientation) {
+        if (mOnImageStatusListener != null) {
+            mOnImageStatusListener.onImageSaved(format, path, orientation);
+        }
+    }
+
     public void handleCompletionLocked(int tag,
             ImageUtil.ImageSaver.ImageSaverBuilder imageSaverBuilder,
             TreeMap<Integer, ImageUtil.ImageSaver.ImageSaverBuilder> resultQueue) {

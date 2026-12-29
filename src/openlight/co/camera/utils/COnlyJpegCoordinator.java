@@ -2,22 +2,26 @@ package openlight.co.camera.utils;
 
 import android.content.Intent;
 import android.location.Location;
+import android.media.MediaScannerConnection;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.HandlerThread;
+import android.os.ResultReceiver;
 import android.util.Log;
 import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import openlight.co.camera.CameraApp;
+import openlight.co.camera.ImageReaderManager;
 import openlight.co.lib.exif.ExifInformation;
 import openlight.co.lib.utils.FeatureManager;
 
 /**
  * Records one still until the HAL JPEG decision, the reference class and the
  * renamed LRI are all known, then posts :lrijpeg. The savers only write this
- * state. Nothing here waits, and the helper does not render while
- * {@link #RENDERER_PROBE_OK} is false.
+ * state. Nothing here waits. While {@link #RENDERER_PROBE_OK} is false the
+ * helper publishes the reference RAW instead of calling writeImage.
  */
 public final class COnlyJpegCoordinator {
     public static final boolean RENDERER_PROBE_OK = false;
@@ -34,6 +38,8 @@ public final class COnlyJpegCoordinator {
     static final String EXTRA_HAS_GPS = "hasGps";
     static final String EXTRA_LAT = "lat";
     static final String EXTRA_LON = "lon";
+    static final String EXTRA_RECEIVER = "receiver";
+    static final String EXTRA_PATH = "path";
 
     private static final String TAG = "COnlyJpeg";
     private static final String FLAG = "preview.telephoto.native";
@@ -166,7 +172,27 @@ public final class COnlyJpegCoordinator {
         intent.putExtra(EXTRA_HAS_GPS, job.hasGps);
         intent.putExtra(EXTRA_LAT, job.latitude);
         intent.putExtra(EXTRA_LON, job.longitude);
+        intent.putExtra(EXTRA_RECEIVER, new SavedReceiver(handler()));
         app.startService(intent);
+    }
+
+    /** Runs in the UI process. The helper only calls {@link ResultReceiver#send}. */
+    public static final class SavedReceiver extends ResultReceiver {
+        public SavedReceiver(Handler handler) {
+            super(handler);
+        }
+
+        @Override
+        protected void onReceiveResult(int resultCode, Bundle resultData) {
+            if (resultCode != 0 || resultData == null) return;
+            String path = resultData.getString(EXTRA_PATH);
+            if (!inCameraDir(path)) return;
+            CameraApp app = CameraApp.get();
+            if (app == null) return;
+            MediaScannerConnection.scanFile(app, new String[] { path },
+                    new String[] { "image/jpeg" },
+                    (scanned, uri) -> ImageReaderManager.get().notifyImageSaved(0x100, scanned, 1));
+        }
     }
 
     private static Handler handler() {

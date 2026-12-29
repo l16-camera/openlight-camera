@@ -4,6 +4,8 @@ import com.squareup.wire.ProtoReader;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.util.ArrayList;
+import java.util.List;
 import okio.Buffer;
 
 /** Reads frame descriptors from an LRI without copying the sensor payloads. */
@@ -72,6 +74,144 @@ public final class LriModuleDiagnostics {
     /** True for reference class 2, module ids 10 through 15. */
     public static boolean isReferenceClassC(int referenceModuleIndex) {
         return referenceModuleIndex >= 10 && referenceModuleIndex <= 15;
+    }
+
+    /**
+     * Packed plane of the reference module (LightHeader field 5). Field 13 is
+     * the Bayer shift when the message is present. Fields 11 and 12 are skipped.
+     */
+    public static ReferencePlane referencePlane(ByteBuffer image) throws IOException {
+        ByteBuffer data = image.slice().order(ByteOrder.LITTLE_ENDIAN);
+        for (int block = 0; block < data.limit();) {
+            if (data.limit() - block < HEADER_BYTES || data.getInt(block) != 0x524c454c) {
+                throw new IOException("Missing LRI block header at " + block);
+            }
+            long bytes = data.getLong(block + 4);
+            long offset = data.getLong(block + 12);
+            int length = data.getInt(block + 20);
+            if (bytes < HEADER_BYTES || bytes > data.limit() - block
+                    || offset < HEADER_BYTES || offset > bytes || length < 0
+                    || length > MAX_METADATA_BYTES || length > bytes - offset) {
+                throw new IOException("Invalid LRI block bounds at " + block);
+            }
+            if (data.get(block + 24) == 0) {
+                byte[] metadata = new byte[length];
+                ByteBuffer header = data.duplicate();
+                header.position(block + (int) offset);
+                header.get(metadata);
+                ReferencePlane plane = planeInHeader(metadata, data, block, offset);
+                if (plane != null) return plane;
+            }
+            block += (int) bytes;
+        }
+        throw new IOException("LRI has no reference plane");
+    }
+
+    public static final class ReferencePlane {
+        public final int id;
+        public final int width;
+        public final int height;
+        public final int stride;
+        public final byte[] packed;
+        /** False when field 13 is absent. */
+        public final boolean bayerKnown;
+        public final int bayerX;
+        public final int bayerY;
+
+        ReferencePlane(int id, int width, int height, int stride, byte[] packed,
+                       boolean bayerKnown, int bayerX, int bayerY) {
+            this.id = id;
+            this.width = width;
+            this.height = height;
+            this.stride = stride;
+            this.packed = packed;
+            this.bayerKnown = bayerKnown;
+            this.bayerX = bayerX;
+            this.bayerY = bayerY;
+        }
+    }
+
+    private static ReferencePlane planeInHeader(byte[] metadata, ByteBuffer data, int block,
+                                               long payloadEnd) throws IOException {
+        ProtoReader reader = new ProtoReader(new Buffer().write(metadata));
+        long token = reader.beginMessage();
+        int reference = -1;
+        boolean sawReference = false;
+        List<ModuleBits> modules = new ArrayList<>();
+        for (int field; (field = reader.nextTag()) != -1;) {
+            if (field == 5) {
+                reference = reader.readVarint32();
+                sawReference = true;
+            } else if (field == 12) {
+                modules.add(readModuleBits(reader));
+            } else {
+                reader.skip();
+            }
+        }
+        reader.endMessage(token);
+        if (!sawReference) return null;
+        ModuleBits match = null;
+        for (int i = 0; i < modules.size(); i++) {
+            ModuleBits module = modules.get(i);
+            if (module.id == reference) match = module;
+        }
+        if (match == null || match.surface == null) {
+            throw new IOException("Reference module " + reference + " has no surface");
+        }
+        Surface surface = match.surface;
+        if (surface.format != FORMAT_PACKED_10_BIT) {
+            throw new IOException("Reference module " + reference + " is not packed 10-bit");
+        }
+        long planeBytes = (long) surface.stride * surface.height;
+        if (surface.offset < HEADER_BYTES || surface.offset > payloadEnd || surface.width <= 0
+                || surface.height <= 0 || surface.stride <= 0
+                || planeBytes > payloadEnd - surface.offset || planeBytes > Integer.MAX_VALUE) {
+            throw new IOException("Invalid RAW10 payload for reference " + reference);
+        }
+        int start = block + (int) surface.offset;
+        byte[] packed = new byte[(int) planeBytes];
+        ByteBuffer payload = data.duplicate();
+        payload.position(start);
+        payload.get(packed);
+        return new ReferencePlane(match.id, surface.width, surface.height, surface.stride, packed,
+                match.bayerKnown, match.bayerX, match.bayerY);
+    }
+
+    private static ModuleBits readModuleBits(ProtoReader reader) throws IOException {
+        ModuleBits module = new ModuleBits();
+        long token = reader.beginMessage();
+        for (int field; (field = reader.nextTag()) != -1;) {
+            if (field == 2) module.id = reader.readVarint32();
+            else if (field == 9) module.surface = readSurface(reader);
+            else if (field == 13) readBayer(reader, module);
+            else reader.skip();
+        }
+        reader.endMessage(token);
+        return module;
+    }
+
+    /** Point2I field 13. Does not look at fields 11 or 12. */
+    private static void readBayer(ProtoReader reader, ModuleBits module) throws IOException {
+        boolean sawX = false;
+        boolean sawY = false;
+        int x = 0;
+        int y = 0;
+        long token = reader.beginMessage();
+        for (int axis; (axis = reader.nextTag()) != -1;) {
+            if (axis == 1) {
+                x = reader.readVarint32();
+                sawX = true;
+            } else if (axis == 2) {
+                y = reader.readVarint32();
+                sawY = true;
+            } else {
+                reader.skip();
+            }
+        }
+        reader.endMessage(token);
+        module.bayerKnown = sawX && sawY;
+        module.bayerX = x;
+        module.bayerY = y;
     }
 
     private static int referenceInHeader(byte[] metadata) throws IOException {
@@ -184,5 +324,13 @@ public final class LriModuleDiagnostics {
         int stride;
         int format = -1;
         long offset = -1;
+    }
+
+    private static final class ModuleBits {
+        int id = -1;
+        Surface surface;
+        boolean bayerKnown;
+        int bayerX;
+        int bayerY;
     }
 }
