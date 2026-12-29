@@ -26,6 +26,7 @@ import openlight.co.camera.managers.zoom.ZoomManager;
 import openlight.co.camera.metrics.CameraMetrics;
 import openlight.co.camera.metrics.Metrics;
 import openlight.co.camera.proto.CameraCaptureRequestInfo;
+import openlight.co.camera.utils.COnlyJpegCoordinator;
 import openlight.co.camera.utils.CameraState;
 import openlight.co.camera.utils.ImageUtil;
 import openlight.co.camera.utils.MediaFileManager;
@@ -97,11 +98,14 @@ public class CaptureManager {
                         rawImageBuilder = mImageReaderManager.getRawImageBuilder(tag);
                     }
                     ViewPreferences viewPrefs = ImageUtil.getViewPrefs(mCaptureInfo);
+                    ExifInformation exif = null;
                     if (jpegImageBuilder != null) {
                         jpegImageBuilder.setFile(jpegFile);
                         jpegImageBuilder.setViewPrefs(viewPrefs);
-                        jpegImageBuilder.setExifInfo(createExifData());
+                        exif = createExifData();
+                        jpegImageBuilder.setExifInfo(exif);
                     }
+                    COnlyJpegCoordinator.noteStarted(tag, jpegFile, rawFile, exif);
                     if (rawImageBuilder != null) {
                         rawImageBuilder.setFile(rawFile);
                         rawImageBuilder.setViewPrefs(viewPrefs);
@@ -143,6 +147,7 @@ public class CaptureManager {
                 public void onCaptureFailed(@NonNull CameraCaptureSession session,
                         @NonNull CaptureRequest request, @NonNull CaptureFailure failure) {
                     int tag = ((Integer) request.getTag()).intValue();
+                    COnlyJpegCoordinator.drop(tag);
                     LogUtil.e(TAG, "Capture Failed : Reason: " + failure.getReason()
                             + " Sequence Id " + failure.getSequenceId()
                             + " frameNumber " + failure.getFrameNumber());

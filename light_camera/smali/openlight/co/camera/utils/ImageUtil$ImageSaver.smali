@@ -951,7 +951,7 @@
 .end method
 
 .method public run()V
-    .registers 10
+    .registers 11
 
     const/16 v0, 0xa
 
@@ -983,6 +983,8 @@
 
     .line 202
     :goto_14
+    move v9, v3
+
     invoke-static {}, Lopenlight/co/camera/utils/CipherManager;->get()Lopenlight/co/camera/utils/CipherManager;
 
     move-result-object v4
@@ -1019,6 +1021,10 @@
     move-result v8
 
     if-eqz v8, :cond_c_only_refuse
+
+    iget-object v7, p0, Lopenlight/co/camera/utils/ImageUtil$ImageSaver;->mFile:Ljava/io/File;
+
+    invoke-static {v7, v0}, Lopenlight/co/camera/utils/COnlyJpegCoordinator;->noteHalJpeg(Ljava/io/File;Z)V
 
     :cond_c_only_save
     :try_start_25
@@ -1297,6 +1303,15 @@
     move v2, v1
 
     :cond_109
+    if-nez v9, :cond_c_only_lri_skip
+
+    if-eqz v2, :cond_c_only_lri_skip
+
+    iget-object v4, p0, Lopenlight/co/camera/utils/ImageUtil$ImageSaver;->mFile:Ljava/io/File;
+
+    invoke-static {v4}, Lopenlight/co/camera/utils/COnlyJpegCoordinator;->noteLriRenamed(Ljava/io/File;)V
+
+    :cond_c_only_lri_skip
     if-eqz v2, :cond_11f
 
     .line 260
@@ -1335,6 +1350,10 @@
     return-void
 
     :cond_c_only_refuse
+    iget-object v7, p0, Lopenlight/co/camera/utils/ImageUtil$ImageSaver;->mFile:Ljava/io/File;
+
+    invoke-static {v7, v1}, Lopenlight/co/camera/utils/COnlyJpegCoordinator;->noteHalJpeg(Ljava/io/File;Z)V
+
     iget-object v7, p0, Lopenlight/co/camera/utils/ImageUtil$ImageSaver;->mImage:Landroid/media/Image;
 
     invoke-virtual {v7}, Landroid/media/Image;->close()V

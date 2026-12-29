@@ -41,6 +41,51 @@ public final class LriModuleDiagnostics {
         return result.toString();
     }
 
+    /** Reference index from LightHeader field 5, or -1 when the header has none. */
+    public static int referenceModuleIndex(ByteBuffer image) throws IOException {
+        ByteBuffer data = image.slice().order(ByteOrder.LITTLE_ENDIAN);
+        for (int block = 0; block < data.limit();) {
+            if (data.limit() - block < HEADER_BYTES || data.getInt(block) != 0x524c454c) {
+                throw new IOException("Missing LRI block header at " + block);
+            }
+            long bytes = data.getLong(block + 4);
+            long offset = data.getLong(block + 12);
+            int length = data.getInt(block + 20);
+            if (bytes < HEADER_BYTES || bytes > data.limit() - block
+                    || offset < HEADER_BYTES || offset > bytes || length < 0
+                    || length > MAX_METADATA_BYTES || length > bytes - offset) {
+                throw new IOException("Invalid LRI block bounds at " + block);
+            }
+            if (data.get(block + 24) == 0) {
+                byte[] metadata = new byte[length];
+                ByteBuffer header = data.duplicate();
+                header.position(block + (int) offset);
+                header.get(metadata);
+                int index = referenceInHeader(metadata);
+                if (index >= 0) return index;
+            }
+            block += (int) bytes;
+        }
+        return -1;
+    }
+
+    /** True for reference class 2, module ids 10 through 15. */
+    public static boolean isReferenceClassC(int referenceModuleIndex) {
+        return referenceModuleIndex >= 10 && referenceModuleIndex <= 15;
+    }
+
+    private static int referenceInHeader(byte[] metadata) throws IOException {
+        ProtoReader reader = new ProtoReader(new Buffer().write(metadata));
+        long token = reader.beginMessage();
+        int index = -1;
+        for (int field; (field = reader.nextTag()) != -1;) {
+            if (field == 5) index = reader.readVarint32();
+            else reader.skip();
+        }
+        reader.endMessage(token);
+        return index;
+    }
+
     private static void readHeader(ProtoReader reader, ByteBuffer data, int block, long payloadEnd,
                                    StringBuilder result) throws IOException {
         long token = reader.beginMessage();

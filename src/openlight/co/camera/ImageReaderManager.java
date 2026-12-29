@@ -18,6 +18,7 @@ import openlight.co.camera.utils.CamPrefsUtils;
 import openlight.co.camera.utils.ExecutorUtil;
 import openlight.co.camera.utils.FaceDetector;
 import openlight.co.camera.utils.ImageUtil;
+import openlight.co.camera.utils.COnlyJpegCoordinator;
 import openlight.co.camera.utils.LriModuleDiagnostics;
 import openlight.co.camera.utils.TimingLoggerUtil;
 import openlight.co.lib.content.CamPrefsFactory;
@@ -343,6 +344,14 @@ public class ImageReaderManager {
                         } catch (IOException | RuntimeException e) {
                             android.util.Log.w("L16RawCapture", "Could not read LRI modules", e);
                         }
+                        int refIndex = -1;
+                        try {
+                            refIndex = LriModuleDiagnostics.referenceModuleIndex(buffer);
+                        } catch (IOException | RuntimeException e) {
+                            android.util.Log.w("L16RawCapture", "refIndex unread", e);
+                        }
+                        android.util.Log.i("L16RawCapture", "refIndex=" + refIndex);
+                        COnlyJpegCoordinator.noteReference(entry.getKey(), refIndex);
                     }
                 }
                 builder.setImage(image);
