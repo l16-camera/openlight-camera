@@ -1024,6 +1024,14 @@
 
     iget-object v7, p0, Lopenlight/co/camera/utils/ImageUtil$ImageSaver;->mFile:Ljava/io/File;
 
+    invoke-static {v7}, Lopenlight/co/camera/utils/COnlyJpegCoordinator;->refuseClassC(Ljava/io/File;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_c_only_refuse
+
+    iget-object v7, p0, Lopenlight/co/camera/utils/ImageUtil$ImageSaver;->mFile:Ljava/io/File;
+
     invoke-static {v7, v0}, Lopenlight/co/camera/utils/COnlyJpegCoordinator;->noteHalJpeg(Ljava/io/File;Z)V
 
     :cond_c_only_save
@@ -1353,6 +1361,12 @@
     iget-object v7, p0, Lopenlight/co/camera/utils/ImageUtil$ImageSaver;->mFile:Ljava/io/File;
 
     invoke-static {v7, v1}, Lopenlight/co/camera/utils/COnlyJpegCoordinator;->noteHalJpeg(Ljava/io/File;Z)V
+
+    iget-object v7, p0, Lopenlight/co/camera/utils/ImageUtil$ImageSaver;->mTmpFile:Ljava/io/File;
+
+    invoke-virtual {v7}, Ljava/io/File;->delete()Z
+
+    move-result v7
 
     iget-object v7, p0, Lopenlight/co/camera/utils/ImageUtil$ImageSaver;->mImage:Landroid/media/Image;
 

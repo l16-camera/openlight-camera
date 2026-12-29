@@ -18,6 +18,13 @@ public final class ReferenceRaw {
     public static final boolean REFERENCE_COLOR_OK = true;
     public static final String SOURCE_COLOR = "reference-raw";
     public static final String SOURCE_GRAY = "reference-raw-gray";
+    /** Gallery file is one sample per this many sensor pixels on each axis. */
+    public static final int THUMB_STEP = 4;
+    private static final float[] XYZ_TO_RGB = {
+            3.1338561f, -1.6168667f, -0.4906146f,
+            -0.9787684f, 1.9161415f, 0.0334540f,
+            0.0719453f, -0.2289914f, 1.4052427f
+    };
 
     private ReferenceRaw() {}
 
@@ -58,6 +65,42 @@ public final class ReferenceRaw {
         }
         gray(samples, argb);
         return new Picture(width, height, argb, SOURCE_GRAY);
+    }
+
+    /**
+     * Downsampled gallery picture. Samples stay in tenbit order. The output
+     * is rotated 180 degrees by reading {@code (width-1-x, height-1-y)}, the
+     * same orientation as one {@code reverse} before demosaic. Color uses the
+     * unrotated field-13 phase, this frame's black/white, its AWB gains and
+     * the module forward matrix (D65, else F7) the way {@code light}
+     * {@code decode_rgb} does, then the sRGB encoding from {@code gamma_table}.
+     * {@code image_gain} is not applied.
+     */
+    public static Picture thumbnail(int id, int width, int height, short[] samples,
+                                    boolean bayerKnown, int bayerX, int bayerY,
+                                    boolean allowColor,
+                                    LriModuleDiagnostics.Calibration calibration) {
+        if (samples == null || width <= 0 || height <= 0
+                || samples.length != width * height) {
+            throw new IllegalArgumentException("bad reference plane");
+        }
+        int outWidth = width / THUMB_STEP;
+        int outHeight = height / THUMB_STEP;
+        if (outWidth < 2 || outHeight < 2) {
+            throw new IllegalArgumentException("plane too small");
+        }
+        boolean color = allowColor && calibration != null && calibration.complete()
+                && id != 1 && id != 15 && bayerKnown
+                && (width & 1) == 0 && (height & 1) == 0
+                && (bayerX == 0 || bayerX == 1) && (bayerY == 0 || bayerY == 1);
+        int[] argb = new int[outWidth * outHeight];
+        if (color) {
+            develop(samples, width, height, outWidth, outHeight, bayerX, bayerY,
+                    calibration, argb);
+            return new Picture(outWidth, outHeight, argb, SOURCE_COLOR);
+        }
+        grayThumb(samples, width, height, outWidth, outHeight, calibration, argb);
+        return new Picture(outWidth, outHeight, argb, SOURCE_GRAY);
     }
 
     static void reverse(short[] data) {
@@ -168,6 +211,145 @@ public final class ReferenceRaw {
             n++;
         }
         return n == 0 ? fallback : sum / n;
+    }
+
+    private static void develop(short[] samples, int width, int height,
+                                int outWidth, int outHeight, int bayerX, int bayerY,
+                                LriModuleDiagnostics.Calibration calibration, int[] argb) {
+        int black = Math.round(calibration.black);
+        int white = Math.round(calibration.white);
+        float scale = 65535f / Math.max(white - black, 1);
+        float[] transform = cameraToSrgb(calibration);
+        int[] phase = cfa(bayerX, bayerY);
+        int[] sums = new int[3];
+        int[] counts = new int[3];
+        for (int oy = 0; oy < outHeight; oy++) {
+            int row = oy * outWidth;
+            int y = height - 1 - oy * THUMB_STEP;
+            for (int ox = 0; ox < outWidth; ox++) {
+                int x = width - 1 - ox * THUMB_STEP;
+                sums[0] = sums[1] = sums[2] = 0;
+                counts[0] = counts[1] = counts[2] = 0;
+                int y0 = Math.max(0, y - 1);
+                int y1 = Math.min(height - 1, y + 1);
+                int x0 = Math.max(0, x - 1);
+                int x1 = Math.min(width - 1, x + 1);
+                for (int ny = y0; ny <= y1; ny++) {
+                    int src = ny * width;
+                    for (int nx = x0; nx <= x1; nx++) {
+                        int channel = phase[((ny & 1) << 1) + (nx & 1)];
+                        sums[channel] += samples[src + nx] & 0xffff;
+                        counts[channel]++;
+                    }
+                }
+                int here = phase[((y & 1) << 1) + (x & 1)];
+                sums[here] = samples[y * width + x] & 0xffff;
+                counts[here] = 1;
+                float r = channel(sums, counts, 0, black, scale);
+                float g = channel(sums, counts, 1, black, scale);
+                float b = channel(sums, counts, 2, black, scale);
+                int red = srgbU8(transform[0] * r + transform[1] * g + transform[2] * b);
+                int green = srgbU8(transform[3] * r + transform[4] * g + transform[5] * b);
+                int blue = srgbU8(transform[6] * r + transform[7] * g + transform[8] * b);
+                argb[row + ox] = 0xff000000 | (red << 16) | (green << 8) | blue;
+            }
+        }
+    }
+
+    private static void grayThumb(short[] samples, int width, int height,
+                                  int outWidth, int outHeight,
+                                  LriModuleDiagnostics.Calibration calibration, int[] argb) {
+        boolean levels = calibration != null && calibration.hasLevels
+                && calibration.white > calibration.black;
+        int black = levels ? Math.round(calibration.black) : 0;
+        int white = levels ? Math.round(calibration.white) : 1;
+        float scale = 65535f / Math.max(white - black, 1);
+        for (int oy = 0; oy < outHeight; oy++) {
+            int y = height - 1 - oy * THUMB_STEP;
+            int src = y * width;
+            int row = oy * outWidth;
+            for (int ox = 0; ox < outWidth; ox++) {
+                int x = width - 1 - ox * THUMB_STEP;
+                int v = samples[src + x] & 0xffff;
+                int enc = levels
+                        ? srgbU8(Math.max(0f, v - black) * scale)
+                        : Math.min(255, v >> 2);
+                argb[row + ox] = 0xff000000 | (enc << 16) | (enc << 8) | enc;
+            }
+        }
+    }
+
+    /** 0 red, 1 green, 2 blue, indexed by {@code (y & 1) * 2 + (x & 1)}. */
+    private static int[] cfa(int bayerX, int bayerY) {
+        if (bayerX == 0 && bayerY == 0) return new int[] {2, 1, 1, 0};
+        if (bayerX == 1 && bayerY == 0) return new int[] {1, 2, 0, 1};
+        if (bayerX == 0 && bayerY == 1) return new int[] {1, 0, 2, 1};
+        return new int[] {0, 1, 1, 2};
+    }
+
+    private static float channel(int[] sums, int[] counts, int index, int black, float scale) {
+        return Math.max(0f, sums[index] / (float) counts[index] - black) * scale;
+    }
+
+    /**
+     * {@code diag(1 / (M * 1)) * M * diag(gains)} with
+     * {@code M = XYZ_TO_RGB * forward}. Same order as {@code decode_rgb}.
+     */
+    private static float[] cameraToSrgb(LriModuleDiagnostics.Calibration calibration) {
+        float green = (calibration.awbGr + calibration.awbGb) * 0.5f;
+        float[] gains = {
+                positive(calibration.awbR), positive(green), positive(calibration.awbB)
+        };
+        float[] mapped = mul(XYZ_TO_RGB, calibration.forward);
+        float[] neutral = apply(mapped, new float[] {1f, 1f, 1f});
+        float[] recip = new float[3];
+        for (int i = 0; i < 3; i++) {
+            recip[i] = neutral[i] > 0.05f && !Float.isInfinite(neutral[i])
+                    ? 1f / neutral[i] : 1f;
+        }
+        return mul(mul(diag(recip), mapped), diag(gains));
+    }
+
+    private static float positive(float value) {
+        return value > 0f && !Float.isInfinite(value) ? value : 1f;
+    }
+
+    private static float[] diag(float[] value) {
+        return new float[] {value[0], 0f, 0f, 0f, value[1], 0f, 0f, 0f, value[2]};
+    }
+
+    private static float[] mul(float[] left, float[] right) {
+        float[] out = new float[9];
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                out[row * 3 + col] = left[row * 3] * right[col]
+                        + left[row * 3 + 1] * right[3 + col]
+                        + left[row * 3 + 2] * right[6 + col];
+            }
+        }
+        return out;
+    }
+
+    private static float[] apply(float[] matrix, float[] value) {
+        return new float[] {
+                matrix[0] * value[0] + matrix[1] * value[1] + matrix[2] * value[2],
+                matrix[3] * value[0] + matrix[4] * value[1] + matrix[5] * value[2],
+                matrix[6] * value[0] + matrix[7] * value[1] + matrix[8] * value[2]
+        };
+    }
+
+    /** sRGB through the 16-bit table used by {@code gamma_table}, then the high byte. */
+    private static int srgbU8(float code) {
+        float clamped = code < 0f ? 0f : (code > 65535f ? 65535f : code);
+        int bits = Math.round(clamped);
+        float linear = bits / 65535f;
+        float encoded = linear <= 0.0031308f
+                ? 12.92f * linear
+                : 1.055f * (float) Math.pow(linear, 1.0 / 2.4) - 0.055f;
+        int wide = Math.round(encoded * 65535f);
+        if (wide < 0) return 0;
+        if (wide > 65535) return 255;
+        return wide >>> 8;
     }
 
     private static int take(short[] s, int w, int h, int x, int y) {

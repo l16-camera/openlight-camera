@@ -67,7 +67,8 @@ public final class COnlyJpegService extends Service {
         try {
             publish(intent, tag, lri, jpeg, receiver);
         } catch (IOException | RuntimeException e) {
-            Log.w(TAG, "publish code=fail tag=" + tag + " reason=" + e.getClass().getSimpleName());
+            Log.w(TAG, "publish code=fail tag=" + tag + " reason=" + e.getClass().getSimpleName()
+                    + " " + e.getMessage());
         }
     }
 
@@ -81,20 +82,24 @@ public final class COnlyJpegService extends Service {
         }
         int count = plane.width * plane.height;
         short[] samples = Tenbit.unpack(plane.packed, count);
-        ReferenceRaw.Picture picture = ReferenceRaw.picture(
+        Log.i(TAG, "develop tag=" + tag + " " + plane.calibration.reason
+                + " gain=" + plane.calibration.imageGain);
+        ReferenceRaw.Picture picture = ReferenceRaw.thumbnail(
                 plane.id, plane.width, plane.height, samples,
                 plane.bayerKnown, plane.bayerX, plane.bayerY,
-                ReferenceRaw.REFERENCE_COLOR_OK);
+                ReferenceRaw.REFERENCE_COLOR_OK, plane.calibration);
         File dest = new File(jpeg);
         File tmp = new File(jpeg + ".new");
-        if (dest.exists()) {
-            Log.w(TAG, "publish code=fail tag=" + tag + " reason=exists");
-            return;
-        }
+        boolean replaced = dest.exists();
         try {
             writeJpeg(picture, tmp);
             writeExif(intent, tmp, picture.source);
-            if (dest.exists() || !tmp.renameTo(dest)) {
+            if (replaced && !dest.delete()) {
+                tmp.delete();
+                Log.w(TAG, "publish code=fail tag=" + tag + " reason=exists");
+                return;
+            }
+            if (!tmp.renameTo(dest)) {
                 tmp.delete();
                 Log.w(TAG, "publish code=fail tag=" + tag + " reason=rename");
                 return;
@@ -103,7 +108,8 @@ public final class COnlyJpegService extends Service {
             tmp.delete();
             throw e;
         }
-        Log.i(TAG, "publish source=" + picture.source + " path=" + dest.getPath());
+        Log.i(TAG, "publish source=" + picture.source + " path=" + dest.getPath()
+                + (replaced ? " replace=true" : ""));
         if (receiver == null) return;
         Bundle data = new Bundle();
         data.putString(COnlyJpegCoordinator.EXTRA_PATH, dest.getPath());

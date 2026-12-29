@@ -47,6 +47,7 @@ public final class COnlyJpegCoordinator {
     private static final Object HANDLER_LOCK = new Object();
     private static final Map<Integer, Shot> SHOTS = new HashMap<>();
     private static Handler sHandler;
+    private static int sGeneration;
 
     private COnlyJpegCoordinator() {}
 
@@ -54,9 +55,11 @@ public final class COnlyJpegCoordinator {
     public static void noteStarted(int tag, File jpeg, File lri, ExifInformation exif) {
         if (jpeg == null || lri == null) return;
         Location location = currentLocation();
+        final int generation;
         synchronized (LOCK) {
             Shot shot = new Shot();
             shot.tag = tag;
+            shot.generation = generation = ++sGeneration;
             shot.jpeg = jpeg;
             shot.lri = lri;
             if (exif != null) {
@@ -70,6 +73,19 @@ public final class COnlyJpegCoordinator {
             }
             SHOTS.put(tag, shot);
         }
+        handler().postDelayed(() -> expire(tag, generation), RENDER_TIMEOUT_MS);
+    }
+
+    /** Drops a shot that never collected both halves. Does not publish. */
+    static void expire(int tag, int generation) {
+        synchronized (LOCK) {
+            Shot shot = SHOTS.get(tag);
+            if (shot == null || shot.generation != generation) return;
+            SHOTS.remove(tag);
+            String jpeg = !shot.halKnown ? "missing" : (shot.halAccepted ? "accepted" : "refused");
+            String lri = shot.lriReady ? "ready" : "missing";
+            Log.w(TAG, "expire tag=" + tag + " jpeg=" + jpeg + " lri=" + lri);
+        }
     }
 
     /** Reference index from the RAW buffer. Does not start the helper. */
@@ -79,6 +95,21 @@ public final class COnlyJpegCoordinator {
             if (shot == null) return;
             shot.reference = referenceModuleIndex;
             shot.referenceKnown = true;
+        }
+    }
+
+    /**
+     * True when this still is already known to be class C and the helper will
+     * publish the reference RAW. The HAL file is then the same refusal as the
+     * unfilled green JPEG. A/B, an unknown reference, encryption and a missing
+     * flag stay on the HAL file: nothing would replace it.
+     */
+    public static boolean refuseClassC(File jpeg) {
+        synchronized (LOCK) {
+            Shot shot = find(jpeg, true);
+            if (shot == null || !publishesReference(shot)) return false;
+            Log.i(TAG, "hal-jpeg tag=" + shot.tag + " accept=false reason=class-c");
+            return true;
         }
     }
 
@@ -127,23 +158,36 @@ public final class COnlyJpegCoordinator {
         }
     }
 
+    /** Class C with the flag on and encryption off. The HAL JPEG is not kept. */
+    private static boolean publishesReference(Shot shot) {
+        if (!shot.referenceKnown || !LriModuleDiagnostics.isReferenceClassC(shot.reference)) {
+            return false;
+        }
+        if (!FeatureManager.get().getBoolean(FLAG)) return false;
+        CipherManager cipher = CipherManager.get();
+        return cipher == null || !cipher.isEncrypting(0x100);
+    }
+
     private static Job claim(Shot shot) {
         if (!shot.halKnown || !shot.lriReady || shot.posted) return null;
-        if (!shot.referenceKnown || shot.halAccepted
-                || !LriModuleDiagnostics.isReferenceClassC(shot.reference)) {
+        if (!publishesReference(shot)) {
             SHOTS.remove(shot.tag);
-            String why = shot.halAccepted ? "accepted" : (!shot.referenceKnown ? "unref" : "class");
+            String why;
+            if (!shot.referenceKnown) {
+                why = shot.halAccepted ? "accepted" : "unref";
+            } else if (!LriModuleDiagnostics.isReferenceClassC(shot.reference)) {
+                why = shot.halAccepted ? "accepted" : "class";
+            } else {
+                CipherManager cipher = CipherManager.get();
+                boolean encrypted = cipher != null && cipher.isEncrypting(0x100);
+                why = encrypted ? "encrypted" : "flag";
+            }
             Log.i(TAG, "queue tag=" + shot.tag + " ref=" + shot.reference + " drop=" + why);
             return null;
         }
-        boolean flag = FeatureManager.get().getBoolean(FLAG);
-        CipherManager cipher = CipherManager.get();
-        boolean encrypted = cipher != null && cipher.isEncrypting(0x100);
-        if (!flag || encrypted) {
-            SHOTS.remove(shot.tag);
-            Log.i(TAG, "queue tag=" + shot.tag + " ref=" + shot.reference + " drop="
-                    + (encrypted ? "encrypted" : "flag"));
-            return null;
+        if (shot.halAccepted) {
+            shot.halAccepted = false;
+            Log.i(TAG, "hal-jpeg tag=" + shot.tag + " accept=false reason=class-c");
         }
         shot.posted = true;
         SHOTS.remove(shot.tag);
@@ -232,6 +276,7 @@ public final class COnlyJpegCoordinator {
 
     private static final class Shot {
         int tag;
+        int generation;
         File jpeg;
         File lri;
         String ev;

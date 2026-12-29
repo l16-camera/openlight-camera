@@ -82,6 +82,8 @@ public final class LriModuleDiagnostics {
      */
     public static ReferencePlane referencePlane(ByteBuffer image) throws IOException {
         ByteBuffer data = image.slice().order(ByteOrder.LITTLE_ENDIAN);
+        CalState cal = new CalState();
+        ReferencePlane plane = null;
         for (int block = 0; block < data.limit();) {
             if (data.limit() - block < HEADER_BYTES || data.getInt(block) != 0x524c454c) {
                 throw new IOException("Missing LRI block header at " + block);
@@ -94,17 +96,24 @@ public final class LriModuleDiagnostics {
                     || length > MAX_METADATA_BYTES || length > bytes - offset) {
                 throw new IOException("Invalid LRI block bounds at " + block);
             }
-            if (data.get(block + 24) == 0) {
+            byte kind = data.get(block + 24);
+            if (kind == 0 || kind == 1) {
                 byte[] metadata = new byte[length];
                 ByteBuffer header = data.duplicate();
                 header.position(block + (int) offset);
                 header.get(metadata);
-                ReferencePlane plane = planeInHeader(metadata, data, block, offset);
-                if (plane != null) return plane;
+                if (kind == 0) {
+                    ReferencePlane found = planeInHeader(metadata, data, block, offset, cal);
+                    if (plane == null) plane = found;
+                } else {
+                    readViewPreferences(new ProtoReader(new Buffer().write(metadata)), cal);
+                }
             }
             block += (int) bytes;
         }
-        throw new IOException("LRI has no reference plane");
+        if (plane == null) throw new IOException("LRI has no reference plane");
+        return new ReferencePlane(plane.id, plane.width, plane.height, plane.stride, plane.packed,
+                plane.bayerKnown, plane.bayerX, plane.bayerY, cal.finish(plane.id));
     }
 
     public static final class ReferencePlane {
@@ -117,9 +126,10 @@ public final class LriModuleDiagnostics {
         public final boolean bayerKnown;
         public final int bayerX;
         public final int bayerY;
+        public final Calibration calibration;
 
         ReferencePlane(int id, int width, int height, int stride, byte[] packed,
-                       boolean bayerKnown, int bayerX, int bayerY) {
+                       boolean bayerKnown, int bayerX, int bayerY, Calibration calibration) {
             this.id = id;
             this.width = width;
             this.height = height;
@@ -128,11 +138,57 @@ public final class LriModuleDiagnostics {
             this.bayerKnown = bayerKnown;
             this.bayerX = bayerX;
             this.bayerY = bayerY;
+            this.calibration = calibration;
+        }
+    }
+
+    /**
+     * Levels, white balance and forward matrix read from this header.
+     * {@code imageGain} is recorded and not applied: the raw samples already
+     * include it, and {@code lri-rs} does not multiply it again.
+     */
+    public static final class Calibration {
+        public final boolean hasLevels;
+        public final boolean hasAwb;
+        public final boolean hasMatrix;
+        public final float black;
+        public final float white;
+        public final float awbR;
+        public final float awbGr;
+        public final float awbGb;
+        public final float awbB;
+        /** Row-major camera RGB to XYZ, or null. */
+        public final float[] forward;
+        /** NaN when view_preferences has no image_gain. */
+        public final float imageGain;
+        public final String reason;
+        private final boolean color;
+
+        Calibration(boolean hasLevels, boolean hasAwb, boolean hasMatrix, float black, float white,
+                    float awbR, float awbGr, float awbGb, float awbB, float[] forward,
+                    float imageGain, String reason, boolean color) {
+            this.hasLevels = hasLevels;
+            this.hasAwb = hasAwb;
+            this.hasMatrix = hasMatrix;
+            this.black = black;
+            this.white = white;
+            this.awbR = awbR;
+            this.awbGr = awbGr;
+            this.awbGb = awbGb;
+            this.awbB = awbB;
+            this.forward = forward;
+            this.imageGain = imageGain;
+            this.reason = reason;
+            this.color = color;
+        }
+
+        public boolean complete() {
+            return color;
         }
     }
 
     private static ReferencePlane planeInHeader(byte[] metadata, ByteBuffer data, int block,
-                                               long payloadEnd) throws IOException {
+                                               long payloadEnd, CalState cal) throws IOException {
         ProtoReader reader = new ProtoReader(new Buffer().write(metadata));
         long token = reader.beginMessage();
         int reference = -1;
@@ -144,6 +200,14 @@ public final class LriModuleDiagnostics {
                 sawReference = true;
             } else if (field == 12) {
                 modules.add(readModuleBits(reader));
+            } else if (field == 13) {
+                readModuleCalibration(reader, cal);
+            } else if (field == 16) {
+                readSensorData(reader, cal);
+            } else if (field == 18) {
+                readHwInfo(reader, cal);
+            } else if (field == 19) {
+                readViewPreferences(reader, cal);
             } else {
                 reader.skip();
             }
@@ -173,8 +237,237 @@ public final class LriModuleDiagnostics {
         ByteBuffer payload = data.duplicate();
         payload.position(start);
         payload.get(packed);
+        int dense = surface.width * 10 / 8;
+        if ((surface.width * 10) % 8 != 0 || surface.stride != dense) {
+            throw new IOException("unsupported RAW10 stride " + surface.stride
+                    + " width " + surface.width);
+        }
         return new ReferencePlane(match.id, surface.width, surface.height, surface.stride, packed,
-                match.bayerKnown, match.bayerX, match.bayerY);
+                match.bayerKnown, match.bayerX, match.bayerY, null);
+    }
+
+    private static final int SENSOR_SLOTS = 6;
+    private static final int SENSOR_AR1335 = 2;
+    private static final int ILLUMINANT_D65 = 2;
+    private static final int ILLUMINANT_F7 = 5;
+
+    private static final class CalState {
+        final int[] sensorOf = new int[16];
+        final boolean[] sawSensorOf = new boolean[16];
+        final float[] black = new float[SENSOR_SLOTS];
+        final float[] white = new float[SENSOR_SLOTS];
+        final boolean[] sawLevel = new boolean[SENSOR_SLOTS];
+        final List<MatrixHit> matrices = new ArrayList<>();
+        boolean sawAwb;
+        float awbR;
+        float awbGr;
+        float awbGb;
+        float awbB;
+        float imageGain = Float.NaN;
+
+        Calibration finish(int camera) {
+            boolean knownSensor = camera >= 0 && camera < sawSensorOf.length && sawSensorOf[camera];
+            int sensor = knownSensor ? sensorOf[camera] : -1;
+            boolean levels = sensor >= 0 && sensor < SENSOR_SLOTS && sawLevel[sensor];
+            float[] forward = null;
+            int illuminant = -1;
+            for (int i = 0; i < matrices.size(); i++) {
+                MatrixHit hit = matrices.get(i);
+                if (hit.camera != camera || hit.illuminant != ILLUMINANT_D65) continue;
+                forward = hit.forward;
+                illuminant = hit.illuminant;
+            }
+            if (forward == null) {
+                for (int i = 0; i < matrices.size(); i++) {
+                    MatrixHit hit = matrices.get(i);
+                    if (hit.camera != camera || hit.illuminant != ILLUMINANT_F7) continue;
+                    forward = hit.forward;
+                    illuminant = hit.illuminant;
+                }
+            }
+            boolean colorSensor = sensor == SENSOR_AR1335;
+            boolean color = knownSensor && colorSensor && levels && sawAwb && forward != null
+                    && white[sensor] > black[sensor];
+            String reason;
+            if (!knownSensor) reason = "no-sensor";
+            else if (!colorSensor) reason = "sensor=" + sensor;
+            else if (!levels) reason = "no-levels";
+            else if (!sawAwb) reason = "no-awb";
+            else if (forward == null) reason = "no-matrix";
+            else if (!(white[sensor] > black[sensor])) reason = "bad-levels";
+            else reason = "ok illuminant=" + illuminant + " sensor=" + sensor;
+            return new Calibration(levels, sawAwb, forward != null,
+                    levels ? black[sensor] : 0f, levels ? white[sensor] : 0f,
+                    awbR, awbGr, awbGb, awbB, forward, imageGain, reason, color);
+        }
+    }
+
+    private static final class MatrixHit {
+        final int camera;
+        final int illuminant;
+        final float[] forward;
+
+        MatrixHit(int camera, int illuminant, float[] forward) {
+            this.camera = camera;
+            this.illuminant = illuminant;
+            this.forward = forward;
+        }
+    }
+
+    private static void readModuleCalibration(ProtoReader reader, CalState cal) throws IOException {
+        int camera = -1;
+        List<MatrixHit> found = new ArrayList<>();
+        long token = reader.beginMessage();
+        for (int field; (field = reader.nextTag()) != -1;) {
+            if (field == 1) camera = reader.readVarint32();
+            else if (field == 2) found.add(readColorCalibration(reader));
+            else reader.skip();
+        }
+        reader.endMessage(token);
+        for (int i = 0; i < found.size(); i++) {
+            MatrixHit hit = found.get(i);
+            if (hit != null && camera >= 0) {
+                cal.matrices.add(new MatrixHit(camera, hit.illuminant, hit.forward));
+            }
+        }
+    }
+
+    /** Null when the forward matrix is incomplete. */
+    private static MatrixHit readColorCalibration(ProtoReader reader) throws IOException {
+        int illuminant = -1;
+        float[] forward = null;
+        long token = reader.beginMessage();
+        for (int field; (field = reader.nextTag()) != -1;) {
+            if (field == 1) illuminant = reader.readVarint32();
+            else if (field == 2) forward = readMatrix(reader);
+            else reader.skip();
+        }
+        reader.endMessage(token);
+        if (forward == null) return null;
+        return new MatrixHit(0, illuminant, forward);
+    }
+
+    private static float[] readMatrix(ProtoReader reader) throws IOException {
+        float[] matrix = new float[9];
+        int saw = 0;
+        long token = reader.beginMessage();
+        for (int field; (field = reader.nextTag()) != -1;) {
+            if (field >= 1 && field <= 9) {
+                matrix[field - 1] = Float.intBitsToFloat(reader.readFixed32());
+                saw |= 1 << (field - 1);
+            } else {
+                reader.skip();
+            }
+        }
+        reader.endMessage(token);
+        return saw == 0x1ff ? matrix : null;
+    }
+
+    private static void readSensorData(ProtoReader reader, CalState cal) throws IOException {
+        int type = -1;
+        float black = 0f;
+        float white = 0f;
+        boolean sawBlack = false;
+        boolean sawWhite = false;
+        long token = reader.beginMessage();
+        for (int field; (field = reader.nextTag()) != -1;) {
+            if (field == 1) type = reader.readVarint32();
+            else if (field == 2) {
+                long inner = reader.beginMessage();
+                for (int sub; (sub = reader.nextTag()) != -1;) {
+                    if (sub == 1) {
+                        black = Float.intBitsToFloat(reader.readFixed32());
+                        sawBlack = true;
+                    } else if (sub == 2) {
+                        white = Float.intBitsToFloat(reader.readFixed32());
+                        sawWhite = true;
+                    } else {
+                        reader.skip();
+                    }
+                }
+                reader.endMessage(inner);
+            } else {
+                reader.skip();
+            }
+        }
+        reader.endMessage(token);
+        if (sawBlack && sawWhite && type >= 0 && type < SENSOR_SLOTS) {
+            cal.black[type] = black;
+            cal.white[type] = white;
+            cal.sawLevel[type] = true;
+        }
+    }
+
+    private static void readHwInfo(ProtoReader reader, CalState cal) throws IOException {
+        long token = reader.beginMessage();
+        for (int field; (field = reader.nextTag()) != -1;) {
+            if (field == 1) readCameraHw(reader, cal);
+            else reader.skip();
+        }
+        reader.endMessage(token);
+    }
+
+    private static void readCameraHw(ProtoReader reader, CalState cal) throws IOException {
+        int id = -1;
+        int sensor = -1;
+        long token = reader.beginMessage();
+        for (int field; (field = reader.nextTag()) != -1;) {
+            if (field == 1) id = reader.readVarint32();
+            else if (field == 2) sensor = reader.readVarint32();
+            else reader.skip();
+        }
+        reader.endMessage(token);
+        if (id >= 0 && id < cal.sawSensorOf.length && sensor >= 0) {
+            cal.sensorOf[id] = sensor;
+            cal.sawSensorOf[id] = true;
+        }
+    }
+
+    private static void readViewPreferences(ProtoReader reader, CalState cal) throws IOException {
+        long token = reader.beginMessage();
+        for (int field; (field = reader.nextTag()) != -1;) {
+            if (field == 10) cal.imageGain = Float.intBitsToFloat(reader.readFixed32());
+            else if (field == 15) readAwb(reader, cal);
+            else reader.skip();
+        }
+        reader.endMessage(token);
+    }
+
+    private static void readAwb(ProtoReader reader, CalState cal) throws IOException {
+        boolean r = false;
+        boolean gr = false;
+        boolean gb = false;
+        boolean b = false;
+        float rv = 0f;
+        float grv = 0f;
+        float gbv = 0f;
+        float bv = 0f;
+        long token = reader.beginMessage();
+        for (int field; (field = reader.nextTag()) != -1;) {
+            if (field == 1) {
+                rv = Float.intBitsToFloat(reader.readFixed32());
+                r = true;
+            } else if (field == 2) {
+                grv = Float.intBitsToFloat(reader.readFixed32());
+                gr = true;
+            } else if (field == 3) {
+                gbv = Float.intBitsToFloat(reader.readFixed32());
+                gb = true;
+            } else if (field == 4) {
+                bv = Float.intBitsToFloat(reader.readFixed32());
+                b = true;
+            } else {
+                reader.skip();
+            }
+        }
+        reader.endMessage(token);
+        if (r && gr && gb && b) {
+            cal.sawAwb = true;
+            cal.awbR = rv;
+            cal.awbGr = grv;
+            cal.awbGb = gbv;
+            cal.awbB = bv;
+        }
     }
 
     private static ModuleBits readModuleBits(ProtoReader reader) throws IOException {
