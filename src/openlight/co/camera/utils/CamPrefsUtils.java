@@ -55,6 +55,9 @@ public class CamPrefsUtils {
     public static final String CAM_FTU_SETTING = "ftu_setting";
     public static final String CAM_GRID = "grid_setting";
     public static final String CAM_HAPTIC_SETTING = "device_haptic_setting";
+    /** Overrides FeatureManager preview.telephoto.native when set to on or off. */
+    public static final String CAM_NATIVE_TELEPHOTO = "preview_telephoto_native_setting";
+    public static final String NATIVE_TELEPHOTO_FEATURE = "preview.telephoto.native";
     public static final String CAM_HAPTIC_SETTING_DEFAULT = "normal";
     public static final String CAM_HAPTIC_SETTING_NORMAL = "normal";
     public static final String CAM_HAPTIC_SETTING_OFF = "off";

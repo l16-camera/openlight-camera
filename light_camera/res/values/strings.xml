@@ -304,6 +304,7 @@ mode"</string>
     <string name="setting_title_ftu_replay">replay tutorials</string>
     <string name="setting_title_ftu_reset">reset tutorials</string>
     <string name="setting_title_haptic">haptic</string>
+    <string name="setting_title_native_telephoto">native 150 mm</string>
     <string name="setting_title_inverse_wheel_scroll">reverse exposure scroll direction</string>
     <string name="setting_title_metering">metering mode</string>
     <string name="setting_title_mute_mic">mute microphone when recording video</string>

@@ -2312,6 +2312,7 @@
     <public type="string" name="zoom_title" id="0x7f0e013f" />
     <public type="string" name="zoom_value_measure_unit" id="0x7f0e0140" />
     <public type="string" name="setting_title_touchstrip_speed" id="0x7f0e0141" />
+    <public type="string" name="setting_title_native_telephoto" id="0x7f0e0142" />
     <public type="style" name="AlertDialog.AppCompat" id="0x7f0f0000" />
     <public type="style" name="AlertDialog.AppCompat.Light" id="0x7f0f0001" />
     <public type="style" name="Animation.AppCompat.Dialog" id="0x7f0f0002" />

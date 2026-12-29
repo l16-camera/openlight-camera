@@ -49,6 +49,10 @@ public class FeatureManager {
         }
     }
 
+    public void setBoolean(String key, boolean value) {
+        mProperties.setProperty(key, Boolean.toString(value));
+    }
+
     public boolean getBoolean(String key) {
         return getBoolean(key, false);
     }

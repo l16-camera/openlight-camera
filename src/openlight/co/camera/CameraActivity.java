@@ -14,6 +14,7 @@ import openlight.co.lib.utils.FeatureManager;
 import openlight.co.lib.utils.LifecycleLogger;
 import openlight.co.lib.utils.LockStateHelper;
 import openlight.co.lib.utils.Utils;
+import openlight.co.camera.utils.CamPrefsUtils;
 import openlight.co.camera.utils.Util;
 
 public class CameraActivity extends BaseActivity {
@@ -72,6 +73,17 @@ public class CameraActivity extends BaseActivity {
         startActivity(intent);
     }
 
+    /**
+     * A saved on or off replaces the features.prop value. An empty preference
+     * means the row was never used, so the file stays in force.
+     */
+    static void applyNativeTelephotoSetting() {
+        String value = CamPrefsFactory.get().getStringValue(CamPrefsUtils.CAM_NATIVE_TELEPHOTO);
+        if ("on".equals(value) || "off".equals(value)) {
+            FeatureManager.get().setBoolean(CamPrefsUtils.NATIVE_TELEPHOTO_FEATURE, "on".equals(value));
+        }
+    }
+
     @Override
     public void onBackPressed() {
         LifecycleLogger.get().log(this, "onBackPressed()");
@@ -87,6 +99,7 @@ public class CameraActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         FeatureManager.reload(this);
+        applyNativeTelephotoSetting();
         mLockStateHelper.register(this);
         getWindow().addFlags(0x80000);
         onConfigurationChanged(new Configuration());

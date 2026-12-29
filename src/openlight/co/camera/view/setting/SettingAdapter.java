@@ -17,6 +17,7 @@ import java.util.List;
 import openlight.co.TheaterMode.TheaterModeSettings;
 import openlight.co.camera.CameraApp;
 import openlight.co.camera.enums.FtuView;
+import openlight.co.camera.utils.CamPrefsUtils;
 import openlight.co.camera.utils.CipherManager;
 import openlight.co.camera.utils.Util;
 import openlight.co.lib.content.CamPrefsFactory;
@@ -137,6 +138,11 @@ public class SettingAdapter extends RecyclerView.Adapter<SettingAdapter.SettingH
             } else {
                 holder.parentItem.setAlpha(1.0f);
                 checked = "on".equals(model.getSettingsValue());
+                if (settingsId == SettingsId.NATIVE_TELEPHOTO
+                        && !checked
+                        && !"off".equals(model.getSettingsValue())) {
+                    checked = FeatureManager.get().getBoolean(CamPrefsUtils.NATIVE_TELEPHOTO_FEATURE);
+                }
             }
             holder.switchButton.setChecked(checked);
             holder.switchButton.setOnCheckedChangeListener((button, isChecked) -> {
@@ -148,6 +154,10 @@ public class SettingAdapter extends RecyclerView.Adapter<SettingAdapter.SettingH
                 if (isDisabled) {
                     finalChecked = false;
                     button.setChecked(false);
+                }
+                if (m.getSettingsId() == SettingsId.NATIVE_TELEPHOTO) {
+                    FeatureManager.get().setBoolean(
+                            CamPrefsUtils.NATIVE_TELEPHOTO_FEATURE, finalChecked);
                 }
                 mOnSettingAdapterListener.onSwitchTypeSelected(finalChecked, pos, m);
             });
@@ -267,6 +277,14 @@ public class SettingAdapter extends RecyclerView.Adapter<SettingAdapter.SettingH
         WHEEL_SCROLL(true, 0x7f0e011c, "wheel_inverse_scroll_setting", 1, 0x7f080141, false),
         VIEWFINDER_TIMEOUT(false, 0x7f0e0121, "device_cam_finder_timeout_setting", 3, 0, 0, true),
         HAPTIC(true, 0x7f0e011b, "device_haptic_setting", 3, 0x7f080142, 0x7f030001, true),
+        // Same gate as features.prop preview.telephoto.native. An explicit on or
+        // off is stored here and wins over the file. An untouched row leaves the file.
+        NATIVE_TELEPHOTO(true, 0x7f0e0142, CamPrefsUtils.CAM_NATIVE_TELEPHOTO, 1, 0x7f080144, false) {
+            @Override
+            public String getSubTitle() {
+                return "15 mm lens at the 150 mm mark";
+            }
+        },
         AUDIO(true, 0x7f0e0113, "device_audio_setting", 3, 0x7f08013d, 0x7f030006, false),
         // Light hid this row, but the strip itself works: it is a real input device
         // (elan-touchscreen, X 0..768, Y 0..1) and TouchStrip has the full gesture
